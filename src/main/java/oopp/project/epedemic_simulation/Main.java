@@ -1,31 +1,46 @@
 package oopp.project.epedemic_simulation;
 
-import static com.raylib.Raylib.*;
-
-import oopp.project.epedemic_simulation.controller.Controller;
-import oopp.project.epedemic_simulation.model.Model;
-import oopp.project.epedemic_simulation.view.View;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer; // javax.swing.Timer, NOT java.util.Timer
+import oopp.project.epedemic_simulation.model.*;
+import oopp.project.epedemic_simulation.view.PersonRenderer;
+import oopp.project.epedemic_simulation.view.SimulationPanel;
+import oopp.project.epedemic_simulation.view.SimulationWindow;
 
 public class Main {
-  private static final int SCREEN_WIDTH = 800;
-  private static final int SCREEN_HEIGHT = 450;
-  private static final int FRAMES_PER_SECOND = 60;
-  private static final String TITLE = "Epedemic Simulator";
+
+  private static final int POPULATION = 1000;
+  private static final int TICK_MS = 40; // about 25 updates per second
+  private static final int PANEL_WIDTH = 800;
+  private static final int PANEL_HEIGHT = 600;
 
   public static void main(String[] args) {
-    InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, TITLE);
-    SetTargetFPS(FRAMES_PER_SECOND);
+    // All Swing code should run on Swing's own thread
+    SwingUtilities.invokeLater(Main::start);
+  }
 
-    Model model = new Model();
-    View view = new View(model);
-    Controller controller = new Controller(model);
+  private static void start() {
+    // ---- Model ----
+    // Swap this line for the real Region when it's done; nothing in view needs to change.
+    Simulation region = new Region(PANEL_WIDTH, PANEL_HEIGHT, POPULATION, new Infection());
 
-    while (!WindowShouldClose()) {
-      model.update(GetFrameTime());
-      view.update();
-      controller.update();
-    }
+    // ---- View ----
+    PersonState colors = new PersonState();
+    PersonRenderer renderer = new PersonRenderer(colors);
 
-    CloseWindow();
+    SimulationPanel simulationPanel =
+        new SimulationPanel(region, renderer, PANEL_WIDTH, PANEL_HEIGHT);
+
+    // Observer: the panels want to know when the model changes
+    region.addListener(simulationPanel);
+
+    SimulationWindow window = new SimulationWindow(simulationPanel);
+    window.setVisible(true);
+
+    // ---- Temporary "controller" ----
+    // Moves the simulation one step every TICK_MS milliseconds.
+    region.reset();
+    Timer timer = new Timer(TICK_MS, e -> region.tick());
+    timer.start();
   }
 }
