@@ -3,7 +3,7 @@ package oopp.project.epedemic_simulation.model;
 public class Infection {
   private int radius;
   private int incubationPeriod;
-  public Infectivity infectivity = new Infectivity(100);
+  public Infectivity infectivity = new Infectivity(10);
   private int sickTime;
 
   public Infection() {
