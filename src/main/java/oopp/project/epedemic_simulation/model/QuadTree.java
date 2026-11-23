@@ -50,13 +50,14 @@ public class QuadTree {
     int height = (int) this.boundary.height / 2;
 
     this.topLeft = new QuadTree(this.capacity, new Rectangle(x, y, width, height));
-    this.topRight = new QuadTree(this.capacity, new Rectangle(x+width, y, width, height));
-    this.bottomLeft = new QuadTree(this.capacity, new Rectangle(x, y+height, width, height));
-    this.bottomRight = new QuadTree(this.capacity, new Rectangle(x+width, y+height, width, height));
+    this.topRight = new QuadTree(this.capacity, new Rectangle(x + width, y, width, height));
+    this.bottomLeft = new QuadTree(this.capacity, new Rectangle(x, y + height, width, height));
+    this.bottomRight =
+        new QuadTree(this.capacity, new Rectangle(x + width, y + height, width, height));
 
     this.divided = true;
 
-    for (Person person : this.personList){
+    for (Person person : this.personList) {
       insertToChildern(person);
     }
 
@@ -85,13 +86,16 @@ public class QuadTree {
     return found;
   }
 
-  private boolean insertToChildern(Person person){
-    return topLeft.insert(person) || topRight.insert(person) || bottomLeft.insert(person) || bottomRight.insert(person);
+  private boolean insertToChildern(Person person) {
+    return topLeft.insert(person)
+        || topRight.insert(person)
+        || bottomLeft.insert(person)
+        || bottomRight.insert(person);
   }
 
   public void merge() {
 
-    if (!this.divided){
+    if (!this.divided) {
       return;
     }
 
@@ -102,8 +106,7 @@ public class QuadTree {
     allPersons.addAll(this.bottomLeft.personList);
     allPersons.addAll(this.bottomRight.personList);
 
-
-    if (allPersons.size() <= this.capacity){
+    if (allPersons.size() <= this.capacity) {
       this.personList.addAll(allPersons);
 
       this.topLeft = null;
@@ -113,20 +116,23 @@ public class QuadTree {
 
       this.divided = false;
     }
-
   }
 
-  public boolean delete(Person person){
-    if (!this.boundary.contains(new Point(person.getX(), person.getY()))){
+  public boolean delete(Person person) {
+    if (!this.boundary.contains(new Point(person.getX(), person.getY()))) {
       return false;
     }
-    if (personList.remove(person)){
+    if (personList.remove(person)) {
       return true;
     }
-    if (this.divided){
-      boolean removed = this.topLeft.delete(person) || this.topRight.delete(person) || this.bottomLeft.delete(person) || this.bottomRight.delete(person);
+    if (this.divided) {
+      boolean removed =
+          this.topLeft.delete(person)
+              || this.topRight.delete(person)
+              || this.bottomLeft.delete(person)
+              || this.bottomRight.delete(person);
 
-      if (removed){
+      if (removed) {
         this.merge();
       }
 

@@ -4,37 +4,31 @@ import java.awt.*;
 import java.util.EnumMap;
 
 public class PersonState {
-  public EnumMap<state, Color> colorScheme = new EnumMap<>(state.class);
-
-  public enum state {
-    Susceptible,
-    Exposed,
-    Infected,
-    Removed
-  }
+  HealthState state;
+  public EnumMap<HealthState, Color> colorScheme = new EnumMap<>(HealthState.class);
 
   public PersonState() {
-    colorScheme.put(state.Susceptible, new Color(0, 0, 255));
-    colorScheme.put(state.Exposed, new Color(63, 190, 0));
-    colorScheme.put(state.Infected, new Color(255, 0, 0));
-    colorScheme.put(state.Removed, new Color(148, 147, 149));
+    colorScheme.put(HealthState.Susceptible, new Color(0, 0, 255));
+    colorScheme.put(HealthState.Exposed, new Color(63, 190, 0));
+    colorScheme.put(HealthState.Infected, new Color(255, 0, 0));
+    colorScheme.put(HealthState.Removed, new Color(148, 147, 149));
   }
 
   public static void changeState(Person person) {
     switch (person.state) {
-      case PersonState.state.Susceptible:
-        person.state = state.Infected;
+      case HealthState.Susceptible:
+        person.state = HealthState.Infected;
         break;
-      case PersonState.state.Exposed:
-        person.state = PersonState.state.Infected;
+      case HealthState.Exposed:
+        person.state = HealthState.Infected;
         break;
-      case PersonState.state.Infected:
-        person.state = PersonState.state.Removed;
+      case HealthState.Infected:
+        person.state = HealthState.Removed;
         break;
     }
   }
 
-  public Color getColor(state state) {
+  public Color getColor(HealthState state) {
     return colorScheme.get(state);
   }
 }

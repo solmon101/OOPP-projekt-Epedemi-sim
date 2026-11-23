@@ -3,14 +3,14 @@ package oopp.project.epedemic_simulation.model;
 public class Person {
   public int x;
   public int y;
-  public PersonState.state state;
+  public HealthState state;
 
   // Konstruktor
-  public Person(int x, int y, PersonState.state state) {
-    if (state.equals(state.Infected)) {
-      this.state = PersonState.state.Infected;
+  public Person(int x, int y, HealthState state) {
+    if (state.equals(HealthState.Infected)) {
+      this.state = HealthState.Infected;
     } else {
-      this.state = PersonState.state.Susceptible;
+      this.state = HealthState.Susceptible;
     }
     this.x = x;
     this.y = y;
@@ -25,13 +25,13 @@ public class Person {
     return this.y;
   }
 
-  public PersonState.state getState() {
+  public HealthState getState() {
     return this.state;
   }
 
   // gör personen sjuk om matten tillåter
   public boolean infect(Infection infection) {
-    if (infection.infect() && this.state == PersonState.state.Susceptible) {
+    if (infection.infect() && this.state == HealthState.Susceptible) {
       this.changeState();
       return true;
     }
@@ -44,12 +44,12 @@ public class Person {
   }
 
   // flyttar på personen
-  public void move() {
+  public void move(int width, int hiegth) {
     double distance = Math.random() * 10;
     double angle = Math.random() * 2 * Math.PI;
     this.x += (int) Math.round(Math.cos(angle) * distance);
     this.y += (int) Math.round(Math.sin(angle) * distance);
-    this.x = Math.min(Math.max(0, this.x), 800);
-    this.y = Math.min(Math.max(0, this.y), 600);
+    this.x = Math.min(Math.max(0, this.x), width);
+    this.y = Math.min(Math.max(0, this.y), hiegth);
   }
 }

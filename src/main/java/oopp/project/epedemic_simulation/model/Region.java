@@ -132,14 +132,14 @@ public class Region implements Simulation {
   @Override
   public void tick() {
     for (Person person : personList) {
-      person.move();
+      person.move(width, height);
     }
     this.checkInfected();
     // this.updateExposed();
     this.updateInfected();
     for (Person person : this.personList) {
-      if (person.getState() == PersonState.state.Infected) {
-        this.infected.add(new SetEntry(person, 100));
+      if (person.getState() == HealthState.Infected) {
+        this.infected.add(new SetEntry(person, this.infection.getSickTime()));
       }
     }
     notifyListeners();
@@ -147,17 +147,15 @@ public class Region implements Simulation {
 
   @Override
   public void reset() {
-    Person patient0 = new Person(400, 400, PersonState.state.Infected);
+    Person patient0 = new Person(400, 400, HealthState.Infected);
     this.personList.add(patient0);
-    this.infected.add(new SetEntry(patient0, 100));
+    this.infected.add(new SetEntry(patient0, this.infection.getSickTime()));
     this.coords.put(
         new Point(patient0.getX(), patient0.getY()), new HashSet<>(patient0.hashCode()));
     for (int i = 0; i < this.population - 1; i++) {
       Person person =
           new Person(
-              random.nextInt(this.width),
-              random.nextInt(this.height),
-              PersonState.state.Susceptible);
+              random.nextInt(this.width), random.nextInt(this.height), HealthState.Susceptible);
       this.personList.add(person);
       this.coords.put(new Point(person.getX(), person.getY()), new HashSet<>(person.hashCode()));
     }

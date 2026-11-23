@@ -22,7 +22,7 @@ public class Main {
   private static void start() {
     // ---- Model ----
     // Swap this line for the real Region when it's done; nothing in view needs to change.
-    Simulation region = new Region(PANEL_WIDTH, PANEL_HEIGHT, POPULATION, new Infection());
+    Simulation region = new Region(PANEL_WIDTH, PANEL_HEIGHT, POPULATION, new Infection(20, 70, 5));
 
     // ---- View ----
     PersonState colors = new PersonState();

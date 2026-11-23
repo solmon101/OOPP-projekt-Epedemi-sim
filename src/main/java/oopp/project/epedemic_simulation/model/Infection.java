@@ -3,11 +3,13 @@ package oopp.project.epedemic_simulation.model;
 public class Infection {
   private int radius;
   private int incubationPeriod;
-  public Infectivity infectivity = new Infectivity(10);
+  public Infectivity infectivity;
   private int sickTime;
 
-  public Infection() {
-    this.radius = 20;
+  public Infection(int radius, int sickTime, int infectionRate) {
+    this.radius = radius;
+    this.sickTime = sickTime;
+    this.infectivity = new Infectivity(infectionRate);
   }
 
   // Sannolikhet att en person blir infekterad, maten i Infectivity
