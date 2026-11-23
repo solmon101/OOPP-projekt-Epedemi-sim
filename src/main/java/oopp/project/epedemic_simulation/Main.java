@@ -1,8 +1,10 @@
 package oopp.project.epedemic_simulation;
 
+import java.awt.*;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer; // javax.swing.Timer, NOT java.util.Timer
 import oopp.project.epedemic_simulation.model.*;
+import oopp.project.epedemic_simulation.view.ColorScheme;
 import oopp.project.epedemic_simulation.view.PersonRenderer;
 import oopp.project.epedemic_simulation.view.SimulationPanel;
 import oopp.project.epedemic_simulation.view.SimulationWindow;
@@ -22,10 +24,11 @@ public class Main {
   private static void start() {
     // ---- Model ----
     // Swap this line for the real Region when it's done; nothing in view needs to change.
-    Simulation region = new Region(PANEL_WIDTH, PANEL_HEIGHT, POPULATION, new Infection(20, 70, 5));
+    Simulation region =
+        new Region(PANEL_WIDTH, PANEL_HEIGHT, POPULATION, new Infection(20, 70, 50));
 
     // ---- View ----
-    PersonState colors = new PersonState();
+    ColorScheme colors = new ColorScheme();
     PersonRenderer renderer = new PersonRenderer(colors);
 
     SimulationPanel simulationPanel =

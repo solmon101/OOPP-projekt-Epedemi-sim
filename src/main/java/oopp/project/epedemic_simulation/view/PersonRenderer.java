@@ -2,13 +2,12 @@ package oopp.project.epedemic_simulation.view;
 
 import java.awt.*;
 import oopp.project.epedemic_simulation.model.HealthState;
-import oopp.project.epedemic_simulation.model.PersonState;
 
 public class PersonRenderer {
-  private final PersonState colors;
+  private final ColorScheme colors;
   private static int SIZE = 5;
 
-  public PersonRenderer(PersonState colorShema) {
+  public PersonRenderer(ColorScheme colorShema) {
     this.colors = colorShema;
   }
 

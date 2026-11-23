@@ -6,7 +6,7 @@ import java.util.ArrayList;
 public class QuadTree {
   private int capacity;
 
-  private ArrayList<Person> personList;
+  private ArrayList<Person> personList = new ArrayList<>();
 
   private QuadTree topLeft;
   private QuadTree topRight;
@@ -21,6 +21,10 @@ public class QuadTree {
     this.capacity = capacity;
     this.boundary = boundary;
     this.divided = false;
+  }
+
+  public ArrayList<Person> getPopulation() {
+    return personList;
   }
 
   public boolean insert(Person person) {
@@ -44,44 +48,48 @@ public class QuadTree {
   }
 
   public void subdivide() {
-    int x = this.boundary.x;
-    int y = this.boundary.y;
-    int width = (int) this.boundary.width / 2;
-    int height = (int) this.boundary.height / 2;
+    int x = boundary.x;
+    int y = boundary.y;
+    int leftW = boundary.width / 2;
+    int topH = boundary.height / 2;
+    int rightW = boundary.width - leftW; // takes the "extra" pixel with odd sizes
+    int bottomH = boundary.height - topH;
 
-    this.topLeft = new QuadTree(this.capacity, new Rectangle(x, y, width, height));
-    this.topRight = new QuadTree(this.capacity, new Rectangle(x + width, y, width, height));
-    this.bottomLeft = new QuadTree(this.capacity, new Rectangle(x, y + height, width, height));
-    this.bottomRight =
-        new QuadTree(this.capacity, new Rectangle(x + width, y + height, width, height));
+    topLeft = new QuadTree(capacity, new Rectangle(x, y, leftW, topH));
+    topRight = new QuadTree(capacity, new Rectangle(x + leftW, y, rightW, topH));
+    bottomLeft = new QuadTree(capacity, new Rectangle(x, y + topH, leftW, bottomH));
+    bottomRight = new QuadTree(capacity, new Rectangle(x + leftW, y + topH, rightW, bottomH));
+    divided = true;
 
-    this.divided = true;
-
-    for (Person person : this.personList) {
+    for (Person person : personList) {
       insertToChildern(person);
     }
-
-    this.personList.clear();
+    personList.clear();
   }
 
-  public ArrayList<Person> findClose(Person infected, int radius, ArrayList<Person> found) {
-
-    Rectangle range = new Rectangle(infected.x, infected.y, radius, radius);
-    if (!this.boundary.intersects(range)) {
+  public ArrayList<Person> findClose(Person center, int radius, ArrayList<Person> found) {
+    Rectangle range =
+        new Rectangle(
+            center.getX() - radius, center.getY() - radius, 2 * radius + 1, 2 * radius + 1);
+    if (!boundary.intersects(range)) {
       return found;
     }
 
-    for (Person person : this.personList) {
-      if (range.contains(new Point(person.getX(), person.getY()))) {
+    for (Person person : personList) {
+      int dx = person.getX() - center.getX();
+      int dy = person.getY() - center.getY();
+      if (person != center
+          && person.getState() == HealthState.Susceptible
+          && dx * dx + dy * dy <= radius * radius) {
         found.add(person);
       }
     }
 
-    if (this.divided) {
-      this.topLeft.findClose(infected, radius, found);
-      this.topRight.findClose(infected, radius, found);
-      this.bottomLeft.findClose(infected, radius, found);
-      this.bottomRight.findClose(infected, radius, found);
+    if (divided) {
+      topLeft.findClose(center, radius, found);
+      topRight.findClose(center, radius, found);
+      bottomLeft.findClose(center, radius, found);
+      bottomRight.findClose(center, radius, found);
     }
     return found;
   }
