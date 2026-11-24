@@ -23,15 +23,15 @@ public class QuadTree {
     this.divided = false;
   }
 
-  public ArrayList<Person> getPopulation() {
-    return personList;
+  private boolean isTooSmallToSplit() {
+    return boundary.width <= 1 || boundary.height <= 1;
   }
 
   public boolean insert(Person person) {
     if (!this.boundary.contains(new Point(person.getX(), person.getY()))) {
       return false;
     }
-    if (this.personList.size() < this.capacity && !this.divided) {
+    if (!this.divided && (this.personList.size() < this.capacity || isTooSmallToSplit())) {
       this.personList.add(person);
       return true;
     }
@@ -67,29 +67,33 @@ public class QuadTree {
     personList.clear();
   }
 
-  public ArrayList<Person> findClose(Person center, int radius, ArrayList<Person> found) {
-    Rectangle range =
-        new Rectangle(
-            center.getX() - radius, center.getY() - radius, 2 * radius + 1, 2 * radius + 1);
+  public ArrayList<Person> findClose(
+      Person center, int radius, ArrayList<Person> found, Rectangle range) {
+    if (range == null) {
+      range =
+          new Rectangle(
+              center.getX() - radius, center.getY() - radius, 2 * radius + 1, 2 * radius + 1);
+    }
+
     if (!boundary.intersects(range)) {
       return found;
     }
 
-    for (Person person : personList) {
+    for (Person person : this.personList) {
       int dx = person.getX() - center.getX();
       int dy = person.getY() - center.getY();
       if (person != center
-          && person.getState() == HealthState.Susceptible
+          && person.getState().equals(HealthState.Susceptible)
           && dx * dx + dy * dy <= radius * radius) {
         found.add(person);
       }
     }
 
     if (divided) {
-      topLeft.findClose(center, radius, found);
-      topRight.findClose(center, radius, found);
-      bottomLeft.findClose(center, radius, found);
-      bottomRight.findClose(center, radius, found);
+      topLeft.findClose(center, radius, found, range);
+      topRight.findClose(center, radius, found, range);
+      bottomLeft.findClose(center, radius, found, range);
+      bottomRight.findClose(center, radius, found, range);
     }
     return found;
   }

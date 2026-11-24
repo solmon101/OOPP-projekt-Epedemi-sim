@@ -1,17 +1,29 @@
 package oopp.project.epedemic_simulation.view;
 
-import java.awt.*;
-import javax.swing.*;
+import static com.raylib.Colors.*;
+import static com.raylib.Raylib.*;
 
-public class SimulationWindow extends JFrame {
-  public SimulationWindow(SimulationPanel panel) {
-    super("Smittsimulering");
-    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    setLayout(new BorderLayout());
+import oopp.project.epedemic_simulation.model.ReadableRegion;
 
-    add(panel, BorderLayout.CENTER);
+public class SimulationWindow {
+  private final PersonRenderer renderer;
+  private final ReadableRegion region;
 
-    pack();
-    setLocationRelativeTo(null);
+  public SimulationWindow(int width, int heigth, PersonRenderer renderer, ReadableRegion region) {
+    InitWindow(width, heigth, "EpedemiSimulator");
+    SetTargetFPS(60);
+    this.renderer = renderer;
+    this.region = region;
+  }
+
+  public void update() {
+    draw();
+  }
+
+  private void draw() {
+    BeginDrawing();
+    ClearBackground(RAYWHITE);
+    region.forEachPerson((x, y, state) -> renderer.draw(x, y, state));
+    EndDrawing();
   }
 }

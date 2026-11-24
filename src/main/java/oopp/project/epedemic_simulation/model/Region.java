@@ -19,6 +19,7 @@ public class Region implements Simulation {
   private Random random = new Random();
   private QuadTree quadTree;
   private final List<Person> people = new ArrayList<>();
+  private final HashSet<Person> sus = new HashSet<>();
   int QUADTREE_CAPACITY = 8;
 
   public Region(int width, int height, int population, Infection infection) {
@@ -33,9 +34,10 @@ public class Region implements Simulation {
     for (SetEntry infected : this.infected) {
       for (Person person :
           quadTree.findClose(
-              infected.person, this.infection.getRadius(), new ArrayList<Person>())) {
+              infected.person, this.infection.getRadius(), new ArrayList<Person>(), null)) {
         if (person.infect(this.infection)) {
           newInfectied.add(person);
+          sus.remove(person);
         }
       }
     }
@@ -121,8 +123,10 @@ public class Region implements Simulation {
     this.coords.put(
         new Point(patient0.getX(), patient0.getY()), new HashSet<>(patient0.hashCode()));
     for (int i = 0; i < this.population - 1; i++) {
-      people.add(
-          new Person(random.nextInt(width), random.nextInt(height), HealthState.Susceptible));
+      Person temp =
+          new Person(random.nextInt(width), random.nextInt(height), HealthState.Susceptible);
+      people.add(temp);
+      sus.add(temp);
     }
     rebuildQuadTree();
     notifyListeners();
@@ -130,7 +134,7 @@ public class Region implements Simulation {
 
   public void rebuildQuadTree() {
     quadTree = new QuadTree(QUADTREE_CAPACITY, new Rectangle(0, 0, width + 1, height + 1));
-    for (Person person : people) {
+    for (Person person : sus) {
       quadTree.insert(person);
     }
   }
