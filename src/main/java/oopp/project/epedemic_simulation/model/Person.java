@@ -4,6 +4,7 @@ public class Person {
   public int x;
   public int y;
   public HealthState state;
+  public int time;
 
   // Konstruktor
   public Person(int x, int y, HealthState state) {
@@ -40,7 +41,17 @@ public class Person {
 
   // ändrar state
   public void changeState() {
-    PersonState.changeState(this);
+    switch (this.state) {
+      case HealthState.Susceptible:
+        this.state = HealthState.Exposed;
+        break;
+      case HealthState.Exposed:
+        this.state = HealthState.Infected;
+        break;
+      case HealthState.Infected:
+        this.state = HealthState.Removed;
+        break;
+    }
   }
 
   // flyttar på personen

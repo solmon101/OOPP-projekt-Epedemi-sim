@@ -8,8 +8,8 @@ public class Region implements Simulation {
 
   private int width;
   private int height;
-  private final ArrayList<SetEntry> infected = new ArrayList<>();
-  private ArrayList<SetEntry> exposed = new ArrayList<>();
+  private final ArrayList<Person> infected = new ArrayList<>();
+  private ArrayList<Person> exposed = new ArrayList<>();
   private int population;
   private int dead = 0;
   private Infection infection;
@@ -27,32 +27,31 @@ public class Region implements Simulation {
     this.infection = infection;
   }
 
+  // Kollar vilka som är tillräckligt nära för att bli smittade
   public void checkInfected() {
     List<Person> newInfectied = new ArrayList<>();
-    for (SetEntry infected : this.infected) {
+    for (Person infected : this.infected) {
       for (Person person :
           quadTree.findClose(
-              infected.person, this.infection.getRadius(), new ArrayList<Person>(), null)) {
+              infected, this.infection.getRadius(), new ArrayList<Person>(), null)) {
         if (person.infect(this.infection)) {
           newInfectied.add(person);
           sus.remove(person);
         }
       }
     }
-    for (Person newInfected : newInfectied) {
-      infected.add(new SetEntry(newInfected, this.infection.getSickTime()));
-    }
+    infected.addAll(newInfectied);
   }
 
   // Uppdaterar tiden som alla infekterade har kvar tills de blir friska
   // Ändrar deras state om deras sjuktid har tagit slut, tar bort dem från infected
   private void updateInfected() {
-    Iterator<SetEntry> it = infected.iterator();
+    Iterator<Person> it = infected.iterator();
     while (it.hasNext()) {
-      SetEntry entry = it.next();
-      entry.time--;
-      if (entry.time <= 0) {
-        entry.person.changeState();
+      Person person = it.next();
+      person.time--;
+      if (person.time <= 0) {
+        person.changeState();
         it.remove();
       }
     }
@@ -61,13 +60,13 @@ public class Region implements Simulation {
   // Uppdaterar tiden som alla exposed har kvar tills de blir sjuka
   // Ändrar deras state om tiden har tagit slut, flyttar dem till infected
   public void updateExposed() {
-    for (SetEntry entry : exposed) {
-      entry.time--;
-      if (entry.time <= 0) {
-        exposed.remove(entry);
-        entry.time = infection.getSickTime();
-        infected.add(entry);
-        entry.person.changeState();
+    for (Person person : exposed) {
+      person.time--;
+      if (person.time <= 0) {
+        exposed.remove(person);
+        person.time = infection.getSickTime();
+        infected.add(person);
+        person.changeState();
       }
     }
   }
@@ -117,7 +116,7 @@ public class Region implements Simulation {
     infected.clear();
     Person patient0 = new Person(400, 400, HealthState.Infected);
     people.add(patient0);
-    this.infected.add(new SetEntry(patient0, this.infection.getSickTime()));
+    this.infected.add(patient0);
     for (int i = 0; i < this.population - 1; i++) {
       Person temp =
           new Person(random.nextInt(width), random.nextInt(height), HealthState.Susceptible);
