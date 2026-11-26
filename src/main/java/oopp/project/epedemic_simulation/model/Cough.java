@@ -1,16 +1,19 @@
 package oopp.project.epedemic_simulation.model;
 
-public class Cough implements Symptom{
-    // Detta är ett exempel på hur ett symptom kan se ut i koden
+public abstract class Cough implements Symptom {
+  // Detta är ett exempel på hur ett symptom kan se ut i koden
 
-    private final float specialInfectivity = 10;
-    private final float severity = 1;
+  private final int specialInfectivity = 10;
+  private final int severity = 1;
+  private final int radiusIncrease = 10;
 
-    public float getSpecialInfectivity(){
-        return this.specialInfectivity;
-    }
+  public int getSpecialInfectivity() {
+    return this.specialInfectivity;
+  }
 
-    public float getSeverity(){
-        return this.severity;
-    }
+  public int getSeverity() {
+    return this.severity;
+  }
+
+  public int getRadiusIncrease(){return this.radiusIncrease;}
 }

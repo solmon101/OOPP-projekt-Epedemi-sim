@@ -16,6 +16,10 @@ public class Infectivity {
   }
 
   public int getInfectionRate(ArrayList<Symptom> symptoms) {
-    return this.infectionRate;
+    int temp = 0;
+    for (Symptom symptom : symptoms){
+      temp += symptom.getSpecialInfectivity();
+    }
+    return this.infectionRate + temp;
   }
 }

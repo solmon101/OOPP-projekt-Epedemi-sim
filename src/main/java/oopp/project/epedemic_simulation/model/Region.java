@@ -32,8 +32,7 @@ public class Region implements Simulation {
     List<Person> newInfectied = new ArrayList<>();
     for (Person infected : this.infected) {
       for (Person person :
-          quadTree.findClose(
-              infected, this.infection.getRadius(), new ArrayList<Person>(), null)) {
+          quadTree.findClose(infected, this.infection.getRadius(), new ArrayList<Person>(), null)) {
         if (person.infect(this.infection)) {
           newInfectied.add(person);
           sus.remove(person);

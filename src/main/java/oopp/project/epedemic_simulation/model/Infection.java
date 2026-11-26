@@ -21,7 +21,11 @@ public class Infection {
   }
 
   public int getRadius() {
-    return this.radius;
+    int temp = 0;
+    for (Symptom symptom : symptoms){
+      temp += symptom.getRadiusIncrease();
+    }
+    return this.radius+temp;
   }
 
   public int getIncubationPeriod() {
@@ -32,11 +36,11 @@ public class Infection {
     return this.sickTime;
   }
 
-  public void addSymptom(Symptom symptom){
+  public void addSymptom(Symptom symptom) {
     this.symptoms.add(symptom);
   }
 
-  public void removeSymptom(Symptom symptom){
+  public void removeSymptom(Symptom symptom) {
     this.symptoms.remove(symptom);
   }
 }
