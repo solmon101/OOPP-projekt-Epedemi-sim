@@ -15,5 +15,7 @@ public abstract class Cough implements Symptom {
     return this.severity;
   }
 
-  public int getRadiusIncrease(){return this.radiusIncrease;}
+  public int getRadiusIncrease() {
+    return this.radiusIncrease;
+  }
 }

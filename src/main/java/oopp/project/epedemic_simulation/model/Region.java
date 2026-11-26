@@ -39,7 +39,7 @@ public class Region implements Simulation {
         }
       }
     }
-    infected.addAll(newInfectied);
+    exposed.addAll(newInfectied);
   }
 
   // Uppdaterar tiden som alla infekterade har kvar tills de blir friska
@@ -48,9 +48,9 @@ public class Region implements Simulation {
     Iterator<Person> it = infected.iterator();
     while (it.hasNext()) {
       Person person = it.next();
-      person.time--;
-      if (person.time <= 0) {
-        person.changeState();
+      person.updateTime();
+      if (person.getTime() <= 0) {
+        person.changeState(this.infection);
         it.remove();
       }
     }
@@ -59,13 +59,14 @@ public class Region implements Simulation {
   // Uppdaterar tiden som alla exposed har kvar tills de blir sjuka
   // Ändrar deras state om tiden har tagit slut, flyttar dem till infected
   public void updateExposed() {
-    for (Person person : exposed) {
-      person.time--;
-      if (person.time <= 0) {
-        exposed.remove(person);
-        person.time = infection.getSickTime();
+    Iterator<Person> it = exposed.iterator();
+    while (it.hasNext()) {
+      Person person = it.next();
+      person.updateTime();
+      if (person.getTime() <= 0) {
+        person.changeState(this.infection);
         infected.add(person);
-        person.changeState();
+        it.remove();
       }
     }
   }
@@ -106,6 +107,7 @@ public class Region implements Simulation {
     rebuildQuadTree();
     checkInfected();
     updateInfected();
+    updateExposed();
     notifyListeners();
   }
 
@@ -113,7 +115,7 @@ public class Region implements Simulation {
   public void reset() {
     people.clear();
     infected.clear();
-    Person patient0 = new Person(400, 400, HealthState.Infected);
+    Person patient0 = new Person(400, 400, HealthState.Infected, infection.getSickTime());
     people.add(patient0);
     this.infected.add(patient0);
     for (int i = 0; i < this.population - 1; i++) {

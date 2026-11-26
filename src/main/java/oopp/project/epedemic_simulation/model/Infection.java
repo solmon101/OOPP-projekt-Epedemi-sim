@@ -9,10 +9,11 @@ public class Infection {
   private int sickTime;
   private ArrayList<Symptom> symptoms = new ArrayList<>();
 
-  public Infection(int radius, int sickTime, int infectionRate) {
+  public Infection(int radius, int sickTime, int infectionRate, int incubationPeriod) {
     this.radius = radius;
     this.sickTime = sickTime;
     this.infectivity = new Infectivity(infectionRate);
+    this.incubationPeriod = incubationPeriod;
   }
 
   // Sannolikhet att en person blir infekterad, maten i Infectivity
@@ -22,10 +23,10 @@ public class Infection {
 
   public int getRadius() {
     int temp = 0;
-    for (Symptom symptom : symptoms){
+    for (Symptom symptom : symptoms) {
       temp += symptom.getRadiusIncrease();
     }
-    return this.radius+temp;
+    return this.radius + temp;
   }
 
   public int getIncubationPeriod() {
