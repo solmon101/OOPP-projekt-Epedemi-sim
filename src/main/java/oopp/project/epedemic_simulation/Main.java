@@ -9,7 +9,7 @@ import oopp.project.epedemic_simulation.view.SimulationWindow;
 
 public class Main {
 
-  private static final int POPULATION = 100000;
+  private static final int POPULATION = 1000;
   private static final int TICK_MS = 40; // about 25 updates per second
   private static final int PANEL_WIDTH = 800;
   private static final int PANEL_HEIGHT = 600;
@@ -17,7 +17,7 @@ public class Main {
   public static void main(String[] args) {
     PersonRenderer renderer = new PersonRenderer();
     Simulation region =
-        new Region(PANEL_WIDTH, PANEL_HEIGHT, POPULATION, new Infection(20, 70, 50));
+        new Region(PANEL_WIDTH, PANEL_HEIGHT, POPULATION, new Infection(20, 100, 50, 20));
     SimulationWindow window = new SimulationWindow(PANEL_WIDTH, PANEL_HEIGHT, renderer, region);
 
     region.reset();
