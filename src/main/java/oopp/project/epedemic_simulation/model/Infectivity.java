@@ -1,5 +1,7 @@
 package oopp.project.epedemic_simulation.model;
 
+import java.util.ArrayList;
+
 public class Infectivity {
   public int infectionRate;
 
@@ -13,7 +15,7 @@ public class Infectivity {
     this.infectionRate = rate;
   }
 
-  public int getInfectionRate() {
+  public int getInfectionRate(ArrayList<Symptom> symptoms) {
     return this.infectionRate;
   }
 }

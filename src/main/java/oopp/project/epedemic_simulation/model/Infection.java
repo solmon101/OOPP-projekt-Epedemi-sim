@@ -1,10 +1,13 @@
 package oopp.project.epedemic_simulation.model;
 
+import java.util.ArrayList;
+
 public class Infection {
   private int radius;
   private int incubationPeriod;
   public Infectivity infectivity;
   private int sickTime;
+  private ArrayList<Symptom> symptoms = new ArrayList<>();
 
   public Infection(int radius, int sickTime, int infectionRate) {
     this.radius = radius;
@@ -14,7 +17,7 @@ public class Infection {
 
   // Sannolikhet att en person blir infekterad, maten i Infectivity
   public boolean infect() {
-    return (int) (Math.random() * 1000) <= this.infectivity.infectionRate;
+    return (int) (Math.random() * 1000) <= this.infectivity.getInfectionRate(symptoms);
   }
 
   public int getRadius() {
@@ -27,5 +30,13 @@ public class Infection {
 
   public int getSickTime() {
     return this.sickTime;
+  }
+
+  public void addSymptom(Symptom symptom){
+    this.symptoms.add(symptom);
+  }
+
+  public void removeSymptom(Symptom symptom){
+    this.symptoms.remove(symptom);
   }
 }

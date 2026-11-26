@@ -7,7 +7,7 @@ public class PersonState {
   public static void changeState(Person person) {
     switch (person.state) {
       case HealthState.Susceptible:
-        person.state = HealthState.Infected;
+        person.state = HealthState.Exposed;
         break;
       case HealthState.Exposed:
         person.state = HealthState.Infected;

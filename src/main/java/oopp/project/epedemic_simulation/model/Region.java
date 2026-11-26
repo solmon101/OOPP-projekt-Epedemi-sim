@@ -6,21 +6,19 @@ import java.util.List;
 
 public class Region implements Simulation {
 
-  public HashMap<Point, HashSet<Person>> coords = new HashMap<>();
-  public int width;
-  public int height;
-  private final List<SetEntry> infected = new ArrayList<>();
-  public HashSet<SetEntry> exposed = new HashSet<>();
-  public HashSet<Person> risked = new HashSet<>();
-  public int population;
-  public int dead = 0;
-  public Infection infection;
+  private int width;
+  private int height;
+  private final ArrayList<SetEntry> infected = new ArrayList<>();
+  private ArrayList<SetEntry> exposed = new ArrayList<>();
+  private int population;
+  private int dead = 0;
+  private Infection infection;
   private final List<SimulationListener> listeners = new ArrayList<>();
   private Random random = new Random();
   private QuadTree quadTree;
-  private final List<Person> people = new ArrayList<>();
+  private final ArrayList<Person> people = new ArrayList<>();
   private final HashSet<Person> sus = new HashSet<>();
-  int QUADTREE_CAPACITY = 8;
+  private int QUADTREE_CAPACITY = 8;
 
   public Region(int width, int height, int population, Infection infection) {
     this.width = width;
@@ -120,8 +118,6 @@ public class Region implements Simulation {
     Person patient0 = new Person(400, 400, HealthState.Infected);
     people.add(patient0);
     this.infected.add(new SetEntry(patient0, this.infection.getSickTime()));
-    this.coords.put(
-        new Point(patient0.getX(), patient0.getY()), new HashSet<>(patient0.hashCode()));
     for (int i = 0; i < this.population - 1; i++) {
       Person temp =
           new Person(random.nextInt(width), random.nextInt(height), HealthState.Susceptible);

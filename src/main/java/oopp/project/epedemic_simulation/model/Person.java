@@ -44,12 +44,12 @@ public class Person {
   }
 
   // flyttar på personen
-  public void move(int width, int hiegth) {
+  public void move(int width, int heigth) {
     double distance = Math.random() * 10;
     double angle = Math.random() * 2 * Math.PI;
     this.x += (int) Math.round(Math.cos(angle) * distance);
     this.y += (int) Math.round(Math.sin(angle) * distance);
     this.x = Math.min(Math.max(0, this.x), width);
-    this.y = Math.min(Math.max(0, this.y), hiegth);
+    this.y = Math.min(Math.max(0, this.y), heigth);
   }
 }
