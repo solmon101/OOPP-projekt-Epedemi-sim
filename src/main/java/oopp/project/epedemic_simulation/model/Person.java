@@ -1,8 +1,13 @@
 package oopp.project.epedemic_simulation.model;
 
+import java.awt.*;
+
 public class Person {
-  public int x;
-  public int y;
+  private int x;
+  private int y;
+  private final int homeX;
+  private final int homeY;
+
   public HealthState state;
   public int time;
 
@@ -15,16 +20,12 @@ public class Person {
     }
     this.x = x;
     this.y = y;
+    this.homeX = x;
+    this.homeY = y;
   }
 
   public Person(int x, int y, HealthState state, int time) {
-    if (state.equals(HealthState.Infected)) {
-      this.state = HealthState.Infected;
-    } else {
-      this.state = HealthState.Susceptible;
-    }
-    this.x = x;
-    this.y = y;
+    this(x, y, state);
     this.time = time;
   }
 
@@ -36,6 +37,8 @@ public class Person {
   public int getY() {
     return this.y;
   }
+
+  public Point getHome(){ return new Point(homeX, homeY); }
 
   public HealthState getState() {
     return this.state;
@@ -69,13 +72,10 @@ public class Person {
   }
 
   // flyttar på personen
-  public void move(int width, int height) {
-    double distance = Math.random() * 10;
-    double angle = Math.random() * 2 * Math.PI;
-    this.x += (int) Math.round(Math.cos(angle) * distance);
-    this.y += (int) Math.round(Math.sin(angle) * distance);
-    this.x = Math.min(Math.max(0, this.x), width);
-    this.y = Math.min(Math.max(0, this.y), height);
+  public void move(Movement movement) {
+    Point nextPoint = movement.nextPosition(x,y);
+    x = nextPoint.x;
+    y = nextPoint.y;
   }
 
   public void updateTime() {
@@ -85,4 +85,6 @@ public class Person {
   public int getTime() {
     return this.time;
   }
+  public ClosedLocation getWorkplace() { return null; }
+
 }
