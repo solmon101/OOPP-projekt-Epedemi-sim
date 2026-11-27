@@ -69,13 +69,13 @@ public class Person {
   }
 
   // flyttar på personen
-  public void move(int width, int heigth) {
+  public void move(int width, int height) {
     double distance = Math.random() * 10;
     double angle = Math.random() * 2 * Math.PI;
     this.x += (int) Math.round(Math.cos(angle) * distance);
     this.y += (int) Math.round(Math.sin(angle) * distance);
     this.x = Math.min(Math.max(0, this.x), width);
-    this.y = Math.min(Math.max(0, this.y), heigth);
+    this.y = Math.min(Math.max(0, this.y), height);
   }
 
   public void updateTime() {
