@@ -1,90 +1,101 @@
 package oopp.project.epedemic_simulation.model;
 
-import java.awt.*;
+import java.awt.Point;
+import java.util.Objects;
 
 public class Person {
-  private int x;
-  private int y;
-  private final int homeX;
-  private final int homeY;
+    private int x;
+    private int y;
+    private final int homeX;
+    private final int homeY;
 
-  public HealthState state;
-  public int time;
+    private HealthState state;
+    private int time;
 
-  // Konstruktor
-  public Person(int x, int y, HealthState state) {
-    if (state.equals(HealthState.Infected)) {
-      this.state = HealthState.Infected;
-    } else {
-      this.state = HealthState.Susceptible;
+    private ClosedLocation workplace;
+    private Activity activity = Wandering.INSTANCE;
+
+    public Person(int x, int y, HealthState state) {
+        this.x = x;
+        this.y = y;
+        this.homeX = x;
+        this.homeY = y;
+        this.state = state;
     }
-    this.x = x;
-    this.y = y;
-    this.homeX = x;
-    this.homeY = y;
-  }
 
-  public Person(int x, int y, HealthState state, int time) {
-    this(x, y, state);
-    this.time = time;
-  }
-
-  // getters
-  public int getX() {
-    return this.x;
-  }
-
-  public int getY() {
-    return this.y;
-  }
-
-  public Point getHome(){ return new Point(homeX, homeY); }
-
-  public HealthState getState() {
-    return this.state;
-  }
-
-  // gör personen sjuk om matten tillåter
-  public boolean infect(Infection infection) {
-    if (infection.infect() && this.state == HealthState.Susceptible) {
-      this.time = infection.getIncubationPeriod();
-      this.changeState(infection);
-      return true;
+    public Person(int x, int y, HealthState state, int time) {
+        this(x, y, state);
+        this.time = time;
     }
-    return false;
-  }
 
-  // ändrar state
-  public void changeState(Infection infection) {
-    switch (this.state) {
-      case HealthState.Susceptible:
-        this.state = HealthState.Exposed;
-        this.time = infection.getIncubationPeriod();
-        break;
-      case HealthState.Exposed:
-        this.state = HealthState.Infected;
-        this.time = infection.getSickTime();
-        break;
-      case HealthState.Infected:
-        this.state = HealthState.Removed;
-        break;
+    public void update(World world) {
+        Activity next = activity.update(this, world);
+        activity =
+                Objects.requireNonNull(
+                        next, () -> activity.getClass().getSimpleName() + " returnerade null");
     }
-  }
 
-  // flyttar på personen
-  public void move(Movement movement) {
-    Point nextPoint = movement.nextPosition(x,y);
-    x = nextPoint.x;
-    y = nextPoint.y;
-  }
+    void move(Movement movement) {
+        Point next = movement.nextPosition(x, y);
+        x = next.x;
+        y = next.y;
+    }
 
-  public void updateTime() {
-    this.time--;
-  }
+    Point getHome() {
+        return new Point(homeX, homeY);
+    }
 
-  public int getTime() {
-    return this.time;
-  }
-  public ClosedLocation getWorkplace() { return null; }
+    public boolean infect(Infection infection) {
+        if (state == HealthState.Susceptible && infection.infect()) {
+            changeState(infection);
+            return true;
+        }
+        return false;
+    }
 
+    public void changeState(Infection infection) {
+        switch (state) {
+            case Susceptible:
+                state = HealthState.Exposed;
+                time = infection.getIncubationPeriod();
+                break;
+            case Exposed:
+                state = HealthState.Infected;
+                time = infection.getSickTime();
+                break;
+            case Infected:
+                state = HealthState.Removed;
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void updateTime() {
+        time--;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public HealthState getState() {
+        return state;
+    }
+
+    public int getTime() {
+        return time;
+    }
+
+    public ClosedLocation getWorkplace() {
+        return workplace;
+    }
+
+    void setWorkplace(ClosedLocation workplace) {
+        this.workplace = workplace;
+    }
 }

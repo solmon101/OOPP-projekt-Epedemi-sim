@@ -4,5 +4,8 @@ import java.util.Random;
 
 public interface World {
     Movement getWanderMovement();
+
     Random getRandom();
+
+    LocationPicker getLocationPicker();
 }
