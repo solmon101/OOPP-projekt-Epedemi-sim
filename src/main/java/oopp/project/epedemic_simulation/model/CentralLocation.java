@@ -4,19 +4,19 @@ import java.awt.*;
 import java.util.Random;
 
 public interface CentralLocation {
-    String getName();
+  String getName();
 
-    int getX();
+  int getX();
 
-    int getY();
+  int getY();
 
-    int getRadius();
+  int getRadius();
 
-    boolean canEnter(Person person);
+  boolean canEnter(Person person);
 
-    int getStayTime(Random random);
+  int getStayTime(Random random);
 
-    Point randomSpot(Random random);
+  Point randomSpot(Random random);
 
-    Movement getInteriorMovement();
+  Movement getInteriorMovement();
 }

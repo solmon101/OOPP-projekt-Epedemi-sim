@@ -3,9 +3,9 @@ package oopp.project.epedemic_simulation.model;
 import java.util.Random;
 
 public interface World {
-    Movement getWanderMovement();
+  Movement getWanderMovement();
 
-    Random getRandom();
+  Random getRandom();
 
-    LocationPicker getLocationPicker();
+  LocationPicker getLocationPicker();
 }

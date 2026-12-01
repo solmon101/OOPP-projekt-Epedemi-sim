@@ -1,13 +1,13 @@
 package oopp.project.epedemic_simulation.model;
 
 public interface ReadableRegion {
-    void forEachPerson(PersonVisitor personVisitor);
+  void forEachPerson(PersonVisitor personVisitor);
 
-    void forEachLocation(LocationVisitor visitor);
+  void forEachLocation(LocationVisitor visitor);
 
-    int getPopulation();
+  int getPopulation();
 
-    int getNrDead();
+  int getNrDead();
 
-    void addListener(SimulationListener listener);
+  void addListener(SimulationListener listener);
 }
