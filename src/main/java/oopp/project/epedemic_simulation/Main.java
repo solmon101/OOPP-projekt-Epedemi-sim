@@ -3,9 +3,11 @@ package oopp.project.epedemic_simulation;
 import static com.raylib.Raylib.*;
 
 import java.util.Random;
+import oopp.project.epedemic_simulation.controller.Button;
+import oopp.project.epedemic_simulation.controller.DropDown;
+import oopp.project.epedemic_simulation.controller.Slider;
 import oopp.project.epedemic_simulation.model.*;
-
-import oopp.project.epedemic_simulation.view.ControllWindow;
+import oopp.project.epedemic_simulation.view.ControlWindow;
 import oopp.project.epedemic_simulation.view.LocationRenderer;
 import oopp.project.epedemic_simulation.view.PersonRenderer;
 import oopp.project.epedemic_simulation.view.SimulationWindow;
@@ -22,19 +24,35 @@ public class Main {
 
   public static void main(String[] args) {
     Random random = new Random();
-    
     Locations locations = createLocations(random);
     Infection infection = new Infection(20, 100, 5, 20);
-    
-    ControllWindow controllWindow = new ControllWindow(CONTROL_PANEL_WIDTH, PANEL_HEIGHT);
-    
+
+    SimulationClock clock = new SimulationClock();
+
+    ControlWindow controlWindow = new ControlWindow(CONTROL_PANEL_WIDTH, HEIGHT);
+    controlWindow
+        .add(
+            new DropDown(
+                i -> System.out.println("symptom " + i),
+                "Fever",
+                "Cough",
+                "Vomit",
+                "Rash",
+                "Sneeze"))
+        .add(new Slider("Infection rate", 0f, 1f, 0.3f, v -> System.out.println("rate " + v)))
+        .add(new Button(() -> clock.isRunning() ? "Pause" : "Start", clock::toggle));
+
     Simulation region =
         new Region(MAIN_WIDTH, HEIGHT, WORLD_WIDTH, POPULATION, infection, locations, random);
 
     SimulationWindow window =
         new SimulationWindow(
-            WORLD_WIDTH, HEIGHT, MAIN_WIDTH, new PersonRenderer(), new LocationRenderer(), region, controllWindow);
-    
+            HEIGHT,
+            MAIN_WIDTH,
+            new PersonRenderer(),
+            new LocationRenderer(),
+            region,
+            controlWindow);
 
     region.reset();
     while (!WindowShouldClose()) {
