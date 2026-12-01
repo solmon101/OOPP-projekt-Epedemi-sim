@@ -4,6 +4,8 @@ import static com.raylib.Raylib.*;
 
 import java.util.Random;
 import oopp.project.epedemic_simulation.model.*;
+
+import oopp.project.epedemic_simulation.view.ControllWindow;
 import oopp.project.epedemic_simulation.view.LocationRenderer;
 import oopp.project.epedemic_simulation.view.PersonRenderer;
 import oopp.project.epedemic_simulation.view.SimulationWindow;
@@ -11,22 +13,28 @@ import oopp.project.epedemic_simulation.view.SimulationWindow;
 public class Main {
 
   private static final int POPULATION = 1000;
+
   private static final int MAIN_WIDTH = 800;
   private static final int SIDE_WIDTH = 200;
   private static final int WORLD_WIDTH = MAIN_WIDTH + SIDE_WIDTH;
   private static final int HEIGHT = 600;
+  private static final int CONTROL_PANEL_WIDTH = 250;
 
   public static void main(String[] args) {
     Random random = new Random();
+    
     Locations locations = createLocations(random);
     Infection infection = new Infection(20, 100, 5, 20);
-
+    
+    ControllWindow controllWindow = new ControllWindow(CONTROL_PANEL_WIDTH, PANEL_HEIGHT);
+    
     Simulation region =
         new Region(MAIN_WIDTH, HEIGHT, WORLD_WIDTH, POPULATION, infection, locations, random);
 
     SimulationWindow window =
         new SimulationWindow(
-            WORLD_WIDTH, HEIGHT, MAIN_WIDTH, new PersonRenderer(), new LocationRenderer(), region);
+            WORLD_WIDTH, HEIGHT, MAIN_WIDTH, new PersonRenderer(), new LocationRenderer(), region, controllWindow);
+    
 
     region.reset();
     while (!WindowShouldClose()) {
