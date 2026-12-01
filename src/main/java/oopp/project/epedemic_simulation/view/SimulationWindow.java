@@ -12,20 +12,27 @@ import static com.raylib.Raylib.SetTargetFPS;
 import oopp.project.epedemic_simulation.model.ReadableRegion;
 
 public class SimulationWindow {
-  private final PersonRenderer renderer;
+  private final PersonRenderer personRenderer;
+  private final LocationRenderer locationRenderer;
   private final ReadableRegion region;
+  private final int mainWidth;
   private final int height;
   private final ControllWindow controllWindow;
 
   public SimulationWindow(
-      int panelWidth,
+      int worldWidth,
       int height,
-      PersonRenderer renderer,
-      ReadableRegion region,
+      int mainWidth,
+      PersonRenderer personRenderer,
+      LocationRenderer locationRenderer,
+      ReadableRegion region, 
       ControllWindow controllWindow) {
-    InitWindow(panelWidth + controllWindow.getWidth(), height, "EpedemiSimulator");
+    InitWindow(worldWidth + controllWindow.getWidth(), height, "EpedemiSimulator");
     SetTargetFPS(60);
-    this.renderer = renderer;
+    this.mainWidth = mainWidth;
+    this.height = height;
+    this.personRenderer = personRenderer;
+    this.locationRenderer = locationRenderer;
     this.region = region;
     this.height = height;
     this.controllWindow = controllWindow;
@@ -38,9 +45,13 @@ public class SimulationWindow {
   private void draw() {
     BeginDrawing();
     ClearBackground(RAYWHITE);
+
     controllWindow.draw();
-    region.forEachPerson((x, y, state) -> renderer.draw(x + controllWindow.getWidth(), y, state));
+    DrawRectangleLines(0, 0, mainWidth, height, GRAY);
+    region.forEachLocation(locationRenderer::draw);
+    region.forEachPerson(personRenderer::draw);
     DrawLine(controllWindow.getWidth(), 0, controllWindow.getWidth(), height, LIGHTGRAY);
+
     EndDrawing();
   }
 }

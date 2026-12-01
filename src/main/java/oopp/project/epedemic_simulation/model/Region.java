@@ -1,108 +1,88 @@
 package oopp.project.epedemic_simulation.model;
 
-import java.awt.*;
-import java.util.*;
+import java.awt.Rectangle;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Random;
+import java.util.Set;
 
-public class Region implements Simulation {
+public class Region implements Simulation, World {
+  private static final int QUADTREE_CAPACITY = 8;
+  private static final int WANDER_STEP = 10;
+  private static final double WORKER_SHARE = 0.8;
 
-  private int width;
-  private int height;
-  private final ArrayList<Person> infected = new ArrayList<>();
-  private ArrayList<Person> exposed = new ArrayList<>();
-  private int population;
-  private int dead = 0;
-  private Infection infection;
+  private final int width;
+  private final int height;
+  private final int population;
+  private final Infection infection;
+  private final Locations locations;
+  private final Random random;
+  private final Movement wanderMovement;
+  private final int worldWidth;
+
+  private final List<Person> people = new ArrayList<>();
+  private final List<Person> exposed = new ArrayList<>();
+  private final List<Person> infected = new ArrayList<>();
+  private final Set<Person> susceptible = new HashSet<>();
   private final List<SimulationListener> listeners = new ArrayList<>();
-  private Random random = new Random();
-  private QuadTree quadTree;
-  private final ArrayList<Person> people = new ArrayList<>();
-  private final HashSet<Person> sus = new HashSet<>();
-  private int QUADTREE_CAPACITY = 8;
 
-  public Region(int width, int height, int population, Infection infection) {
+  private QuadTree quadTree;
+  private int dead = 0;
+
+  public Region(
+      int width,
+      int height,
+      int worldWidth,
+      int population,
+      Infection infection,
+      Locations locations,
+      Random random) {
     this.width = width;
     this.height = height;
+    this.worldWidth = worldWidth;
     this.population = population;
     this.infection = infection;
-  }
-
-  // Kollar vilka som är tillräckligt nära för att bli smittade
-  public void checkInfected() {
-    List<Person> newInfectied = new ArrayList<>();
-    for (Person infected : this.infected) {
-      for (Person person :
-          quadTree.findClose(infected, this.infection.getRadius(), new ArrayList<Person>(), null)) {
-        if (person.infect(this.infection)) {
-          newInfectied.add(person);
-          sus.remove(person);
-        }
-      }
-    }
-    exposed.addAll(newInfectied);
-  }
-
-  // Uppdaterar tiden som alla infekterade har kvar tills de blir friska
-  // Ändrar deras state om deras sjuktid har tagit slut, tar bort dem från infected
-  private void updateInfected() {
-    Iterator<Person> it = infected.iterator();
-    while (it.hasNext()) {
-      Person person = it.next();
-      person.updateTime();
-      if (person.getTime() <= 0) {
-        person.changeState(this.infection);
-        it.remove();
-      }
-    }
-  }
-
-  // Uppdaterar tiden som alla exposed har kvar tills de blir sjuka
-  // Ändrar deras state om tiden har tagit slut, flyttar dem till infected
-  public void updateExposed() {
-    Iterator<Person> it = exposed.iterator();
-    while (it.hasNext()) {
-      Person person = it.next();
-      person.updateTime();
-      if (person.getTime() <= 0) {
-        person.changeState(this.infection);
-        infected.add(person);
-        it.remove();
-      }
-    }
+    this.locations = locations;
+    this.random = random;
+    this.wanderMovement = new RandomWalk(WANDER_STEP, random, new Bounds(0, width, 0, height));
   }
 
   @Override
-  public void forEachPerson(PersonVisitor personVisitor) {
-    for (Person person : people) {
-      personVisitor.visit(person.getX(), person.getY(), person.getState());
+  public void reset() {
+    people.clear();
+    exposed.clear();
+    infected.clear();
+    susceptible.clear();
+    dead = 0;
+
+    Person patient0 =
+        new Person(width / 2, height / 2, HealthState.Infected, infection.getSickTime());
+    addPerson(patient0);
+    infected.add(patient0);
+
+    for (int i = 0; i < population - 1; i++) {
+      Person person =
+          new Person(random.nextInt(width), random.nextInt(height), HealthState.Susceptible);
+      addPerson(person);
+      susceptible.add(person);
     }
+    rebuildQuadTree();
+    notifyListeners();
   }
 
-  @Override
-  public int getPopulation() {
-    return this.population;
-  }
-
-  @Override
-  public int getNrDead() {
-    return this.dead;
-  }
-
-  @Override
-  public void addListener(SimulationListener listener) {
-    listeners.add(listener);
-  }
-
-  private void notifyListeners() {
-    for (SimulationListener l : this.listeners) {
-      l.onSimulationUpdated();
+  private void addPerson(Person person) {
+    if (random.nextDouble() < WORKER_SHARE) {
+      person.setWorkplace(locations.randomClosed(random));
     }
+    people.add(person);
   }
 
   @Override
   public void tick() {
     for (Person person : people) {
-      person.move(width, height);
+      person.update(this);
     }
     rebuildQuadTree();
     checkInfected();
@@ -111,27 +91,99 @@ public class Region implements Simulation {
     notifyListeners();
   }
 
-  @Override
-  public void reset() {
-    people.clear();
-    infected.clear();
-    Person patient0 = new Person(400, 400, HealthState.Infected, infection.getSickTime());
-    people.add(patient0);
-    this.infected.add(patient0);
-    for (int i = 0; i < this.population - 1; i++) {
-      Person temp =
-          new Person(random.nextInt(width), random.nextInt(height), HealthState.Susceptible);
-      people.add(temp);
-      sus.add(temp);
+  private void rebuildQuadTree() {
+    quadTree = new QuadTree(QUADTREE_CAPACITY, new Rectangle(0, 0, worldWidth + 1, height + 1));
+    for (Person person : susceptible) {
+      quadTree.insert(person);
     }
-    rebuildQuadTree();
-    notifyListeners();
   }
 
-  public void rebuildQuadTree() {
-    quadTree = new QuadTree(QUADTREE_CAPACITY, new Rectangle(0, 0, width + 1, height + 1));
-    for (Person person : sus) {
-      quadTree.insert(person);
+  private void checkInfected() {
+    if (susceptible.isEmpty()) return;
+    List<Person> newlyExposed = new ArrayList<>();
+    ArrayList<Person> close = new ArrayList<>();
+    for (Person sick : infected) {
+      close.clear();
+      for (Person person : quadTree.findClose(sick, infection.getRadius(), close, null)) {
+        if (person.infect(infection)) {
+          newlyExposed.add(person);
+          susceptible.remove(person);
+        }
+      }
+    }
+    exposed.addAll(newlyExposed);
+  }
+
+  private void updateInfected() {
+    Iterator<Person> it = infected.iterator();
+    while (it.hasNext()) {
+      Person person = it.next();
+      person.updateTime();
+      if (person.getTime() <= 0) {
+        person.changeState(infection);
+        it.remove();
+      }
+    }
+  }
+
+  private void updateExposed() {
+    Iterator<Person> it = exposed.iterator();
+    while (it.hasNext()) {
+      Person person = it.next();
+      person.updateTime();
+      if (person.getTime() <= 0) {
+        person.changeState(infection);
+        infected.add(person);
+        it.remove();
+      }
+    }
+  }
+
+  @Override
+  public Movement getWanderMovement() {
+    return wanderMovement;
+  }
+
+  @Override
+  public LocationPicker getLocationPicker() {
+    return locations;
+  }
+
+  @Override
+  public Random getRandom() {
+    return random;
+  }
+
+  @Override
+  public void forEachPerson(PersonVisitor visitor) {
+    for (Person person : people) {
+      visitor.visit(person.getX(), person.getY(), person.getState());
+    }
+  }
+
+  @Override
+  public void forEachLocation(LocationVisitor visitor) {
+    locations.forEach(visitor);
+  }
+
+  @Override
+  public int getPopulation() {
+    return population;
+  }
+
+  @Override
+  public int getNrDead() {
+    return dead;
+  }
+
+  @Override
+  public void addListener(SimulationListener listener) {
+    listeners.add(listener);
+  }
+
+  private void notifyListeners() {
+    for (SimulationListener listener : listeners) {
+      listener.onSimulationUpdated();
     }
   }
 }
