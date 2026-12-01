@@ -46,7 +46,6 @@ public class DropDown extends Widget {
     }
   }
 
-  /** Header only. The open list is drawn in drawOverlay() so it ends up on top. */
   @Override
   public void draw() {
     DrawRectangle(x, y, width, height, WHITE);

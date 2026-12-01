@@ -36,12 +36,10 @@ public class ControlWindow {
     return width;
   }
 
-  /** Input pass: call once per frame, before draw(). */
   public void update() {
     widgets.forEach(Widget::handleInput);
   }
 
-  /** Draw pass: only draws, never handles input. */
   public void draw() {
     DrawRectangle(0, 0, width, height, RAYWHITE);
     widgets.forEach(Widget::draw);

@@ -18,6 +18,5 @@ public abstract class Widget {
 
   public abstract void draw();
 
-  /** Drawn after every widget, for things that must appear on top. */
   public void drawOverlay() {}
 }
