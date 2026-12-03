@@ -1,36 +1,63 @@
 package oopp.project.epedemic_simulation.model;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 
 public class Infection {
-  private int radius;
-  private int incubationPeriod;
-  public Infectivity infectivity;
-  private int sickTime;
-  private ArrayList<Symptom> symptoms = new ArrayList<>();
+  private final int radius;
+  private final int incubationPeriod;
+  private final Infectivity infectivity;
+  private final int sickTime;
+  private final List<Symptom> symptoms = new ArrayList<>();
+  private final Random random;
 
-  public Infection(int radius, int sickTime, int infectionRate, int incubationPeriod) {
+  public Infection(int radius, int sickTime, double infectionRate, int incubationPeriod, Random random) {
+
+    if (radius < 0) {
+      throw new IllegalArgumentException("radius needs to be >= 0, got " + radius);
+    }
+    if (sickTime <= 0) {
+      throw new IllegalArgumentException("sickTime needs to be > 0, got " + sickTime);
+    }
+    if (incubationPeriod <= 0) {
+      throw new IllegalArgumentException(
+              "incubationPeriod needs to be > 0, got " + incubationPeriod);
+    }
+
     this.radius = radius;
     this.sickTime = sickTime;
     this.infectivity = new Infectivity(infectionRate);
     this.incubationPeriod = incubationPeriod;
+    this.random = random;
+  }
+
+  public static Infection fromR0(double r0, double density, int radius, int sickTime, int incubationPeriod, Random random) {
+    double c = InfectionMath.expectedContacts(density, radius);
+    double p = InfectionMath.probabilityFromR0(r0, c, sickTime);
+    return new Infection(radius, sickTime, p, incubationPeriod, random);
   }
 
   // Sannolikhet att en person blir infekterad, maten i Infectivity
   public boolean infect() {
-    return (int) (Math.random() * 1000) <= this.infectivity.getInfectionRate(symptoms);
+    return random.nextDouble() < this.infectivity.getInfectionRate(symptoms);
   }
 
   public int getRadius() {
-    int temp = 0;
+    int r = this.radius;
     for (Symptom symptom : symptoms) {
-      temp += symptom.getRadiusIncrease();
+      r += symptom.getRadiusIncrease();
     }
-    return this.radius + temp;
+    return Math.max(0, r);
   }
 
   public int getIncubationPeriod() {
     return this.incubationPeriod;
+  }
+
+  public double getInfectionProbability() {
+    return infectivity.getInfectionRate(symptoms);
   }
 
   public int getSickTime() {
@@ -44,4 +71,5 @@ public class Infection {
   public void removeSymptom(Symptom symptom) {
     this.symptoms.remove(symptom);
   }
+
 }

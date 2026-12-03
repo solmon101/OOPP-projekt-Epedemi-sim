@@ -7,6 +7,8 @@ import oopp.project.epedemic_simulation.model.*;
 import oopp.project.epedemic_simulation.view.PersonRenderer;
 import oopp.project.epedemic_simulation.view.SimulationWindow;
 
+import java.util.Random;
+
 public class Main {
 
   private static final int POPULATION = 1000;
@@ -16,8 +18,9 @@ public class Main {
 
   public static void main(String[] args) {
     PersonRenderer renderer = new PersonRenderer();
+    Random random = new Random();
     Simulation region =
-        new Region(PANEL_WIDTH, PANEL_HEIGHT, POPULATION, new Infection(20, 100, 50, 20));
+        new Region(PANEL_WIDTH, PANEL_HEIGHT, POPULATION, new Infection(20, 100, 50, 20, random));
     SimulationWindow window = new SimulationWindow(PANEL_WIDTH, PANEL_HEIGHT, renderer, region);
 
     region.reset();
