@@ -27,12 +27,8 @@ public class Main {
   public static void main(String[] args) {
     PersonRenderer renderer = new PersonRenderer();
     Random random = new Random();
-    Simulation region =
-        new Region(PANEL_WIDTH, PANEL_HEIGHT, POPULATION, new Infection(20, 100, 50, 20, random));
-    SimulationWindow window = new SimulationWindow(PANEL_WIDTH, PANEL_HEIGHT, renderer, region);
-    Random random = new Random();
     Locations locations = createLocations(random);
-    Infection infection = new Infection(20, 100, 5, 20);
+    Infection infection = new Infection(20, 100, 5, 20, random);
 
     SimulationClock clock = new SimulationClock();
 
