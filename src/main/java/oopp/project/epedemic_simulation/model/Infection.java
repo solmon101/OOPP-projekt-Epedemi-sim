@@ -33,13 +33,14 @@ public class Infection {
     this.random = random;
   }
 
+  // Make a new infection from inserting r0, density, etc.
   public static Infection fromR0(double r0, double density, int radius, int sickTime, int incubationPeriod, Random random) {
     double c = InfectionMath.expectedContacts(density, radius);
     double p = InfectionMath.probabilityFromR0(r0, c, sickTime);
     return new Infection(radius, sickTime, p, incubationPeriod, random);
   }
 
-  // Sannolikhet att en person blir infekterad, maten i Infectivity
+  // If the person going to get infected
   public boolean infect() {
     return random.nextDouble() < this.infectivity.getInfectionRate(symptoms);
   }

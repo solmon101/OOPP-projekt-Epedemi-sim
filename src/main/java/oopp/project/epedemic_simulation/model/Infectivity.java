@@ -9,7 +9,6 @@ public class Infectivity {
     setInfectionRate(rate);
   }
 
-  // Någonstans här ska matten in (antagligen setInfectionRate())
 
   public void setInfectionRate(double rate) {
     if (rate < 0.0 || rate > 1.0) {

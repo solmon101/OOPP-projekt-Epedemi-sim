@@ -62,7 +62,7 @@ public class InfectionTest {
     }
 
     @Test
-    void fromR0GivesProbabilityThatReproducesR0() {
+    void fromR0GivesPThatReproducesR0() {
         Infection inf = Infection.fromR0(2.5, 0.5, 2, 168, 72, new Random(1));
         double c = InfectionMath.expectedContacts(0.5, 2);
         double r0 = InfectionMath.r0(inf.getInfectionProbability(), c, 168);
