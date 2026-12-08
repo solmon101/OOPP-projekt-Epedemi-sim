@@ -12,6 +12,8 @@ import oopp.project.epedemic_simulation.view.LocationRenderer;
 import oopp.project.epedemic_simulation.view.PersonRenderer;
 import oopp.project.epedemic_simulation.view.SimulationWindow;
 
+import java.util.Random;
+
 public class Main {
 
   private static final int POPULATION = 1000;
@@ -23,9 +25,10 @@ public class Main {
   private static final int CONTROL_PANEL_WIDTH = 250;
 
   public static void main(String[] args) {
+    PersonRenderer renderer = new PersonRenderer();
     Random random = new Random();
     Locations locations = createLocations(random);
-    Infection infection = new Infection(20, 100, 5, 20);
+    Infection infection = new Infection(20, 100, 5, 20, random);
 
     SimulationClock clock = new SimulationClock();
 

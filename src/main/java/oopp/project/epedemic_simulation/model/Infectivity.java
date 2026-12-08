@@ -1,25 +1,27 @@
 package oopp.project.epedemic_simulation.model;
 
-import java.util.ArrayList;
+import java.util.List;
 
 public class Infectivity {
-  private int infectionRate;
+  private double infectionRate;
 
-  public Infectivity(int rate) {
-    this.infectionRate = rate;
+  public Infectivity(double rate) {
+    setInfectionRate(rate);
   }
 
-  // Någonstans här ska matten in (antagligen setInfectionRate())
 
-  public void setInfectionRate(int rate) {
-    this.infectionRate = rate;
-  }
-
-  public int getInfectionRate(ArrayList<Symptom> symptoms) {
-    int temp = 0;
-    for (Symptom symptom : symptoms) {
-      temp += symptom.getSpecialInfectivity();
+  public void setInfectionRate(double rate) {
+    if (rate < 0.0 || rate > 1.0) {
+      throw new IllegalArgumentException("rate needs to be 0-1, got " + rate);
     }
-    return this.infectionRate + temp;
+    this.infectionRate = rate;
+  }
+
+  public double getInfectionRate(List<Symptom> symptoms) {
+    double rate = this.infectionRate;
+    for (Symptom symptom : symptoms) {
+      rate = rate * symptom.getInfectivityMultiplier();
+    }
+    return Math.min(1.0, Math.max(0.0, rate));
   }
 }
