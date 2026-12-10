@@ -5,15 +5,9 @@ import static com.raylib.Raylib.*;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Random;
-import oopp.project.epedemic_simulation.controller.Button;
-import oopp.project.epedemic_simulation.controller.DropDown;
-import oopp.project.epedemic_simulation.controller.Slider;
+import oopp.project.epedemic_simulation.map.GeoJsonParser;
 import oopp.project.epedemic_simulation.map.NominatimClient;
 import oopp.project.epedemic_simulation.model.*;
-import oopp.project.epedemic_simulation.view.ControlWindow;
-import oopp.project.epedemic_simulation.view.LocationRenderer;
-import oopp.project.epedemic_simulation.view.PersonRenderer;
-import oopp.project.epedemic_simulation.view.SimulationWindow;
 
 public class Main {
 
@@ -26,6 +20,7 @@ public class Main {
   private static final int CONTROL_PANEL_WIDTH = 250;
 
   public static void main(String[] args) {
+    /*
     PersonRenderer renderer = new PersonRenderer();
     Random random = new Random();
     Locations locations = createLocations(random);
@@ -64,11 +59,12 @@ public class Main {
       window.update();
     }
     CloseWindow();
+    */
     NominatimClient client = new NominatimClient(Path.of("cashe"));
     try {
       String respense = client.FetchBoundary("Göteborg");
-      IO.println(respense.length());
-      IO.println(respense.substring(0, 300));
+      GeoJsonParser parser = new GeoJsonParser();
+      parser.firstBoundary(respense);
     } catch (IOException | InterruptedException e) {
       IO.println(e);
     }
