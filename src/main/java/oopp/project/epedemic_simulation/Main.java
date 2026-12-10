@@ -66,7 +66,7 @@ public class Main {
     CloseWindow();
     NominatimClient client = new NominatimClient(Path.of("cashe"));
     try {
-      String respense = client.FetchBoundary("Stockholm");
+      String respense = client.FetchBoundary("Göteborg");
       IO.println(respense.length());
       IO.println(respense);
     } catch (IOException | InterruptedException e) {
