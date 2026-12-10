@@ -2,17 +2,18 @@ package oopp.project.epedemic_simulation;
 
 import static com.raylib.Raylib.*;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.Random;
 import oopp.project.epedemic_simulation.controller.Button;
 import oopp.project.epedemic_simulation.controller.DropDown;
 import oopp.project.epedemic_simulation.controller.Slider;
+import oopp.project.epedemic_simulation.map.NominatimClient;
 import oopp.project.epedemic_simulation.model.*;
 import oopp.project.epedemic_simulation.view.ControlWindow;
 import oopp.project.epedemic_simulation.view.LocationRenderer;
 import oopp.project.epedemic_simulation.view.PersonRenderer;
 import oopp.project.epedemic_simulation.view.SimulationWindow;
-
-import java.util.Random;
 
 public class Main {
 
@@ -28,7 +29,7 @@ public class Main {
     PersonRenderer renderer = new PersonRenderer();
     Random random = new Random();
     Locations locations = createLocations(random);
-    Infection infection = new Infection(20, 100, 5, 20, random);
+    Infection infection = new Infection(20, 100, 0.005, 20, random);
 
     SimulationClock clock = new SimulationClock();
 
@@ -63,6 +64,14 @@ public class Main {
       window.update();
     }
     CloseWindow();
+    NominatimClient client = new NominatimClient(Path.of("cashe"));
+    try {
+      String respense = client.FetchBoundary("Stockholm");
+      IO.println(respense.length());
+      IO.println(respense);
+    } catch (IOException | InterruptedException e) {
+      IO.println(e);
+    }
   }
 
   private static Locations createLocations(Random random) {

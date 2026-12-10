@@ -7,7 +7,9 @@ public abstract class Cough implements Symptom {
   private final int severity = 1;
   private final int radiusIncrease = 10;
 
-  public double getInfectivityMultiplier() { return this.specialInfectivity; }
+  public double getInfectivityMultiplier() {
+    return this.specialInfectivity;
+  }
 
   public int getSeverity() {
     return this.severity;

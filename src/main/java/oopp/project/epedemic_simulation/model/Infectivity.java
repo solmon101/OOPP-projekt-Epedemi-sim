@@ -9,7 +9,6 @@ public class Infectivity {
     setInfectionRate(rate);
   }
 
-
   public void setInfectionRate(double rate) {
     if (rate < 0.0 || rate > 1.0) {
       throw new IllegalArgumentException("rate needs to be 0-1, got " + rate);
