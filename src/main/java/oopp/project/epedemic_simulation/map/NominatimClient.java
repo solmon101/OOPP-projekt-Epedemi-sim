@@ -15,16 +15,16 @@ public class NominatimClient {
   private static final String USER_AGENT = "Epedemic Simulator {Chalmers project}";
   private static final HttpClient client = HttpClient.newHttpClient();
 
-  private final Path cachePath;
+  private final Path casheDir;
 
   public NominatimClient(Path cachePath) {
-    this.cachePath = cachePath;
+    this.casheDir = cachePath;
   }
 
   public String FetchBoundary(String city) throws IOException, InterruptedException {
-    Path cacheDir = this.cachePath.resolve(fileNameFor(city));
-    if (Files.exists(cacheDir)) {
-      return Files.readString(cacheDir, StandardCharsets.UTF_8);
+    Path fileDir = casheDir.resolve(fileNameFor(city));
+    if (Files.exists(fileDir)) {
+      return Files.readString(fileDir, StandardCharsets.UTF_8);
     }
 
     HttpRequest request =
@@ -43,13 +43,14 @@ public class NominatimClient {
     if (respnse.statusCode() != 200) {
       throw new IOException("Nominatim answered with status code: " + respnse.statusCode());
     }
-    Files.createDirectories(cacheDir);
-    Path file = cacheDir.resolve(fileNameFor(city) + ".geojson");
-    Files.writeString(file, respnse.toString(), StandardCharsets.UTF_8);
+    if (!Files.exists(casheDir)) {
+      Files.createDirectories(casheDir);
+    }
+    Files.writeString(fileDir, respnse.body(), StandardCharsets.UTF_8);
     return respnse.body();
   }
 
   private String fileNameFor(String place) {
-    return place.replaceAll("[^\\p{N}\\p{L}]+", "_");
+    return place.replaceAll("[^\\p{N}\\p{L}]+", "_") + ".geojson";
   }
 }

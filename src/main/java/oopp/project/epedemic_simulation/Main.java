@@ -68,7 +68,7 @@ public class Main {
     try {
       String respense = client.FetchBoundary("Göteborg");
       IO.println(respense.length());
-      IO.println(respense);
+      IO.println(respense.substring(0, 300));
     } catch (IOException | InterruptedException e) {
       IO.println(e);
     }
