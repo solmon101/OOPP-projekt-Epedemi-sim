@@ -33,7 +33,7 @@ public class NominatimClient {
                     BASE_URL
                         + "?q="
                         + city
-                        + "&format=geojson&polygon_geojson=1&limit=5&polygon_threshold=0.0005&countrycodes=se"))
+                        + "&format=geojson&polygon_geojson=1&limit=5&polygon_threshold=0.0005"))
             .header("User-Agent", USER_AGENT)
             .GET()
             .timeout(Duration.ofSeconds(20))

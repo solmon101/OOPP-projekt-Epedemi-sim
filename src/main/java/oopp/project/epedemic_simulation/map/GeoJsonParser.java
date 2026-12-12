@@ -16,7 +16,14 @@ public class GeoJsonParser {
       JsonObject object = feature.getAsJsonObject().get("geometry").getAsJsonObject();
       String type = object.get("type").getAsString();
       if (type.equals("Polygon")) {
-        coordsList.add(readPolygon(object.get("coordinates").getAsJsonArray()));
+        coordsList.add(
+            readPolygon(object.get("coordinates").getAsJsonArray().get(0).getAsJsonArray()));
+      }
+      if (type.equals("MultiPolygon")) {
+        JsonArray polygons = object.get("coordinates").getAsJsonArray().get(0).getAsJsonArray();
+        for (JsonElement polygon : polygons) {
+          coordsList.add(readPolygon(polygon.getAsJsonArray()));
+        }
       }
     }
     return coordsList;
@@ -24,7 +31,7 @@ public class GeoJsonParser {
 
   private List<double[]> readPolygon(JsonArray polygon) {
     List<double[]> coordinates = new ArrayList<>();
-    for (JsonElement pair : polygon.get(0).getAsJsonArray()) {
+    for (JsonElement pair : polygon) {
       double[] coord = {
         pair.getAsJsonArray().get(0).getAsDouble(), pair.getAsJsonArray().get(1).getAsDouble()
       };

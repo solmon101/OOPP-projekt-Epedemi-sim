@@ -62,7 +62,7 @@ public class Main {
     */
     NominatimClient client = new NominatimClient(Path.of("cashe"));
     try {
-      String respense = client.FetchBoundary("Göteborg");
+      String respense = client.FetchBoundary("Baarle-Hertog");
       GeoJsonParser parser = new GeoJsonParser();
       parser.firstBoundary(respense);
     } catch (IOException | InterruptedException e) {
