@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GeoJsonParser {
-  public List<List<double[]>> firstBoundary(String geoJson) {
+  public List<List<double[]>> firstBoundary(String geoJson) throws IllegalArgumentException {
     List<List<double[]>> coordsList = new ArrayList<>();
     JsonObject root = JsonParser.parseString(geoJson).getAsJsonObject();
     JsonArray features = root.get("features").getAsJsonArray();
@@ -25,6 +25,9 @@ public class GeoJsonParser {
           coordsList.add(readPolygon(polygon.getAsJsonArray()));
         }
       }
+    }
+    if (coordsList.isEmpty()) {
+      throw new IllegalArgumentException("No polygons found");
     }
     return coordsList;
   }
