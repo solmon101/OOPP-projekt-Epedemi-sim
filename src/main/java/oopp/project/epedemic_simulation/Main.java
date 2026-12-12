@@ -4,6 +4,7 @@ import static com.raylib.Raylib.*;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Random;
 import oopp.project.epedemic_simulation.map.GeoJsonParser;
 import oopp.project.epedemic_simulation.map.NominatimClient;
@@ -62,9 +63,15 @@ public class Main {
     */
     NominatimClient client = new NominatimClient(Path.of("cashe"));
     try {
-      String respense = client.FetchBoundary("Stockholm");
+      String respense = client.FetchBoundary("Göteborg");
       GeoJsonParser parser = new GeoJsonParser();
-      parser.firstBoundary(respense);
+      List<List<double[]>> coordianeList = parser.firstBoundary(respense);
+      for (List<double[]> lista : coordianeList) {
+        for (double[] coords : lista) {
+          IO.println(coords[0] + " " + coords[1]);
+        }
+        IO.println();
+      }
     } catch (IOException | InterruptedException | IllegalArgumentException e) {
       IO.println(e);
     }

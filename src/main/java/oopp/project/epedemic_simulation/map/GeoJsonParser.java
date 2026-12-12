@@ -1,9 +1,6 @@
 package oopp.project.epedemic_simulation.map;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+import com.google.gson.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,25 +13,27 @@ public class GeoJsonParser {
       JsonObject object = feature.getAsJsonObject().get("geometry").getAsJsonObject();
       String type = object.get("type").getAsString();
       if (type.equals("Polygon")) {
-        coordsList.add(
-            readPolygon(object.get("coordinates").getAsJsonArray().get(0).getAsJsonArray()));
+        for (JsonElement ring : object.get("coordinates").getAsJsonArray()) {
+          coordsList.add(readPolygon(ring.getAsJsonArray()));
+        }
+        return coordsList;
       }
       if (type.equals("MultiPolygon")) {
-        JsonArray polygons = object.get("coordinates").getAsJsonArray().get(0).getAsJsonArray();
+        JsonArray polygons = object.get("coordinates").getAsJsonArray();
         for (JsonElement polygon : polygons) {
-          coordsList.add(readPolygon(polygon.getAsJsonArray()));
+          for (JsonElement ring : polygon.getAsJsonArray()) {
+            coordsList.add(readPolygon(ring.getAsJsonArray()));
+          }
         }
+        return coordsList;
       }
     }
-    if (coordsList.isEmpty()) {
-      throw new IllegalArgumentException("No polygons found");
-    }
-    return coordsList;
+    throw new IllegalArgumentException("No polygons found");
   }
 
   private List<double[]> readPolygon(JsonArray polygon) {
     List<double[]> coordinates = new ArrayList<>();
-    for (JsonElement pair : polygon) {
+    for (JsonElement pair : polygon.getAsJsonArray()) {
       double[] coord = {
         pair.getAsJsonArray().get(0).getAsDouble(), pair.getAsJsonArray().get(1).getAsDouble()
       };
