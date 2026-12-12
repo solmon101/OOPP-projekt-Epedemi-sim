@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GeoJsonParser {
-  public List<List<double[]>> firstBoundary(String geoJson) throws IllegalArgumentException {
+  public List<List<double[]>> firstBoundary(String geoJson){
     List<List<double[]>> coordsList = new ArrayList<>();
     JsonObject root = JsonParser.parseString(geoJson).getAsJsonObject();
     JsonArray features = root.get("features").getAsJsonArray();

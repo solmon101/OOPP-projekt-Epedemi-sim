@@ -73,7 +73,7 @@ public class Main {
         IO.println();
       }
     } catch (IOException | InterruptedException | IllegalArgumentException e) {
-      IO.println(e);
+      System.err.println("Error: " + e.getMessage());
     }
   }
 
