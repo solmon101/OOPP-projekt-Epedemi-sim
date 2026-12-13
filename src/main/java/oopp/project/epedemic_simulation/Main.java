@@ -5,6 +5,7 @@ import static com.raylib.Raylib.*;
 import java.util.Random;
 import oopp.project.epedemic_simulation.controller.Button;
 import oopp.project.epedemic_simulation.controller.DropDown;
+import oopp.project.epedemic_simulation.controller.SavedSimulationsPanel;
 import oopp.project.epedemic_simulation.controller.Slider;
 import oopp.project.epedemic_simulation.model.*;
 import oopp.project.epedemic_simulation.view.ControlWindow;
@@ -12,12 +13,9 @@ import oopp.project.epedemic_simulation.view.LocationRenderer;
 import oopp.project.epedemic_simulation.view.PersonRenderer;
 import oopp.project.epedemic_simulation.view.SimulationWindow;
 
-import java.util.Random;
-
 public class Main {
 
   private static final int POPULATION = 1000;
-
   private static final int MAIN_WIDTH = 800;
   private static final int SIDE_WIDTH = 200;
   private static final int WORLD_WIDTH = MAIN_WIDTH + SIDE_WIDTH;
@@ -28,11 +26,14 @@ public class Main {
     PersonRenderer renderer = new PersonRenderer();
     Random random = new Random();
     Locations locations = createLocations(random);
-    Infection infection = new Infection(20, 100, 5, 20, random);
+    Infection infection = new Infection(20, 100, 0.3, 20, random);
 
     SimulationClock clock = new SimulationClock();
 
+    Simulation region =
+        new Region(MAIN_WIDTH, HEIGHT, WORLD_WIDTH, POPULATION, infection, locations, random);
     ControlWindow controlWindow = new ControlWindow(CONTROL_PANEL_WIDTH, HEIGHT);
+    SavedSimulationsPanel savedPanel = new SavedSimulationsPanel();
     controlWindow
         .add(
             new DropDown(
@@ -43,10 +44,19 @@ public class Main {
                 "Rash",
                 "Sneeze"))
         .add(new Slider("Infection rate", 0f, 1f, 0.3f, v -> System.out.println("rate " + v)))
-        .add(new Button(() -> clock.isRunning() ? "Pause" : "Start", clock::toggle));
+        .add(new Button(() -> clock.isRunning() ? "Pause" : "Start", clock::toggle))
+        .add(
+            new Button(
+                () -> "Save",
+                () -> {
+                  String fileName = "simulation-" + (savedPanel.getSavedCount() + 1) + ".csv";
+                  SimulationStatistics.saveToCSV(fileName, region);
+                  savedPanel.addSavedSimulation(fileName);
+                }))
+        .add(savedPanel);
 
-    Simulation region =
-        new Region(MAIN_WIDTH, HEIGHT, WORLD_WIDTH, POPULATION, infection, locations, random);
+    // Simulation region =
+    // new Region(MAIN_WIDTH, HEIGHT, WORLD_WIDTH, POPULATION, infection, locations, random);
 
     SimulationWindow window =
         new SimulationWindow(
