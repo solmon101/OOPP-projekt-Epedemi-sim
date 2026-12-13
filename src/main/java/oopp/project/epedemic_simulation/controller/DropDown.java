@@ -1,84 +1,61 @@
 package oopp.project.epedemic_simulation.controller;
 
-import static com.raylib.Colors.*;
-import static com.raylib.Raylib.*;
-
+import java.util.List;
 import java.util.function.Consumer;
 
-public class DropDown extends Widget {
-  private static final int FONT_SIZE = 16;
-
-  private final String[] options;
-  private final Consumer<Integer> onSelect;
+public class DropDown<T> extends Controller {
+  private final List<T> items;
+  ;
+  private final Consumer<T> onSelect;
   private int selected = 0;
+  private int hovered = -1;
   private boolean open = false;
 
-  public DropDown(Consumer<Integer> onSelect, String... options) {
+  public DropDown(List<T> items, Consumer<T> onSelect) {
+    this.items = items;
     this.onSelect = onSelect;
-    this.options = options;
   }
 
   @Override
-  public int preferredHeight() {
-    return 30;
-  }
+  public void handleInput(Mouse mouse) {
+    hovered = -1;
 
-  @Override
-  public void handleInput() {
-    if (!IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) return;
+    if (open) {
+      for (int i = 0; i < items.size(); i++) {
+        if (optionBounds(i).contains(mouse.x(), mouse.y())) hovered = i;
+      }
+    }
+    if (!mouse.pressed()) return;
 
-    int mx = GetMouseX();
-    int my = GetMouseY();
-
-    if (inside(mx, my, y)) {
+    if (bounds().contains(mouse.x(), mouse.y())) {
       open = !open;
     } else if (open) {
-      for (int i = 0; i < options.length; i++) {
-        if (inside(mx, my, optionY(i))) {
-          if (i != selected) {
-            selected = i;
-            onSelect.accept(selected);
-          }
-          break;
-        }
+      if (hovered >= 0 && hovered != selected) {
+        selected = hovered;
+        onSelect.accept(items.get(selected));
       }
       open = false;
     }
   }
 
-  @Override
-  public void draw() {
-    DrawRectangle(x, y, width, height, WHITE);
-    DrawRectangleLines(x, y, width, height, DARKGRAY);
-    DrawText(options[selected], x + 8, textY(y), FONT_SIZE, BLACK);
-    DrawText(open ? "^" : "v", x + width - 18, textY(y), FONT_SIZE, DARKGRAY);
+  public Bounds optionBounds(int index) {
+    Bounds b = bounds();
+    return new Bounds(b.x(), b.y() + b.height() * (index + 1), b.width(), b.height());
   }
 
-  @Override
-  public void drawOverlay() {
-    if (!open) return;
-
-    int mx = GetMouseX();
-    int my = GetMouseY();
-
-    for (int i = 0; i < options.length; i++) {
-      int oy = optionY(i);
-      boolean hover = inside(mx, my, oy);
-      DrawRectangle(x, oy, width, height, hover ? SKYBLUE : LIGHTGRAY);
-      DrawRectangleLines(x, oy, width, height, DARKGRAY);
-      DrawText(options[i], x + 8, textY(oy), FONT_SIZE, BLACK);
-    }
+  public List<T> getItems() {
+    return items;
   }
 
-  private int optionY(int index) {
-    return y + height * (index + 1);
+  public T getSelected() {
+    return items.get(selected);
   }
 
-  private int textY(int boxY) {
-    return boxY + (height - FONT_SIZE) / 2;
+  public int getHovered() {
+    return hovered;
   }
 
-  private boolean inside(int mx, int my, int boxY) {
-    return mx >= x && mx < x + width && my >= boxY && my < boxY + height;
+  public boolean isOpen() {
+    return open;
   }
 }

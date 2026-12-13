@@ -3,16 +3,14 @@ package oopp.project.epedemic_simulation;
 import static com.raylib.Raylib.*;
 
 import java.util.Random;
-import oopp.project.epedemic_simulation.controller.Button;
-import oopp.project.epedemic_simulation.controller.DropDown;
-import oopp.project.epedemic_simulation.controller.Slider;
+import oopp.project.epedemic_simulation.controller.ControlPanelFactory;
+import oopp.project.epedemic_simulation.controller.ControlSetup;
+import oopp.project.epedemic_simulation.controller.InputMouse;
+import oopp.project.epedemic_simulation.controller.Mouse;
 import oopp.project.epedemic_simulation.model.*;
-import oopp.project.epedemic_simulation.view.ControlWindow;
 import oopp.project.epedemic_simulation.view.LocationRenderer;
 import oopp.project.epedemic_simulation.view.PersonRenderer;
 import oopp.project.epedemic_simulation.view.SimulationWindow;
-
-import java.util.Random;
 
 public class Main {
 
@@ -28,22 +26,13 @@ public class Main {
     PersonRenderer renderer = new PersonRenderer();
     Random random = new Random();
     Locations locations = createLocations(random);
-    Infection infection = new Infection(20, 100, 5, 20, random);
+    Infection infection = new Infection(20, 100, 0.5, 20, random);
 
     SimulationClock clock = new SimulationClock();
 
-    ControlWindow controlWindow = new ControlWindow(CONTROL_PANEL_WIDTH, HEIGHT);
-    controlWindow
-        .add(
-            new DropDown(
-                i -> System.out.println("symptom " + i),
-                "Fever",
-                "Cough",
-                "Vomit",
-                "Rash",
-                "Sneeze"))
-        .add(new Slider("Infection rate", 0f, 1f, 0.3f, v -> System.out.println("rate " + v)))
-        .add(new Button(() -> clock.isRunning() ? "Pause" : "Start", clock::toggle));
+    ControlSetup controls =
+        ControlPanelFactory.create(CONTROL_PANEL_WIDTH, HEIGHT, infection, clock);
+    Mouse mouse = new InputMouse();
 
     Simulation region =
         new Region(MAIN_WIDTH, HEIGHT, WORLD_WIDTH, POPULATION, infection, locations, random);
@@ -55,11 +44,14 @@ public class Main {
             new PersonRenderer(),
             new LocationRenderer(),
             region,
-            controlWindow);
+            controls.window());
 
     region.reset();
     while (!WindowShouldClose()) {
-      region.tick();
+      controls.panel().update(mouse);
+      if (clock.isRunning()) {
+        region.tick();
+      }
       window.update();
     }
     CloseWindow();

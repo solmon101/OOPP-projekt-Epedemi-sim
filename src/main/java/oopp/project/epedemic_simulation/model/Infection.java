@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-
 public class Infection {
   private final int radius;
   private final int incubationPeriod;
@@ -13,7 +12,8 @@ public class Infection {
   private final List<Symptom> symptoms = new ArrayList<>();
   private final Random random;
 
-  public Infection(int radius, int sickTime, double infectionRate, int incubationPeriod, Random random) {
+  public Infection(
+      int radius, int sickTime, double infectionRate, int incubationPeriod, Random random) {
 
     if (radius < 0) {
       throw new IllegalArgumentException("radius needs to be >= 0, got " + radius);
@@ -23,7 +23,7 @@ public class Infection {
     }
     if (incubationPeriod <= 0) {
       throw new IllegalArgumentException(
-              "incubationPeriod needs to be > 0, got " + incubationPeriod);
+          "incubationPeriod needs to be > 0, got " + incubationPeriod);
     }
 
     this.radius = radius;
@@ -34,7 +34,8 @@ public class Infection {
   }
 
   // Make a new infection from inserting r0, density, etc.
-  public static Infection fromR0(double r0, double density, int radius, int sickTime, int incubationPeriod, Random random) {
+  public static Infection fromR0(
+      double r0, double density, int radius, int sickTime, int incubationPeriod, Random random) {
     double c = InfectionMath.expectedContacts(density, radius);
     double p = InfectionMath.probabilityFromR0(r0, c, sickTime);
     return new Infection(radius, sickTime, p, incubationPeriod, random);
@@ -72,5 +73,4 @@ public class Infection {
   public void removeSymptom(Symptom symptom) {
     this.symptoms.remove(symptom);
   }
-
 }

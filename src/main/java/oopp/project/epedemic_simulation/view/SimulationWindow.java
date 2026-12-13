@@ -31,7 +31,6 @@ public class SimulationWindow {
   }
 
   public void update() {
-    controlWindow.update();
     draw();
   }
 
@@ -49,6 +48,8 @@ public class SimulationWindow {
     DrawRectangle(0, 0, offset, height, RAYWHITE);
     controlWindow.draw();
     DrawLine(offset, 0, offset, height, LIGHTGRAY);
+
+    controlWindow.draw();
 
     EndDrawing();
   }
