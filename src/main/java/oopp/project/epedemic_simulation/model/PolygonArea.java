@@ -13,6 +13,14 @@ public class PolygonArea implements Area{
 
     private static final int MAX_TRIES = 100000;
 
+    private static final int GRID_SIZE = 256;
+    private static final byte OUTSIDE = 0;
+    private static final byte INSIDE = 1;
+    private static final byte EDGE = 2;
+
+    private final byte[][] grid;
+    private final int cellSize;
+
     public PolygonArea(List<List<double[]>> polygons){
         int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE;
         for(List<double[]> polygon : polygons){
@@ -43,14 +51,48 @@ public class PolygonArea implements Area{
             throw new IllegalArgumentException("The polygon has no coordinates");
         }
         boundingBox = new Bounds(minX, maxX, minY, maxY);
-        if(boundingBox.getWidth() == 0 || boundingBox.getHeigth() == 0){
+        int width = boundingBox.getWidth();
+        int height = boundingBox.getHeigth();
+        if(width == 0 || height == 0){
             throw new IllegalArgumentException("The polygon has no area");
+        }
+        this.cellSize = Math.max(width, height) / GRID_SIZE + 1;
+        int cols = width / cellSize + 1;
+        int rows = height / cellSize + 1;
+        this.grid = new byte[cols][rows];
+        buildGrid(cols, rows);
+    }
+
+    private void buildGrid(int cols, int rows){
+
+        for(int c = 0; c < cols; c++){
+            for(int r = 0; r < rows; r++){
+                double x = boundingBox.getMinX() + (double) c * cellSize;
+                double y = boundingBox.getMinY() + (double) r * cellSize;
+                if(shape.contains(x, y, cellSize, cellSize)){
+                    grid[c][r] = INSIDE;
+                } else if (shape.intersects(x - 1, y - 1, cellSize + 2, cellSize + 2)) {
+                    grid[c][r] = EDGE;
+                }
+                else{
+                    grid[c][r] = OUTSIDE;
+                }
+            }
         }
     }
 
     @Override
     public boolean contains(int x, int y) {
-        return shape.contains(x, y);
+        int c = Math.floorDiv(x - boundingBox.getMinX(), cellSize);
+        int r = Math.floorDiv(y - boundingBox.getMinY(), cellSize);
+        if(c < 0 || r < 0 || c >= grid.length || r >= grid[0].length){
+            return false;
+        }
+        byte state = grid[c][r];
+        if(state == EDGE){
+            return shape.contains(x, y);
+        }
+        return state == INSIDE;
     }
 
     @Override

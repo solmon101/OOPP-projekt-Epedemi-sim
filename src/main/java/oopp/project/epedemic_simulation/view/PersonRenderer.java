@@ -2,7 +2,7 @@ package oopp.project.epedemic_simulation.view;
 
 import static com.raylib.Raylib.*;
 
-import oopp.project.epedemic_simulation.model.HealthState;
+import oopp.project.epedemic_simulation.model.infection.HealthState;
 
 public class PersonRenderer {
   private ColorScheme colorScheme = new ColorScheme();

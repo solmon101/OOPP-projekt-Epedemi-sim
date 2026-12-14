@@ -1,5 +1,8 @@
 package oopp.project.epedemic_simulation.model;
 
+import oopp.project.epedemic_simulation.model.infection.HealthState;
+import oopp.project.epedemic_simulation.model.infection.Infection;
+
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.HashSet;

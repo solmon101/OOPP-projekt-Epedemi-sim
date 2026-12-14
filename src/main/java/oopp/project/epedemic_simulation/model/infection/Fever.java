@@ -1,4 +1,4 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.infection;
 
 public abstract class Fever implements Symptom {
   int radiusIncrease = 0;
