@@ -15,15 +15,11 @@ public class TargetedMovement implements Movement {
     this.speed = speed;
   }
 
-  TargetedMovement(int x, int y) {
-    this(x, y, DEFAULT_SPEED);
-  }
-
   @Override
   public Point nextPosition(int x, int y) {
     int dx = targetX - x;
     int dy = targetY - y;
-    double distance = Math.sqrt(dx * dx + dy * dy);
+    double distance = Math.hypot(dx, dy);
     if (distance <= speed) {
       return new Point(targetX, targetY);
     }

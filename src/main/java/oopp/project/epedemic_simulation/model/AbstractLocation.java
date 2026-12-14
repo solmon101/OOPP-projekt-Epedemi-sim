@@ -20,7 +20,7 @@ public abstract class AbstractLocation implements CentralLocation {
     this.radius = radius;
     this.stayTime = stayTime;
     Bounds area = new Bounds(x - radius, x + radius, y - radius, y + radius);
-    this.interiorMovement = new RandomWalk(INTERIOR_STEP, random, area);
+    this.interiorMovement = new RandomWalk(Math.max(1, radius / 15), random, area);
   }
 
   @Override

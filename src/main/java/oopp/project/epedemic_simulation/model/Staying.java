@@ -13,6 +13,6 @@ public class Staying implements Activity {
   public Activity update(Person person, World world) {
     person.move(location.getInteriorMovement());
     ticksLeft--;
-    return ticksLeft <= 0 ? Returning.from(person) : this;
+    return ticksLeft <= 0 ? Returning.from(person, world.getTravelSpeed()) : this;
   }
 }

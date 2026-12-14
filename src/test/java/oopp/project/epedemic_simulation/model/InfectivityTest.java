@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
-
 import oopp.project.epedemic_simulation.model.infection.Infectivity;
 import oopp.project.epedemic_simulation.model.infection.Symptom;
 import org.junit.jupiter.api.Test;

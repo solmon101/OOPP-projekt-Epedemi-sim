@@ -7,17 +7,17 @@ public class Commuting implements Activity {
   private final CentralLocation target;
   private final TargetedMovement path;
 
-  public Commuting(CentralLocation target, Random random) {
+  public Commuting(CentralLocation target, Random random, int speed) {
     this.target = target;
     Point p = target.randomSpot(random);
-    this.path = new TargetedMovement((int) p.getX(), (int) p.getY());
+    this.path = new TargetedMovement((int) p.getX(), (int) p.getY(), speed);
   }
 
   @Override
   public Activity update(Person person, World world) {
     person.move(path);
     if (!path.hasArrived(person.getX(), person.getY())) return this;
-    if (!target.canEnter(person)) return Returning.from(person);
+    if (!target.canEnter(person)) return Returning.from(person, world.getTravelSpeed());
     return new Staying(target, target.getStayTime(world.getRandom()));
   }
 }

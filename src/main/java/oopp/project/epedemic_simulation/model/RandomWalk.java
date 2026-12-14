@@ -18,12 +18,14 @@ public class RandomWalk implements Movement {
 
   @Override
   public Point nextPosition(int x, int y) {
-    for(int i = 0; i < MAX_TRIES; i++) {
+    for (int i = 0; i < MAX_TRIES; i++) {
       double distance = random.nextDouble() * maxStep;
       double angle = random.nextDouble() * 2 * Math.PI;
       int nx = x + (int) Math.round(Math.cos(angle) * distance);
       int ny = y + (int) Math.round(Math.sin(angle) * distance);
-      if(bounds.contains(nx, ny)) { return new Point(nx, ny); }
+      if (bounds.contains(nx, ny)) {
+        return new Point(nx, ny);
+      }
     }
     return new Point(x, y);
   }

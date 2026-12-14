@@ -1,9 +1,8 @@
 package oopp.project.epedemic_simulation.model;
 
-import oopp.project.epedemic_simulation.model.infection.HealthState;
-
 import java.awt.*;
 import java.util.ArrayList;
+import oopp.project.epedemic_simulation.model.infection.HealthState;
 
 public class QuadTree {
   private int capacity;

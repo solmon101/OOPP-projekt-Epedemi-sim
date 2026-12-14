@@ -1,10 +1,9 @@
 package oopp.project.epedemic_simulation.model;
 
-import oopp.project.epedemic_simulation.model.infection.HealthState;
-import oopp.project.epedemic_simulation.model.infection.Infection;
-
 import java.awt.Point;
 import java.util.Objects;
+import oopp.project.epedemic_simulation.model.infection.HealthState;
+import oopp.project.epedemic_simulation.model.infection.Infection;
 
 public class Person {
   private int x;

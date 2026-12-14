@@ -52,11 +52,19 @@ public class SimulationWindow {
 
     BeginScissorMode(offset, 0, mainWidth, height);
     region.forEachBoundaryRing(this::drawRing);
-    region.forEachLocation((name, x, y, radius, open) -> locationRenderer.draw(name, viewport.toScreenX(x), viewport.toScreenY(y), viewport.toScreenLength(radius), open));
-    region.forEachPerson((x, y, state) -> personRenderer.draw(viewport.toScreenX(x), viewport.toScreenY(y), state));
+    region.forEachLocation(
+        (name, x, y, radius, open) ->
+            locationRenderer.draw(
+                name,
+                viewport.toScreenX(x),
+                viewport.toScreenY(y),
+                viewport.toScreenLength(radius),
+                open));
+    region.forEachPerson(
+        (x, y, state) -> personRenderer.draw(viewport.toScreenX(x), viewport.toScreenY(y), state));
     EndScissorMode();
 
-    DrawText("MapDaae: OpenStreetMao contributors", offset + 10, height - 18, 12, GRAY);
+    DrawText("MapData: OpenStreetMao contributors", offset + 10, height - 18, 12, GRAY);
 
     controlWindow.draw();
     DrawLine(offset, 0, offset, height, LIGHTGRAY);
@@ -64,10 +72,10 @@ public class SimulationWindow {
     EndDrawing();
   }
 
-  private void drawRing(int[] xs, int[] ys){
+  private void drawRing(int[] xs, int[] ys) {
     int[] sx = new int[xs.length];
     int[] sy = new int[ys.length];
-    for(int i = 0; i < xs.length; i++){
+    for (int i = 0; i < xs.length; i++) {
       sx[i] = viewport.toScreenX(xs[i]);
       sy[i] = viewport.toScreenY(ys[i]);
     }

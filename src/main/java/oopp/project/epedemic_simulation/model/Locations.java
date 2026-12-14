@@ -10,6 +10,12 @@ public class Locations implements LocationPicker {
   private final List<OpenLocation> open = new ArrayList<>();
   private final List<ClosedLocation> closed = new ArrayList<>();
 
+  private final double distanceScale;
+
+  public Locations(double distanceScale) {
+    this.distanceScale = distanceScale;
+  }
+
   public void add(OpenLocation location) {
     open.add(location);
   }

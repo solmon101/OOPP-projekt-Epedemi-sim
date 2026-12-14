@@ -3,7 +3,6 @@ package oopp.project.epedemic_simulation.view;
 import static com.raylib.Colors.*;
 
 import com.raylib.Raylib;
-
 import java.util.EnumMap;
 import oopp.project.epedemic_simulation.model.infection.HealthState;
 
