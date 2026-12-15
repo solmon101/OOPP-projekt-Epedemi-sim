@@ -13,7 +13,7 @@ public class InfectivityTest {
     private static Symptom symptomWithFactor(double factor) {
         return new Symptom() {
             public double getInfectivityMultiplier() { return factor; }
-            public int getSeverity() { return 0; }
+            public double getSeverityMultiplier() { return 0; }
             public int getRadiusIncrease() { return 0; }
         };
     }

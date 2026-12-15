@@ -28,7 +28,7 @@ public class Main {
     PersonRenderer renderer = new PersonRenderer();
     Random random = new Random();
     Locations locations = createLocations(random);
-    Infection infection = new Infection(20, 100, 5, 20, random);
+    Infection infection = new Infection(10, 100, 0.01, 20, random);
 
     SimulationClock clock = new SimulationClock();
 

@@ -15,7 +15,7 @@ public class InfectionTest {
     private static Symptom symptom(double factor, int radiusIncrease) {
         return new Symptom() {
             public double getInfectivityMultiplier() { return factor; }
-            public int getSeverity() { return 0; }
+            public double getSeverityMultiplier() { return 0; }
             public int getRadiusIncrease() { return radiusIncrease; }
         };
     }
