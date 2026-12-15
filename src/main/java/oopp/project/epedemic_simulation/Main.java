@@ -115,12 +115,6 @@ public class Main {
       window.update();
     }
     CloseWindow();
-    OverPassClient overPassClient = new OverPassClient();
-    try {
-      overPassClient.findSubareas(935611, 10);
-    } catch (IOException | InterruptedException e) {
-      IO.println(e);
-    }
   }
 
   private static String askForCity() {
