@@ -3,13 +3,13 @@ package oopp.project.epedemic_simulation.view;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
-import oopp.project.epedemic_simulation.model.location.ReadableRegion;
+import oopp.project.epedemic_simulation.model.simulation.ReadableSimulation;
 
 public class SimulationWindow {
   private final PersonRenderer personRenderer;
   private final LocationRenderer locationRenderer;
   private final AreaRenderer areaRenderer;
-  private final ReadableRegion region;
+  private final ReadableSimulation region;
   private final int mainWidth;
   private final int height;
   private final ControlWindow controlWindow;
@@ -22,7 +22,7 @@ public class SimulationWindow {
       int mainWidth,
       PersonRenderer personRenderer,
       LocationRenderer locationRenderer,
-      ReadableRegion region,
+      ReadableSimulation region,
       ControlWindow controlWindow,
       AreaRenderer areaRenderer) {
     int offset = controlWindow.getWidth();

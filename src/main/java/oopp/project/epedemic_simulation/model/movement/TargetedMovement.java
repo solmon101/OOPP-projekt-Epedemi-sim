@@ -1,4 +1,4 @@
-package oopp.project.epedemic_simulation.model.person;
+package oopp.project.epedemic_simulation.model.movement;
 
 import java.awt.*;
 
@@ -9,7 +9,7 @@ public class TargetedMovement implements Movement {
   private final int targetY;
   private final int speed;
 
-  TargetedMovement(int x, int y, int speed) {
+  public TargetedMovement(int x, int y, int speed) {
     this.targetX = x;
     this.targetY = y;
     this.speed = speed;

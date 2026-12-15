@@ -5,9 +5,10 @@ import java.util.Objects;
 import oopp.project.epedemic_simulation.model.infection.HealthState;
 import oopp.project.epedemic_simulation.model.infection.Infection;
 import oopp.project.epedemic_simulation.model.location.ClosedLocation;
-import oopp.project.epedemic_simulation.model.simulation.World;
+import oopp.project.epedemic_simulation.model.location.Guest;
+import oopp.project.epedemic_simulation.model.movement.Movement;
 
-public class Person {
+public class Person implements Guest {
   private int x;
   private int y;
   private final int homeX;
@@ -92,6 +93,7 @@ public class Person {
     return time;
   }
 
+  @Override
   public ClosedLocation getWorkplace() {
     return workplace;
   }

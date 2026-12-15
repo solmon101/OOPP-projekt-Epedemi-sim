@@ -1,4 +1,4 @@
-package oopp.project.epedemic_simulation.model.person;
+package oopp.project.epedemic_simulation.model.movement;
 
 import java.awt.*;
 

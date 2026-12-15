@@ -1,7 +1,6 @@
 package oopp.project.epedemic_simulation.model.location;
 
 import java.util.Random;
-import oopp.project.epedemic_simulation.model.person.Person;
 
 public class OpenLocation extends AbstractLocation {
 
@@ -14,7 +13,7 @@ public class OpenLocation extends AbstractLocation {
   }
 
   @Override
-  public boolean canEnter(Person person) {
+  public boolean canEnter(Guest guest) {
     return true;
   }
 

@@ -7,13 +7,15 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import oopp.project.epedemic_simulation.model.geometry.Area;
+import oopp.project.epedemic_simulation.model.geometry.Bounds;
+import oopp.project.epedemic_simulation.model.geometry.RingVisitor;
 import oopp.project.epedemic_simulation.model.infection.HealthState;
 import oopp.project.epedemic_simulation.model.infection.Infection;
 import oopp.project.epedemic_simulation.model.location.*;
-import oopp.project.epedemic_simulation.model.person.Movement;
-import oopp.project.epedemic_simulation.model.person.Person;
-import oopp.project.epedemic_simulation.model.person.PersonVisitor;
-import oopp.project.epedemic_simulation.model.person.RandomWalk;
+import oopp.project.epedemic_simulation.model.movement.Movement;
+import oopp.project.epedemic_simulation.model.movement.RandomWalk;
+import oopp.project.epedemic_simulation.model.person.*;
 
 public class SimulationModel implements Simulation, World {
   private static final int QUADTREE_CAPACITY = 8;

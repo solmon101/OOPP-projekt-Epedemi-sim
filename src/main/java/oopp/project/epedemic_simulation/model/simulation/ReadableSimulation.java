@@ -1,9 +1,11 @@
-package oopp.project.epedemic_simulation.model.location;
+package oopp.project.epedemic_simulation.model.simulation;
 
+import oopp.project.epedemic_simulation.model.geometry.Bounds;
+import oopp.project.epedemic_simulation.model.geometry.RingVisitor;
+import oopp.project.epedemic_simulation.model.location.LocationVisitor;
 import oopp.project.epedemic_simulation.model.person.PersonVisitor;
-import oopp.project.epedemic_simulation.model.simulation.SimulationListener;
 
-public interface ReadableRegion {
+public interface ReadableSimulation {
   void forEachPerson(PersonVisitor personVisitor);
 
   void forEachLocation(LocationVisitor visitor);

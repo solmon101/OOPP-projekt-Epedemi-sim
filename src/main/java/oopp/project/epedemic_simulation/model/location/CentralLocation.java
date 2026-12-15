@@ -2,8 +2,7 @@ package oopp.project.epedemic_simulation.model.location;
 
 import java.awt.*;
 import java.util.Random;
-import oopp.project.epedemic_simulation.model.person.Movement;
-import oopp.project.epedemic_simulation.model.person.Person;
+import oopp.project.epedemic_simulation.model.movement.Movement;
 
 public interface CentralLocation {
   String getName();
@@ -14,7 +13,7 @@ public interface CentralLocation {
 
   int getRadius();
 
-  boolean canEnter(Person person);
+  boolean canEnter(Guest guest);
 
   int getStayTime(Random random);
 

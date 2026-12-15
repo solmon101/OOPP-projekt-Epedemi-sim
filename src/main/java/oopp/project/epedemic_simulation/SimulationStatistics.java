@@ -3,11 +3,11 @@ package oopp.project.epedemic_simulation;
 import java.io.FileWriter;
 import java.io.IOException;
 import oopp.project.epedemic_simulation.model.infection.HealthState;
-import oopp.project.epedemic_simulation.model.location.ReadableRegion;
+import oopp.project.epedemic_simulation.model.simulation.ReadableSimulation;
 
 public class SimulationStatistics {
 
-  public static void saveToCSV(String fileName, ReadableRegion region) {
+  public static void saveToCSV(String fileName, ReadableSimulation region) {
 
     int[] counts = new int[HealthState.values().length];
 
