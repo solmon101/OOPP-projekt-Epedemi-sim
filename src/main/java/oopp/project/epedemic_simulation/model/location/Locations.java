@@ -12,7 +12,14 @@ public class Locations implements LocationPicker {
 
   private final double distanceScale;
 
-  public Locations(double distanceScale) {
+  public Locations(List<CentralLocation> all, double distanceScale) {
+    for (CentralLocation loc : all) {
+      if (loc instanceof OpenLocation o) {
+        open.add(o);
+      } else if (loc instanceof ClosedLocation c) {
+        closed.add(c);
+      }
+    }
     this.distanceScale = distanceScale;
   }
 
@@ -32,7 +39,7 @@ public class Locations implements LocationPicker {
     for (int i = 0; i < open.size(); i++) {
       OpenLocation loc = open.get(i);
       double distance = Math.hypot(loc.getX() - x, loc.getY() - y);
-      weights[i] = loc.getAcctractivness() * Math.exp(-distance / DISTANCE_SCALE);
+      weights[i] = loc.getAcctractivness() * Math.exp(-distance / distanceScale);
       total += weights[i];
     }
     double roll = random.nextDouble() * total;

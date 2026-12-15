@@ -18,11 +18,15 @@ public class GeoJsonParser {
   public List<NamedBoundary> allBoundaries(String geoJson) {
     List<NamedBoundary> boundaries = new ArrayList<>();
     JsonObject root = JsonParser.parseString(geoJson).getAsJsonObject();
-    for(JsonElement feature : root.get("features").getAsJsonArray()){
+    for (JsonElement feature : root.get("features").getAsJsonArray()) {
       JsonObject object = feature.getAsJsonObject();
       JsonObject element = object.get("geometry").getAsJsonObject();
-      if(element.get("type").getAsString().equals("Polygon") || element.get("type").getAsString().equals("MultiPolygon")) {
-        boundaries.add(new NamedBoundary(object.get("properties").getAsJsonObject().get("name").getAsString(), readGeometry(element)));
+      if (element.get("type").getAsString().equals("Polygon")
+          || element.get("type").getAsString().equals("MultiPolygon")) {
+        boundaries.add(
+            new NamedBoundary(
+                object.get("properties").getAsJsonObject().get("name").getAsString(),
+                readGeometry(element)));
       }
     }
     return boundaries;
@@ -41,7 +45,7 @@ public class GeoJsonParser {
     throw new IllegalArgumentException("No polygons found");
   }
 
-  private List<List<double[]>> readGeometry(JsonObject geometry){
+  private List<List<double[]>> readGeometry(JsonObject geometry) {
     List<List<double[]>> coordsList = new ArrayList<>();
     String type = geometry.get("type").getAsString();
     if (type.equals("Polygon")) {

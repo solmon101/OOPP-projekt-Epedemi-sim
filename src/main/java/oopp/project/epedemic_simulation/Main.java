@@ -4,6 +4,7 @@ import static com.raylib.Raylib.*;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
@@ -11,15 +12,15 @@ import oopp.project.epedemic_simulation.controller.Button;
 import oopp.project.epedemic_simulation.controller.DropDown;
 import oopp.project.epedemic_simulation.controller.SavedSimulationsPanel;
 import oopp.project.epedemic_simulation.controller.Slider;
-import oopp.project.epedemic_simulation.map.GeoJsonParser;
-import oopp.project.epedemic_simulation.map.MapProjection;
-import oopp.project.epedemic_simulation.map.NominatimClient;
-import oopp.project.epedemic_simulation.map.OverPassClient;
-import oopp.project.epedemic_simulation.model.geometry.Area;
+import oopp.project.epedemic_simulation.map.CityLoader;
 import oopp.project.epedemic_simulation.model.geometry.Bounds;
-import oopp.project.epedemic_simulation.model.geometry.PolygonArea;
 import oopp.project.epedemic_simulation.model.infection.Infection;
-import oopp.project.epedemic_simulation.model.location.*;
+import oopp.project.epedemic_simulation.model.location.CentralLocation;
+import oopp.project.epedemic_simulation.model.location.Locations;
+import oopp.project.epedemic_simulation.model.region.CompositeRegion;
+import oopp.project.epedemic_simulation.model.region.District;
+import oopp.project.epedemic_simulation.model.region.LocationPlanner;
+import oopp.project.epedemic_simulation.model.region.Region;
 import oopp.project.epedemic_simulation.model.simulation.Simulation;
 import oopp.project.epedemic_simulation.model.simulation.SimulationClock;
 import oopp.project.epedemic_simulation.model.simulation.SimulationModel;
@@ -33,38 +34,47 @@ public class Main {
   private static final int HEIGHT = 600;
   private static final int CONTROL_PANEL_WIDTH = 250;
 
-  private static final double SIDE_SHARE = 0.25;
   private static final int FALLBACK_WIDTH = 10000;
   private static final int FALLBACK_HEIGHT = 7500;
   private static final Path CACHE_DIR = Path.of("cache");
+  private static final int ADMIN_LEVEL = 10;
+
+  private static final double WORKPLACES_PER_KM2 = 0.5;
+  private static final double SHOPS_PER_KM2 = 1.0;
+  private static final int WORK_STAY = 300;
+  private static final int SHOP_STAY = 60;
 
   public static void main(String[] args) {
-    String city = args.length > 0 ? String.join(" ", args) : askForCity();
+    String cityName = args.length > 0 ? String.join(" ", args) : askForCity();
+    Random random = new Random(1234);
 
-    Area livingArea;
+    Region city;
     try {
-      livingArea = loadArea(city);
+      city = loadCity(cityName);
     } catch (IOException | IllegalArgumentException e) {
-      System.err.println("Could not fetch \"" + city + "\": " + e.getMessage());
+      System.err.println("Could not fetch \"" + cityName + "\": " + e.getMessage());
       return;
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
       return;
     }
 
-    Bounds box = livingArea.getBoundingBox();
-    int sideWidth = (int) Math.round(box.getWidth() * SIDE_SHARE);
-    Bounds world =
-        new Bounds(box.getMinX(), box.getMaxX() + sideWidth, box.getMinY(), box.getMaxY());
+    Bounds world = city.getBoundingBox();
+    double scale = Math.max(world.getWidth(), world.getHeigth()) / 1000.0;
 
-    double scale = Math.max(box.getWidth(), box.getHeigth()) / 1000.0;
+    new LocationPlanner(
+            WORKPLACES_PER_KM2, SHOPS_PER_KM2, scaled(15, scale), random, WORK_STAY, SHOP_STAY)
+        .plan(city);
+    printDistricts(city);
 
-    Random random = new Random();
-    Locations locations = createLocations(livingArea, sideWidth, scale, random);
+    List<CentralLocation> allLocations = new ArrayList<>();
+    city.forEachDistrict(d -> d.forEachLocation(allLocations::add));
+    Locations locations = new Locations(allLocations, 150 * scale);
+
     Infection infection = new Infection(scaled(5, scale), 300, 0.005, 20, random);
-    Simulation region =
+    Simulation simulation =
         new SimulationModel(
-            livingArea,
+            city,
             world,
             POPULATION,
             infection,
@@ -92,7 +102,7 @@ public class Main {
                 () -> "Save",
                 () -> {
                   String fileName = "simulation-" + (savedPanel.getSavedCount() + 1) + ".csv";
-                  SimulationStatistics.saveToCSV(fileName, region);
+                  SimulationStatistics.saveToCSV(fileName, simulation);
                   savedPanel.addSavedSimulation(fileName);
                 }))
         .add(savedPanel);
@@ -103,14 +113,14 @@ public class Main {
             MAIN_WIDTH,
             new PersonRenderer(),
             new LocationRenderer(),
-            region,
+            simulation,
             controlWindow,
             new AreaRenderer());
 
-    region.reset();
+    simulation.reset();
     while (!WindowShouldClose()) {
       if (clock.isRunning()) {
-        region.tick();
+        simulation.tick();
       }
       window.update();
     }
@@ -122,37 +132,23 @@ public class Main {
     return new Scanner(System.in).nextLine().trim();
   }
 
-  private static Area loadArea(String city) throws IOException, InterruptedException {
-    if (city.isBlank()) {
-      return new Bounds(0, FALLBACK_WIDTH, 0, FALLBACK_HEIGHT);
+  private static Region loadCity(String cityName) throws IOException, InterruptedException {
+    if (cityName.isBlank()) {
+      District rect = new District("Rektangel", new Bounds(0, FALLBACK_WIDTH, 0, FALLBACK_HEIGHT));
+      return new CompositeRegion("Rektangel", List.of(rect));
     }
-    IO.println("Fetching " + city + " ...");
-    String geoJson = new NominatimClient(CACHE_DIR).FetchBoundary(city);
-    List<List<double[]>> rings = new GeoJsonParser().firstBoundary(geoJson);
-    MapProjection projection = new MapProjection(rings);
-    return new PolygonArea(projection.toWorld(rings));
+    IO.println("Fetching " + cityName + " ...");
+    return new CityLoader(CACHE_DIR).load(cityName, ADMIN_LEVEL);
   }
 
-  private static Locations createLocations(Area area, int sideWidth, double scale, Random random) {
-    Locations locations = new Locations(150 * scale);
-    Bounds box = area.getBoundingBox();
-
-    String[] closedNames = {"Skola", "Kontor", "Sjukhus"};
-    int slotHeight = box.getHeigth() / closedNames.length;
-    int radius = (int) (Math.min(sideWidth, slotHeight) / 2 * 0.8);
-    int x = box.getMaxX() + sideWidth / 2;
-    for (int i = 0; i < closedNames.length; i++) {
-      int y = box.getMinY() + slotHeight * i + slotHeight / 2;
-      locations.add(new ClosedLocation(closedNames[i], x, y, radius, 150, random));
-    }
-
-    for (int i = 1; i <= 3; i++) {
-      int[] p = area.randomPoint(random);
-      double attractiveness = (i == 3) ? 3.0 : 1.0;
-      locations.add(
-          new OpenLocation("Shop " + i, p[0], p[1], scaled(20, scale), 30, attractiveness, random));
-    }
-    return locations;
+  private static void printDistricts(Region city) {
+    city.forEachDistrict(
+        d -> {
+          int[] count = {0};
+          d.forEachLocation(loc -> count[0]++);
+          System.out.printf(
+              "%-25s %7.2f km²  %3d platser%n", d.getName(), d.getAreaKm2(), count[0]);
+        });
   }
 
   private static int scaled(int value, double scale) {
