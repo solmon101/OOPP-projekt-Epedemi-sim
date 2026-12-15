@@ -1,72 +1,15 @@
 # Epedemic Simulator
 
-A Java game built with [raylib](https://www.raylib.com/) (through [jaylib](https://github.com/electronstudio/jaylib)), structured with the Model-View-Controller (MVC) pattern.
+This program is a simulator for how epidemics/infections spread. The program is built on the SEIRD-model, a model that estimates the odds of someone getting infected, and that a person goes through the different stages of an infection:
+S- Susceptible
+E- exposed
+I- Infected
+R- Resistent
+D- Dead
 
-## Requirements
+To run the program, type ./mvnw compile exec:java, or run the file Main.java
+You will be prompted to write a city name in the terminal. That's where you choose what city you would like to simulate in. When writing this, do not use any special characters, including å, ä, ö, since these don't work
 
-A JDK, version 25 or later. You don't need to install Maven: the included Maven wrapper (`mvnw`) downloads the right version the first time you run it.
+You can start the program by clicking the play-button on the left side of the program. It will then use some standard values, if you have not tweaked them. You can change the parameters during the run, and you can pause and play as you like. If you would like to save a run, to be able to compare with other runs, there is a save button on the left side of the screen. The run will be saved locally.
 
-On Windows, use `mvnw.cmd` instead of `./mvnw` in the commands below.
-
-## Running
-
-Run directly via Maven (non-macOS only; recompiles only changed files). On macOS, use the jar instructions below:
-```
-./mvnw compile exec:java
-```
-
-Build and run a jar file that includes all dependencies:
-
-Non-macOS:
-```
-./mvnw package
-java -jar target/epedemic-simulation-1.0-SNAPSHOT.jar
-```
-
-macOS:
-```
-./mvnw package
-java -XstartOnFirstThread --enable-native-access=ALL-UNNAMED -jar target/epedemic-simulation-1.0-SNAPSHOT.jar
-```
-
-
-## Testing and formatting
-
-Run the tests:
-```
-./mvnw test
-```
-
-Every Maven build first formats all Java files with [google-java-format](https://github.com/google/google-java-format), so you don't need to format them yourself. If your editor shows a file as changed on disk after a build, reload it.
-
-## Project structure
-
-```
-src/main/java/oopp/project/epedemic_simulation/
-├── Main.java
-├── model/
-├── view/
-└── controller/
-src/test/java/oopp/project/epedemic_simulation/
-└── model/
-```
-
-`Main.java` creates the window, wires up the model, view and controller, and runs the game loop. The other packages are described in [MVC rules](#mvc-rules). Put new classes in the package of the part they belong to, and their tests in the matching package under `src/test`.
-
-## MVC rules
-
-Each frame, `Main` calls `model.update(dt)` to advance the game, `view.update()` to draw the model, and `controller.update()` to read input and set the velocity for the next frame.
-
-- **Model** holds the game state and the rules for how it changes. It must not use raylib, so it can be tested without opening a window.
-- **View** draws the model. It reads from the model but never changes it, and never reads input.
-- **Controller** reads raw keyboard input and decides how to change the model. It never draws and does not depend on the view.
-
-```
- keyboard ──► Controller ──changes──► Model
-                                      │
-               View ◄───── reads ─────┘
-```
-
-## NixOS
-
-The included `flake.nix` provides the JDK, Maven, and the graphics libraries that raylib loads at runtime. With [direnv](https://direnv.net/) and nix-direnv, the `.envrc` loads it automatically; otherwise run `nix develop`.
+The screen is divided into three parts. The part on the left is where you can control the infectivity of an infection, as well as what symptoms the infection gives a person. The middle is the map, which is a visual indicator for how many people, and in which area, are infected. On the right, there are more statistics, such as total population, amount of infected, amount of dead people, and more.

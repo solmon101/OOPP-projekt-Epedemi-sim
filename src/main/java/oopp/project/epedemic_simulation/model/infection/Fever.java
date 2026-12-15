@@ -1,6 +1,6 @@
 package oopp.project.epedemic_simulation.model.infection;
 
-public abstract class Fever implements Symptom {
+public class Fever implements Symptom {
   int radiusIncrease = 0;
   int severity = 10;
   double specialInfectivity = 1.0;

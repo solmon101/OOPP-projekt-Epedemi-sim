@@ -40,7 +40,6 @@ public class SimulationWindow {
   }
 
   public void update() {
-    controlWindow.update();
     draw();
   }
 
