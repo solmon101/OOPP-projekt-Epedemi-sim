@@ -11,3 +11,5 @@ dependency-reduced-pom.xml
 .project
 .factorypath
 .DS_Store
+cashe/
+*.csv

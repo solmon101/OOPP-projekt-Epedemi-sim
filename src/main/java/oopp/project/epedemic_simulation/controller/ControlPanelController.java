@@ -3,7 +3,7 @@ package oopp.project.epedemic_simulation.controller;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Class for creating a list of controllers*/
+/** Class for creating a list of controllers */
 public class ControlPanelController {
   private final List<WidgetController> controllers = new ArrayList<>();
 

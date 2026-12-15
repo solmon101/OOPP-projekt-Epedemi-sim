@@ -13,7 +13,7 @@ public class SavedSimulationsController implements WidgetController {
   private final Consumer<String> onOpen;
 
   public SavedSimulationsController(
-    SavedSimulationsView view, Supplier<List<String>> fileNames, Consumer<String> onOpen) {
+      SavedSimulationsView view, Supplier<List<String>> fileNames, Consumer<String> onOpen) {
     this.view = view;
     this.fileNames = fileNames;
     this.onOpen = onOpen;

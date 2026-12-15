@@ -65,8 +65,6 @@ public class DropDownView extends WidgetView {
     }
   }
 
-
-
   private int optionY(int index) {
     return y + height * (index + 1);
   }
