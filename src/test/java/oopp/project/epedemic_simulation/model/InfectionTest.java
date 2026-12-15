@@ -3,6 +3,9 @@ package oopp.project.epedemic_simulation.model;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.Random;
+import oopp.project.epedemic_simulation.model.infection.Infection;
+import oopp.project.epedemic_simulation.model.infection.InfectionMath;
+import oopp.project.epedemic_simulation.model.infection.Symptom;
 import org.junit.jupiter.api.Test;
 
 public class InfectionTest {

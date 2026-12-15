@@ -7,9 +7,9 @@ public class Returning implements Activity {
     this.path = path;
   }
 
-  public static Returning from(Person person) {
+  public static Returning from(Person person, int speed) {
     return new Returning(
-        new TargetedMovement((int) person.getHome().getX(), (int) person.getHome().getY()));
+        new TargetedMovement((int) person.getHome().getX(), (int) person.getHome().getY(), speed));
   }
 
   @Override

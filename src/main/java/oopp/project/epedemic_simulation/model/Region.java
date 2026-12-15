@@ -7,20 +7,23 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import oopp.project.epedemic_simulation.model.infection.HealthState;
+import oopp.project.epedemic_simulation.model.infection.Infection;
 
 public class Region implements Simulation, World {
   private static final int QUADTREE_CAPACITY = 8;
   private static final int WANDER_STEP = 10;
   private static final double WORKER_SHARE = 0.8;
 
-  private final int width;
-  private final int height;
+  private final Area livingArea;
+  private final Bounds world;
+
   private final int population;
   private final Infection infection;
   private final Locations locations;
   private final Random random;
   private final Movement wanderMovement;
-  private final int worldWidth;
+  private final int travelSpeed;
 
   private final List<Person> people = new ArrayList<>();
   private final List<Person> exposed = new ArrayList<>();
@@ -32,21 +35,22 @@ public class Region implements Simulation, World {
   private int dead = 0;
 
   public Region(
-      int width,
-      int height,
-      int worldWidth,
+      Area livingArea,
+      Bounds world,
       int population,
       Infection infection,
       Locations locations,
-      Random random) {
-    this.width = width;
-    this.height = height;
-    this.worldWidth = worldWidth;
+      Random random,
+      int wanderStep,
+      int travelSpeed) {
+    this.livingArea = livingArea;
+    this.world = world;
     this.population = population;
     this.infection = infection;
     this.locations = locations;
     this.random = random;
-    this.wanderMovement = new RandomWalk(WANDER_STEP, random, new Bounds(0, width, 0, height));
+    this.wanderMovement = new RandomWalk(wanderStep, random, livingArea);
+    this.travelSpeed = travelSpeed;
   }
 
   @Override
@@ -57,14 +61,16 @@ public class Region implements Simulation, World {
     susceptible.clear();
     dead = 0;
 
+    int[] point0 = livingArea.randomPoint(random);
+
     Person patient0 =
-        new Person(width / 2, height / 2, HealthState.Infected, infection.getSickTime());
+        new Person(point0[0], point0[1], HealthState.Infected, infection.getSickTime());
     addPerson(patient0);
     infected.add(patient0);
 
     for (int i = 0; i < population - 1; i++) {
-      Person person =
-          new Person(random.nextInt(width), random.nextInt(height), HealthState.Susceptible);
+      int[] point = livingArea.randomPoint(random);
+      Person person = new Person(point[0], point[1], HealthState.Susceptible);
       addPerson(person);
       susceptible.add(person);
     }
@@ -92,7 +98,11 @@ public class Region implements Simulation, World {
   }
 
   private void rebuildQuadTree() {
-    quadTree = new QuadTree(QUADTREE_CAPACITY, new Rectangle(0, 0, worldWidth + 1, height + 1));
+    quadTree =
+        new QuadTree(
+            QUADTREE_CAPACITY,
+            new Rectangle(
+                world.getMinX(), world.getMinY(), world.getWidth() + 1, world.getHeigth() + 1));
     for (Person person : susceptible) {
       quadTree.insert(person);
     }
@@ -150,6 +160,11 @@ public class Region implements Simulation, World {
   }
 
   @Override
+  public int getTravelSpeed() {
+    return travelSpeed;
+  }
+
+  @Override
   public Random getRandom() {
     return random;
   }
@@ -179,6 +194,16 @@ public class Region implements Simulation, World {
   @Override
   public void addListener(SimulationListener listener) {
     listeners.add(listener);
+  }
+
+  @Override
+  public void forEachBoundaryRing(RingVisitor visitor) {
+    livingArea.forEachRing(visitor);
+  }
+
+  @Override
+  public Bounds getWorldBounds() {
+    return world;
   }
 
   private void notifyListeners() {

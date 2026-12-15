@@ -8,4 +8,6 @@ public interface World {
   Random getRandom();
 
   LocationPicker getLocationPicker();
+
+  public int getTravelSpeed();
 }

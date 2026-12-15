@@ -16,12 +16,12 @@ public class Wandering implements Activity {
 
     Random random = world.getRandom();
     if (person.getWorkplace() != null && random.nextDouble() < WORK_CHANCE) {
-      return new Commuting(person.getWorkplace(), random);
+      return new Commuting(person.getWorkplace(), random, world.getTravelSpeed());
     }
     if (random.nextDouble() < SHOP_CHANCE) {
       OpenLocation shop =
           world.getLocationPicker().pickNerbyOpen(person.getX(), person.getY(), random);
-      if (shop != null) return new Commuting(shop, random);
+      if (shop != null) return new Commuting(shop, random, world.getTravelSpeed());
     }
     return this;
   }

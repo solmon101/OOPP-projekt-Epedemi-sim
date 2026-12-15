@@ -10,4 +10,8 @@ public interface ReadableRegion {
   int getNrDead();
 
   void addListener(SimulationListener listener);
+
+  void forEachBoundaryRing(RingVisitor visitor);
+
+  Bounds getWorldBounds();
 }
