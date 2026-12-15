@@ -14,6 +14,7 @@ import oopp.project.epedemic_simulation.controller.Slider;
 import oopp.project.epedemic_simulation.map.GeoJsonParser;
 import oopp.project.epedemic_simulation.map.MapProjection;
 import oopp.project.epedemic_simulation.map.NominatimClient;
+import oopp.project.epedemic_simulation.map.OverPassClient;
 import oopp.project.epedemic_simulation.model.geometry.Area;
 import oopp.project.epedemic_simulation.model.geometry.Bounds;
 import oopp.project.epedemic_simulation.model.geometry.PolygonArea;
@@ -114,6 +115,12 @@ public class Main {
       window.update();
     }
     CloseWindow();
+    OverPassClient overPassClient = new OverPassClient();
+    try {
+      overPassClient.findSubareas(935611, 10);
+    } catch (IOException | InterruptedException e) {
+      IO.println(e);
+    }
   }
 
   private static String askForCity() {
