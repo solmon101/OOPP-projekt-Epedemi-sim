@@ -2,16 +2,13 @@ package oopp.project.epedemic_simulation;
 
 import static com.raylib.Raylib.*;
 
+import java.awt.*;
+import java.io.File;
+import java.io.IOException;
 import java.util.Random;
-import oopp.project.epedemic_simulation.controller.Button;
-import oopp.project.epedemic_simulation.controller.DropDown;
-import oopp.project.epedemic_simulation.controller.SavedSimulationsPanel;
-import oopp.project.epedemic_simulation.controller.Slider;
+import oopp.project.epedemic_simulation.controller.*;
 import oopp.project.epedemic_simulation.model.*;
-import oopp.project.epedemic_simulation.view.ControlWindow;
-import oopp.project.epedemic_simulation.view.LocationRenderer;
-import oopp.project.epedemic_simulation.view.PersonRenderer;
-import oopp.project.epedemic_simulation.view.SimulationWindow;
+import oopp.project.epedemic_simulation.view.*;
 
 public class Main {
 
@@ -32,28 +29,37 @@ public class Main {
 
     Simulation region =
         new Region(MAIN_WIDTH, HEIGHT, WORLD_WIDTH, POPULATION, infection, locations, random);
+
+    SavedSimulations saved = new SavedSimulations();
+
+    String[] symptomLabels =
+        java.util.Arrays.stream(AllSymptom.values())
+            .map(AllSymptom::getLabel)
+            .toArray(String[]::new);
+    DropDownView symptomView = new DropDownView(symptomLabels);
+    SliderView rView = new SliderView("Infection rate", 0f, 1f, 0.3f);
+    ButtonView toggleView = new ButtonView(() -> clock.isRunning() ? "Pause" : "Start");
+    ButtonView saveView = new ButtonView(() -> "Save");
+    SavedSimulationsView savedView = new SavedSimulationsView(saved::getAll);
+
+    /*ControlPanel*/
     ControlWindow controlWindow = new ControlWindow(CONTROL_PANEL_WIDTH, HEIGHT);
-    SavedSimulationsPanel savedPanel = new SavedSimulationsPanel();
-    controlWindow
+    controlWindow.add(symptomView).add(rView).add(toggleView).add(saveView).add(savedView);
+
+    ControlPanelController controlPanel = new ControlPanelController();
+    controlPanel
+        .add(new DropDownController(symptomView, i -> infection.setSymptom(AllSymptom.values()[i])))
+        .add(new SliderController(rView, v -> infection.setInfectionRate(v)))
+        .add(new ButtonController(toggleView, clock::toggle))
         .add(
-            new DropDown(
-                i -> System.out.println("symptom " + i),
-                "Fever",
-                "Cough",
-                "Vomit",
-                "Rash",
-                "Sneeze"))
-        .add(new Slider("Infection rate", 0f, 1f, 0.3f, v -> System.out.println("rate " + v)))
-        .add(new Button(() -> clock.isRunning() ? "Pause" : "Start", clock::toggle))
-        .add(
-            new Button(
-                () -> "Save",
+            new ButtonController(
+                saveView,
                 () -> {
-                  String fileName = "simulation-" + (savedPanel.getSavedCount() + 1) + ".csv";
+                  String fileName = "simulation-" + (saved.getCount() + 1) + ".csv";
                   SimulationStatistics.saveToCSV(fileName, region);
-                  savedPanel.addSavedSimulation(fileName);
+                  saved.add(fileName);
                 }))
-        .add(savedPanel);
+        .add(new SavedSimulationsController(savedView, saved::getAll, Main::openFile));
 
     // Simulation region =
     // new Region(MAIN_WIDTH, HEIGHT, WORLD_WIDTH, POPULATION, infection, locations, random);
@@ -69,7 +75,10 @@ public class Main {
 
     region.reset();
     while (!WindowShouldClose()) {
-      region.tick();
+      controlPanel.handleInput();
+      if (clock.isRunning()) {
+        region.tick();
+      }
       window.update();
     }
     CloseWindow();
@@ -91,5 +100,13 @@ public class Main {
     locations.add(new OpenLocation("Köpcentrum", 650, 450, 40, 60, 3.0, random));
 
     return locations;
+  }
+
+  private static void openFile(String fileName) {
+    try {
+      Desktop.getDesktop().open(new File(fileName));
+    } catch (IOException e) {
+      System.out.println("Could not open CSV file: " + e.getMessage());
+    }
   }
 }

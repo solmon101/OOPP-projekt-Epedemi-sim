@@ -1,6 +1,6 @@
-package oopp.project.epedemic_simulation.controller;
+package oopp.project.epedemic_simulation.view;
 
-public abstract class Widget {
+public abstract class WidgetView {
   protected int x, y, width, height;
 
   public void setBounds(int x, int y, int width, int height) {
@@ -14,7 +14,9 @@ public abstract class Widget {
     return 30;
   }
 
-  public abstract void handleInput();
+  public boolean contains(int px, int py) {
+    return px >= x && px < x + width && py >= y && py < y + height;
+  }
 
   public abstract void draw();
 
