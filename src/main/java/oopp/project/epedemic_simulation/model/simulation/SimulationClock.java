@@ -1,4 +1,4 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.simulation;
 
 public class SimulationClock {
   private boolean running = false;

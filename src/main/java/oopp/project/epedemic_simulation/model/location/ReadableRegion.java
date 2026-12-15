@@ -1,4 +1,7 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.location;
+
+import oopp.project.epedemic_simulation.model.person.PersonVisitor;
+import oopp.project.epedemic_simulation.model.simulation.SimulationListener;
 
 public interface ReadableRegion {
   void forEachPerson(PersonVisitor personVisitor);

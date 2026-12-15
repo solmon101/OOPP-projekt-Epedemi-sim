@@ -1,4 +1,4 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.location;
 
 import java.awt.geom.Path2D;
 import java.util.ArrayList;

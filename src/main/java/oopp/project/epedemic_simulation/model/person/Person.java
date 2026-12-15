@@ -1,9 +1,11 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.person;
 
 import java.awt.Point;
 import java.util.Objects;
 import oopp.project.epedemic_simulation.model.infection.HealthState;
 import oopp.project.epedemic_simulation.model.infection.Infection;
+import oopp.project.epedemic_simulation.model.location.ClosedLocation;
+import oopp.project.epedemic_simulation.model.simulation.World;
 
 public class Person {
   private int x;
@@ -14,20 +16,17 @@ public class Person {
   private HealthState state;
   private int time;
 
-  private ClosedLocation workplace;
+  private final ClosedLocation workplace;
   private Activity activity = Wandering.INSTANCE;
 
-  public Person(int x, int y, HealthState state) {
+  public Person(int x, int y, HealthState state, int time, ClosedLocation workplace) {
     this.x = x;
     this.y = y;
     this.homeX = x;
     this.homeY = y;
     this.state = state;
-  }
-
-  public Person(int x, int y, HealthState state, int time) {
-    this(x, y, state);
     this.time = time;
+    this.workplace = workplace;
   }
 
   public void update(World world) {
@@ -95,9 +94,5 @@ public class Person {
 
   public ClosedLocation getWorkplace() {
     return workplace;
-  }
-
-  void setWorkplace(ClosedLocation workplace) {
-    this.workplace = workplace;
   }
 }

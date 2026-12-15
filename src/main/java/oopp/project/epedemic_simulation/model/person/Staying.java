@@ -1,4 +1,7 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.person;
+
+import oopp.project.epedemic_simulation.model.location.CentralLocation;
+import oopp.project.epedemic_simulation.model.simulation.World;
 
 public class Staying implements Activity {
   private final CentralLocation location;

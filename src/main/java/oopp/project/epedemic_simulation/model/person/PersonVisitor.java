@@ -1,4 +1,4 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.person;
 
 import oopp.project.epedemic_simulation.model.infection.HealthState;
 

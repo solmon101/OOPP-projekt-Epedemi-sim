@@ -1,4 +1,4 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.simulation;
 
 import java.awt.Rectangle;
 import java.util.ArrayList;
@@ -9,8 +9,13 @@ import java.util.Random;
 import java.util.Set;
 import oopp.project.epedemic_simulation.model.infection.HealthState;
 import oopp.project.epedemic_simulation.model.infection.Infection;
+import oopp.project.epedemic_simulation.model.location.*;
+import oopp.project.epedemic_simulation.model.person.Movement;
+import oopp.project.epedemic_simulation.model.person.Person;
+import oopp.project.epedemic_simulation.model.person.PersonVisitor;
+import oopp.project.epedemic_simulation.model.person.RandomWalk;
 
-public class Region implements Simulation, World {
+public class SimulationModel implements Simulation, World {
   private static final int QUADTREE_CAPACITY = 8;
   private static final int WANDER_STEP = 10;
   private static final double WORKER_SHARE = 0.8;
@@ -34,7 +39,7 @@ public class Region implements Simulation, World {
   private QuadTree quadTree;
   private int dead = 0;
 
-  public Region(
+  public SimulationModel(
       Area livingArea,
       Bounds world,
       int population,
@@ -63,26 +68,24 @@ public class Region implements Simulation, World {
 
     int[] point0 = livingArea.randomPoint(random);
 
-    Person patient0 =
-        new Person(point0[0], point0[1], HealthState.Infected, infection.getSickTime());
-    addPerson(patient0);
-    infected.add(patient0);
+    infected.add(addPerson(point0[0], point0[1], HealthState.Infected));
 
     for (int i = 0; i < population - 1; i++) {
       int[] point = livingArea.randomPoint(random);
-      Person person = new Person(point[0], point[1], HealthState.Susceptible);
-      addPerson(person);
-      susceptible.add(person);
+
+      susceptible.add(addPerson(point[0], point[1], HealthState.Susceptible));
     }
     rebuildQuadTree();
     notifyListeners();
   }
 
-  private void addPerson(Person person) {
-    if (random.nextDouble() < WORKER_SHARE) {
-      person.setWorkplace(locations.randomClosed(random));
-    }
+  private Person addPerson(int x, int y, HealthState state) {
+    ClosedLocation workplace =
+        random.nextDouble() < WORKER_SHARE ? locations.randomClosed(random) : null;
+    int time = (state == HealthState.Infected) ? infection.getSickTime() : 0;
+    Person person = new Person(x, y, state, time, workplace);
     people.add(person);
+    return person;
   }
 
   @Override

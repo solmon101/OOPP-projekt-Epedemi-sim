@@ -1,7 +1,8 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.person;
 
 import java.awt.*;
 import java.util.Random;
+import oopp.project.epedemic_simulation.model.location.Area;
 
 public class RandomWalk implements Movement {
   private final int maxStep;

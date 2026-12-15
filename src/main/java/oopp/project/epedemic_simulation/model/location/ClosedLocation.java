@@ -1,6 +1,7 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.location;
 
 import java.util.Random;
+import oopp.project.epedemic_simulation.model.person.Person;
 
 public class ClosedLocation extends AbstractLocation {
 

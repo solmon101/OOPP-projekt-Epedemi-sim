@@ -1,7 +1,9 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.location;
 
 import java.awt.*;
 import java.util.Random;
+import oopp.project.epedemic_simulation.model.person.Movement;
+import oopp.project.epedemic_simulation.model.person.RandomWalk;
 
 public abstract class AbstractLocation implements CentralLocation {
   private static final int INTERIOR_STEP = 2;

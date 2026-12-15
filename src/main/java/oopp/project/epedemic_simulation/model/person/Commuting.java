@@ -1,7 +1,9 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.person;
 
 import java.awt.*;
 import java.util.Random;
+import oopp.project.epedemic_simulation.model.location.CentralLocation;
+import oopp.project.epedemic_simulation.model.simulation.World;
 
 public class Commuting implements Activity {
   private final CentralLocation target;

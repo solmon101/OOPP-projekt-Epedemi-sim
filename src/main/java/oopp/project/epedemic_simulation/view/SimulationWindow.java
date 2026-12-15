@@ -3,7 +3,7 @@ package oopp.project.epedemic_simulation.view;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
-import oopp.project.epedemic_simulation.model.ReadableRegion;
+import oopp.project.epedemic_simulation.model.location.ReadableRegion;
 
 public class SimulationWindow {
   private final PersonRenderer personRenderer;

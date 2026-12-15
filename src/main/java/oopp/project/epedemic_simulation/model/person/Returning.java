@@ -1,4 +1,6 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.person;
+
+import oopp.project.epedemic_simulation.model.simulation.World;
 
 public class Returning implements Activity {
   private final TargetedMovement path;

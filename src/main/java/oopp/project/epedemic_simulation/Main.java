@@ -13,8 +13,11 @@ import oopp.project.epedemic_simulation.controller.Slider;
 import oopp.project.epedemic_simulation.map.GeoJsonParser;
 import oopp.project.epedemic_simulation.map.MapProjection;
 import oopp.project.epedemic_simulation.map.NominatimClient;
-import oopp.project.epedemic_simulation.model.*;
 import oopp.project.epedemic_simulation.model.infection.Infection;
+import oopp.project.epedemic_simulation.model.location.*;
+import oopp.project.epedemic_simulation.model.simulation.Simulation;
+import oopp.project.epedemic_simulation.model.simulation.SimulationClock;
+import oopp.project.epedemic_simulation.model.simulation.SimulationModel;
 import oopp.project.epedemic_simulation.view.*;
 
 public class Main {
@@ -55,7 +58,7 @@ public class Main {
     Locations locations = createLocations(livingArea, sideWidth, scale, random);
     Infection infection = new Infection(scaled(5, scale), 300, 0.005, 20, random);
     Simulation region =
-        new Region(
+        new SimulationModel(
             livingArea,
             world,
             POPULATION,

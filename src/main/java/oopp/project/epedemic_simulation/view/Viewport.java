@@ -1,6 +1,6 @@
 package oopp.project.epedemic_simulation.view;
 
-import oopp.project.epedemic_simulation.model.Bounds;
+import oopp.project.epedemic_simulation.model.location.Bounds;
 
 public class Viewport {
   final double scale;

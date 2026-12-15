@@ -1,6 +1,8 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.person;
 
 import java.util.Random;
+import oopp.project.epedemic_simulation.model.location.OpenLocation;
+import oopp.project.epedemic_simulation.model.simulation.World;
 
 public class Wandering implements Activity {
   public static final Wandering INSTANCE = new Wandering();
