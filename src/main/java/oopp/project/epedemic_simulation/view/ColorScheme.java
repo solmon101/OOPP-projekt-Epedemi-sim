@@ -3,9 +3,8 @@ package oopp.project.epedemic_simulation.view;
 import static com.raylib.Colors.*;
 
 import com.raylib.Raylib;
-import java.awt.*;
 import java.util.EnumMap;
-import oopp.project.epedemic_simulation.model.HealthState;
+import oopp.project.epedemic_simulation.model.infection.HealthState;
 
 public class ColorScheme {
   EnumMap<HealthState, Raylib.Color> colorScheme = new EnumMap<>(HealthState.class);

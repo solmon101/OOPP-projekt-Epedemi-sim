@@ -2,8 +2,8 @@ package oopp.project.epedemic_simulation;
 
 import java.io.FileWriter;
 import java.io.IOException;
-import oopp.project.epedemic_simulation.model.HealthState;
-import oopp.project.epedemic_simulation.model.ReadableRegion;
+import oopp.project.epedemic_simulation.model.infection.HealthState;
+import oopp.project.epedemic_simulation.model.location.ReadableRegion;
 
 public class SimulationStatistics {
 
