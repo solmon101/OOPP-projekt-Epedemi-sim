@@ -1,7 +1,5 @@
 package oopp.project.epedemic_simulation.model.infection;
 
-
-
 public final class InfectionMath {
   public static final int TICKS_PER_DAY = 1440;
 
@@ -25,14 +23,15 @@ public final class InfectionMath {
 
   /*Contact number c*/
   public static double expectedContacts(double density, double radius) {
-    if (density < 0.0 || radius < 0)  throw new IllegalArgumentException("density < 0 || radius < 0");
+    if (density < 0.0 || radius < 0)
+      throw new IllegalArgumentException("density < 0 || radius < 0");
     return (density * Math.PI * Math.pow(radius, 2));
   }
 
   /**
-   * @param r0         desired reproduction number
-   * @param contacts   c, expected number of susceptible individuals within the radius
-   * @param sickTicks  duration of illness in ticks
+   * @param r0 desired reproduction number
+   * @param contacts c, expected number of susceptible individuals within the radius
+   * @param sickTicks duration of illness in ticks
    * @return p, probability per contact and tick, 0.0–1.0
    */
   public static double probabilityFromR0(double r0, double contacts, int sickTicks) {
@@ -44,9 +43,10 @@ public final class InfectionMath {
   }
 
   /**
-   * @param p  infectiousness; probability per contact between an infected individual and a susceptible individual, per tick.
-   * @param contacts   c, the expected number of susceptible individuals within the radius.
-   * @param sickTicks  duration of illness in ticks.
+   * @param p infectiousness; probability per contact between an infected individual and a
+   *     susceptible individual, per tick.
+   * @param contacts c, the expected number of susceptible individuals within the radius.
+   * @param sickTicks duration of illness in ticks.
    * @return r0, the reproduction number (number of new infections per infected individual).
    */
   public static double r0(double p, double contacts, int sickTicks) {
@@ -56,5 +56,3 @@ public final class InfectionMath {
     return contacts * p * sickTicks;
   }
 }
-
-

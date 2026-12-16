@@ -1,8 +1,6 @@
 package oopp.project.epedemic_simulation.model.infection;
 
 
-import oopp.project.epedemic_simulation.model.infection.InfectionMath;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -17,7 +15,7 @@ public class Infection {
   private final DeathRate deathRate;
   private final Severity severity;
 
-    public Infection(
+  public Infection(
       int radius, int sickTime, double infectionRate, int incubationPeriod, Random random) {
 
     if (radius < 0) {

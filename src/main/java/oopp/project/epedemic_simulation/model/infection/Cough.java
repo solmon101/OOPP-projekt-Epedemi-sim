@@ -15,7 +15,9 @@ public class Cough implements Symptom {
     return this.severity;
   }
 
-  public double getDeathMultiplier() {return this.deathMultiplier;}
+  public double getDeathMultiplier() {
+    return this.deathMultiplier;
+  }
 
   public int getRadiusIncrease() {
     return this.radiusIncrease;

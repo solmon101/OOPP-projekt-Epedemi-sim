@@ -24,7 +24,6 @@ import oopp.project.epedemic_simulation.model.region.CompositeRegion;
 import oopp.project.epedemic_simulation.model.region.District;
 import oopp.project.epedemic_simulation.model.region.LocationPlanner;
 import oopp.project.epedemic_simulation.model.region.Region;
-
 import oopp.project.epedemic_simulation.model.simulation.HealthStatisticsHistory;
 import oopp.project.epedemic_simulation.model.simulation.Simulation;
 import oopp.project.epedemic_simulation.model.simulation.SimulationClock;
@@ -144,11 +143,10 @@ public class Main {
             new AreaRenderer(),
             statisticsHistory);
 
-
     simulation.reset();
-    
+
     statisticsHistory.clear();
-    statisticsHistory.record(region);
+    statisticsHistory.record(simulation);
 
     while (!WindowShouldClose()) {
       controlPanel.handleInput();
@@ -158,11 +156,8 @@ public class Main {
         for (int i = 0; i < TICKS_PER_FRAME; i++) {
           simulation.tick();
         }
-        
-        statisticsHistory.record(region);
 
-        
-        
+        statisticsHistory.record(simulation);
       }
       window.update();
     }
@@ -183,7 +178,6 @@ public class Main {
     return new CityLoader(CACHE_DIR).load(cityName, ADMIN_LEVEL);
   }
 
-
   private static void printDistricts(Region city) {
     city.forEachDistrict(
         d -> {
@@ -192,23 +186,6 @@ public class Main {
           System.out.printf(
               "%-25s %7.2f km²  %3d platser%n", d.getName(), d.getAreaKm2(), count[0]);
         });
-    
-  private static Locations createLocations(Area area, int sideWidth, double scale, Random random) {
-    Locations locations = new Locations(150 * scale);
-    Bounds box = area.getBoundingBox();
-
-    for (int i = 1; i <= 3; i++) {
-      int[] p = area.randomPoint(random);
-      double attractiveness = (i == 3) ? 3.0 : 1.0;
-      locations.add(
-          new OpenLocation("Shop " + i, p[0], p[1], scaled(20, scale), 30, attractiveness, random));
-    }
-    return locations;
-
-  }
-
-  private static int scaled(int value, double scale) {
-    return Math.max(1, (int) Math.round(value * scale));
   }
 
   private static void openFile(String fileName) {

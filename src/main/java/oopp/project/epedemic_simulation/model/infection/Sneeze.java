@@ -17,7 +17,9 @@ public class Sneeze implements Symptom {
   }
 
   @Override
-  public double getDeathMultiplier() {return this.deathMultiplier;}
+  public double getDeathMultiplier() {
+    return this.deathMultiplier;
+  }
 
   @Override
   public double getInfectivityMultiplier() {
