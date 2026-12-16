@@ -1,9 +1,10 @@
 package oopp.project.epedemic_simulation.model.infection;
 
 public class Vomit implements Symptom {
-  int radiusIncrease = 0;
-  int severity = 10;
-  double specialInfectivity = 1.0;
+  int radiusIncrease = 1;
+  double severity = 2.5;
+  double specialInfectivity = 1.15;
+  double deathMultiplier = 1.25;
 
   @Override
   public int getRadiusIncrease() {
@@ -11,9 +12,12 @@ public class Vomit implements Symptom {
   }
 
   @Override
-  public int getSeverity() {
+  public double getSeverityMultiplier() {
     return this.severity;
   }
+
+  @Override
+  public double getDeathMultiplier() {return this.deathMultiplier;}
 
   @Override
   public double getInfectivityMultiplier() {
