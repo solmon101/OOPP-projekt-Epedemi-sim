@@ -1,6 +1,6 @@
 package oopp.project.epedemic_simulation.model.infection;
 
-public abstract class Rash implements Symptom {
+public class Rash implements Symptom {
   int radiusIncrease = 0;
   double severity = 1.30;
   double specialInfectivity = 1.05;

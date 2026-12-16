@@ -2,9 +2,10 @@ package oopp.project.epedemic_simulation.model.location;
 
 import java.awt.*;
 import java.util.Random;
+import oopp.project.epedemic_simulation.model.geometry.Positioned;
 import oopp.project.epedemic_simulation.model.movement.Movement;
 
-public interface CentralLocation {
+public interface CentralLocation extends Positioned {
   String getName();
 
   int getX();

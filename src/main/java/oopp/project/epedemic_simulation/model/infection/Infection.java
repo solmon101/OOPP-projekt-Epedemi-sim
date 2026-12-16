@@ -83,11 +83,27 @@ public class Infection {
     return this.sickTime;
   }
 
+  public void setInfectionRate(double rate) {
+    infectivity.setInfectionRate(rate);
+  }
+
   public void addSymptom(Symptom symptom) {
     this.symptoms.add(symptom);
   }
 
   public void removeSymptom(Symptom symptom) {
     this.symptoms.remove(symptom);
+  }
+
+  public void clearSymptoms() {
+    symptoms.clear();
+  }
+
+  public void setSymptom(AllSymptom choice) {
+    symptoms.clear();
+    Symptom symptom = choice.create(); // null för NONE
+    if (symptom != null) {
+      symptoms.add(symptom);
+    }
   }
 }
