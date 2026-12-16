@@ -1,6 +1,6 @@
 package oopp.project.epedemic_simulation.model.infection;
 
-public abstract class Sneeze implements Symptom {
+public class Sneeze implements Symptom {
   int radiusIncrease = 3;
   double severity = 1.10;
   double specialInfectivity = 1.20;

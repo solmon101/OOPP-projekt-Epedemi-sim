@@ -1,6 +1,6 @@
 package oopp.project.epedemic_simulation.model.infection;
 
-public abstract class Cough implements Symptom {
+public class Cough implements Symptom {
 
   int radiusIncrease = 2;
   double severity = 0.02;
