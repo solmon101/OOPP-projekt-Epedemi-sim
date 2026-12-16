@@ -11,17 +11,15 @@ import java.util.Random;
 import java.util.Scanner;
 import oopp.project.epedemic_simulation.controller.*;
 import oopp.project.epedemic_simulation.map.*;
-import oopp.project.epedemic_simulation.map.GeoJsonParser;
-import oopp.project.epedemic_simulation.map.MapProjection;
 import oopp.project.epedemic_simulation.model.*;
 import oopp.project.epedemic_simulation.model.geometry.Area;
 import oopp.project.epedemic_simulation.model.geometry.Bounds;
 import oopp.project.epedemic_simulation.model.geometry.PolygonArea;
 import oopp.project.epedemic_simulation.model.infection.AllSymptom;
 import oopp.project.epedemic_simulation.model.infection.Infection;
-import oopp.project.epedemic_simulation.model.location.ClosedLocation;
 import oopp.project.epedemic_simulation.model.location.Locations;
 import oopp.project.epedemic_simulation.model.location.OpenLocation;
+import oopp.project.epedemic_simulation.model.simulation.HealthStatisticsHistory;
 import oopp.project.epedemic_simulation.model.simulation.Simulation;
 import oopp.project.epedemic_simulation.model.simulation.SimulationClock;
 import oopp.project.epedemic_simulation.model.simulation.SimulationModel;
@@ -78,6 +76,7 @@ public class Main {
 
     SimulationClock clock = new SimulationClock();
     SavedSimulations saved = new SavedSimulations();
+    HealthStatisticsHistory statisticsHistory = new HealthStatisticsHistory();
 
     String[] symptomLabels =
         java.util.Arrays.stream(AllSymptom.values())
@@ -117,13 +116,18 @@ public class Main {
             new LocationRenderer(),
             region,
             controlWindow,
-            new AreaRenderer());
+            new AreaRenderer(),
+            statisticsHistory);
 
     region.reset();
+    statisticsHistory.clear();
+    statisticsHistory.record(region);
     while (!WindowShouldClose()) {
       controlPanel.handleInput();
+
       if (clock.isRunning()) {
         region.tick();
+        statisticsHistory.record(region);
       }
       window.update();
     }
@@ -149,15 +153,6 @@ public class Main {
   private static Locations createLocations(Area area, int sideWidth, double scale, Random random) {
     Locations locations = new Locations(150 * scale);
     Bounds box = area.getBoundingBox();
-
-    String[] closedNames = {"Skola", "Kontor", "Sjukhus"};
-    int slotHeight = box.getHeigth() / closedNames.length;
-    int radius = (int) (Math.min(sideWidth, slotHeight) / 2 * 0.8);
-    int x = box.getMaxX() + sideWidth / 2;
-    for (int i = 0; i < closedNames.length; i++) {
-      int y = box.getMinY() + slotHeight * i + slotHeight / 2;
-      locations.add(new ClosedLocation(closedNames[i], x, y, radius, 150, random));
-    }
 
     for (int i = 1; i <= 3; i++) {
       int[] p = area.randomPoint(random);
