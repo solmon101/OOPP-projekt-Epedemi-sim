@@ -72,7 +72,7 @@ public class NominatimClient {
     if (respnse.statusCode() != 200) {
       throw new IOException("Nominatim answered with status code: " + respnse.statusCode());
     }
-
+    Files.createDirectories(casheDir);
     Files.writeString(cacheFile, respnse.body(), StandardCharsets.UTF_8);
     Thread.sleep(1000);
     return respnse.body();

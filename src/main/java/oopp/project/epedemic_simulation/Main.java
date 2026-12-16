@@ -17,6 +17,8 @@ import oopp.project.epedemic_simulation.model.geometry.Bounds;
 import oopp.project.epedemic_simulation.model.infection.Infection;
 import oopp.project.epedemic_simulation.model.location.CentralLocation;
 import oopp.project.epedemic_simulation.model.location.Locations;
+import oopp.project.epedemic_simulation.model.picking.DistanceDecay;
+import oopp.project.epedemic_simulation.model.picking.ExponentialDecay;
 import oopp.project.epedemic_simulation.model.region.CompositeRegion;
 import oopp.project.epedemic_simulation.model.region.District;
 import oopp.project.epedemic_simulation.model.region.LocationPlanner;
@@ -28,7 +30,7 @@ import oopp.project.epedemic_simulation.view.*;
 
 public class Main {
 
-  private static final int POPULATION = 10000;
+  private static final int POPULATION = 50000;
 
   private static final int MAIN_WIDTH = 800;
   private static final int HEIGHT = 600;
@@ -39,10 +41,25 @@ public class Main {
   private static final Path CACHE_DIR = Path.of("cache");
   private static final int ADMIN_LEVEL = 10;
 
-  private static final double WORKPLACES_PER_KM2 = 0.5;
-  private static final double SHOPS_PER_KM2 = 1.0;
-  private static final int WORK_STAY = 300;
-  private static final int SHOP_STAY = 60;
+  private static final double WORKPLACES_PER_KM2 = 0.2;
+  private static final double SHOPS_PER_KM2 = 0.3;
+  private static final int WORK_STAY = 480;
+  private static final int SHOP_STAY = 30;
+
+  private static final int LOCATION_RADIUS_DM = 300;
+  private static final int SHOPPING_DISTANCE_SCALE_DM = 30000;
+  private static final int COMMUTING_DISTANCE_SCALE_DM = 50000;
+  private static final int MAX_COMMUTE_DM = 600000;
+
+  private static final int SICK_RADIUS_DM = 800;
+  private static final int SICK_TIME_TICKS = 10080;
+  private static final double SICK_CHANCE = 0.005;
+  private static final int INCUBATION_PERIOD_TICKS = 4320;
+
+  private static final int WANDERSTEP_MP_MINUTE = 200;
+  private static final int COMMUTE_SPEED = 4000;
+
+  private static final int TICKS_PER_FRAME = 1;
 
   public static void main(String[] args) {
     String cityName = args.length > 0 ? String.join(" ", args) : askForCity();
@@ -63,25 +80,23 @@ public class Main {
     double scale = Math.max(world.getWidth(), world.getHeigth()) / 1000.0;
 
     new LocationPlanner(
-            WORKPLACES_PER_KM2, SHOPS_PER_KM2, scaled(15, scale), random, WORK_STAY, SHOP_STAY)
+            WORKPLACES_PER_KM2, SHOPS_PER_KM2, LOCATION_RADIUS_DM, random, WORK_STAY, SHOP_STAY)
         .plan(city);
     printDistricts(city);
 
     List<CentralLocation> allLocations = new ArrayList<>();
     city.forEachDistrict(d -> d.forEachLocation(allLocations::add));
-    Locations locations = new Locations(allLocations, 150 * scale);
 
-    Infection infection = new Infection(scaled(5, scale), 300, 0.005, 20, random);
+    DistanceDecay shopDecay = new ExponentialDecay(SHOPPING_DISTANCE_SCALE_DM);
+    DistanceDecay workDecay = new ExponentialDecay(COMMUTING_DISTANCE_SCALE_DM, MAX_COMMUTE_DM);
+    Locations locations = new Locations(allLocations, shopDecay, workDecay);
+
+    Infection infection =
+        new Infection(
+            SICK_RADIUS_DM, SICK_TIME_TICKS, SICK_CHANCE, INCUBATION_PERIOD_TICKS, random);
     Simulation simulation =
         new SimulationModel(
-            city,
-            world,
-            POPULATION,
-            infection,
-            locations,
-            random,
-            scaled(10, scale),
-            scaled(8, scale));
+            city, POPULATION, infection, locations, random, WANDERSTEP_MP_MINUTE, COMMUTE_SPEED);
 
     SimulationClock clock = new SimulationClock();
     ControlWindow controlWindow = new ControlWindow(CONTROL_PANEL_WIDTH, HEIGHT);
@@ -120,7 +135,9 @@ public class Main {
     simulation.reset();
     while (!WindowShouldClose()) {
       if (clock.isRunning()) {
-        simulation.tick();
+        for (int i = 0; i < TICKS_PER_FRAME; i++) {
+          simulation.tick();
+        }
       }
       window.update();
     }

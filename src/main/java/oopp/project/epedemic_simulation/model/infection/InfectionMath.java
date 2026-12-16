@@ -1,7 +1,7 @@
 package oopp.project.epedemic_simulation.model.infection;
 
 public final class InfectionMath {
-  public static final int TICKS_PER_DAY = 24;
+  public static final int TICKS_PER_DAY = 1440;
 
   private InfectionMath() {}
 

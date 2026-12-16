@@ -7,12 +7,14 @@ import oopp.project.epedemic_simulation.model.infection.Infection;
 import oopp.project.epedemic_simulation.model.location.ClosedLocation;
 import oopp.project.epedemic_simulation.model.location.Guest;
 import oopp.project.epedemic_simulation.model.movement.Movement;
+import oopp.project.epedemic_simulation.model.region.District;
 
 public class Person implements Guest {
   private int x;
   private int y;
   private final int homeX;
   private final int homeY;
+  private final District home;
 
   private HealthState state;
   private int time;
@@ -20,7 +22,8 @@ public class Person implements Guest {
   private final ClosedLocation workplace;
   private Activity activity = Wandering.INSTANCE;
 
-  public Person(int x, int y, HealthState state, int time, ClosedLocation workplace) {
+  public Person(
+      int x, int y, HealthState state, int time, ClosedLocation workplace, District homeDistrict) {
     this.x = x;
     this.y = y;
     this.homeX = x;
@@ -28,6 +31,7 @@ public class Person implements Guest {
     this.state = state;
     this.time = time;
     this.workplace = workplace;
+    this.home = homeDistrict;
   }
 
   public void update(World world) {
@@ -91,6 +95,10 @@ public class Person implements Guest {
 
   public int getTime() {
     return time;
+  }
+
+  public District getGomeDistrict() {
+    return home;
   }
 
   @Override
