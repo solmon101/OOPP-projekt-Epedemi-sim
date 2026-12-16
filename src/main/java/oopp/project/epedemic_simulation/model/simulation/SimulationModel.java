@@ -7,7 +7,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
-import oopp.project.epedemic_simulation.model.geometry.Area;
 import oopp.project.epedemic_simulation.model.geometry.Bounds;
 import oopp.project.epedemic_simulation.model.geometry.RingVisitor;
 import oopp.project.epedemic_simulation.model.infection.HealthState;
@@ -16,13 +15,14 @@ import oopp.project.epedemic_simulation.model.location.*;
 import oopp.project.epedemic_simulation.model.movement.Movement;
 import oopp.project.epedemic_simulation.model.movement.RandomWalk;
 import oopp.project.epedemic_simulation.model.person.*;
+import oopp.project.epedemic_simulation.model.region.Region;
 
 public class SimulationModel implements Simulation, World {
   private static final int QUADTREE_CAPACITY = 8;
   private static final int WANDER_STEP = 10;
   private static final double WORKER_SHARE = 0.8;
 
-  private final Area livingArea;
+  private final Region city;
   private final Bounds world;
 
   private final int population;
@@ -42,21 +42,20 @@ public class SimulationModel implements Simulation, World {
   private int dead = 0;
 
   public SimulationModel(
-      Area livingArea,
-      Bounds world,
+      Region city,
       int population,
       Infection infection,
       Locations locations,
       Random random,
       int wanderStep,
       int travelSpeed) {
-    this.livingArea = livingArea;
-    this.world = world;
+    this.city = city;
+    this.world = city.getBoundingBox();
     this.population = population;
     this.infection = infection;
     this.locations = locations;
     this.random = random;
-    this.wanderMovement = new RandomWalk(wanderStep, random, livingArea);
+    this.wanderMovement = new RandomWalk(wanderStep, random, city);
     this.travelSpeed = travelSpeed;
   }
 
@@ -68,12 +67,12 @@ public class SimulationModel implements Simulation, World {
     susceptible.clear();
     dead = 0;
 
-    int[] point0 = livingArea.randomPoint(random);
+    int[] point0 = city.randomPoint(random);
 
     infected.add(addPerson(point0[0], point0[1], HealthState.Infected));
 
     for (int i = 0; i < population - 1; i++) {
-      int[] point = livingArea.randomPoint(random);
+      int[] point = city.randomPoint(random);
 
       susceptible.add(addPerson(point[0], point[1], HealthState.Susceptible));
     }
@@ -83,9 +82,9 @@ public class SimulationModel implements Simulation, World {
 
   private Person addPerson(int x, int y, HealthState state) {
     ClosedLocation workplace =
-        random.nextDouble() < WORKER_SHARE ? locations.randomClosed(random) : null;
+        random.nextDouble() < WORKER_SHARE ? locations.pickNerbyClosed(x, y, random) : null;
     int time = (state == HealthState.Infected) ? infection.getSickTime() : 0;
-    Person person = new Person(x, y, state, time, workplace);
+    Person person = new Person(x, y, state, time, workplace, city.findDistrictAt(x, y));
     people.add(person);
     return person;
   }
@@ -203,7 +202,7 @@ public class SimulationModel implements Simulation, World {
 
   @Override
   public void forEachBoundaryRing(RingVisitor visitor) {
-    livingArea.forEachRing(visitor);
+    city.forEachRing(visitor);
   }
 
   @Override

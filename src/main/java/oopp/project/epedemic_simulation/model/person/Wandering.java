@@ -6,8 +6,8 @@ import oopp.project.epedemic_simulation.model.location.OpenLocation;
 public class Wandering implements Activity {
   public static final Wandering INSTANCE = new Wandering();
 
-  private static final double WORK_CHANCE = 0.01;
-  private static final double SHOP_CHANCE = 0.0002;
+  private static final double WORK_CHANCE = 0.002;
+  private static final double SHOP_CHANCE = 0.0007;
 
   private Wandering() {}
 
