@@ -9,6 +9,6 @@ public class PersonRenderer {
   private int SIZE = 1;
 
   public void draw(int x, int y, HealthState state) {
-    DrawCircle(x, y, SIZE, colorScheme.getColor(state));
+    DrawPixel(x, y, colorScheme.getColor(state));
   }
 }

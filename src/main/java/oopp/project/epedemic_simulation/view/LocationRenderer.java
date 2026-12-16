@@ -8,10 +8,10 @@ public class LocationRenderer {
 
   public void draw(String name, int x, int y, int radius, boolean open) {
     if (open) {
-      DrawCircleLines(x, y, radius, GREEN);
+      // DrawCircleLines(x, y, Math.max(3, radius), GREEN);
     } else {
-      DrawRectangleLines(x - radius, y - radius, 2 * radius, 2 * radius, ORANGE);
-      DrawText(name, x - radius + 4, y - radius + 4, FONT_SIZE, DARKGRAY);
+      // DrawRectangleLines(x - radius, y - radius, 2 * radius, 2 * radius, ORANGE);
+      // DrawText(name, x - radius + 4, y - radius + 4, FONT_SIZE, DARKGRAY);
     }
   }
 }
