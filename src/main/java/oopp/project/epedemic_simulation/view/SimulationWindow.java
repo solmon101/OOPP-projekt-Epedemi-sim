@@ -16,6 +16,7 @@ public class SimulationWindow {
   private final ControlWindow controlWindow;
   private final HealthStatisticsHistory statisticsHistory;
   private final HealthChartRenderer chartRenderer;
+  private final LegendRenderer legendRenderer;
 
   private final Viewport viewport;
   private static final int MARGIN = 20;
@@ -43,6 +44,7 @@ public class SimulationWindow {
     this.viewport = new Viewport(region.getWorldBounds(), offset, 0, mainWidth, height, MARGIN);
     this.statisticsHistory = statisticsHistory;
     this.chartRenderer = new HealthChartRenderer();
+    this.legendRenderer = new LegendRenderer(new ColorScheme());
   }
 
   public void update() {
@@ -68,6 +70,8 @@ public class SimulationWindow {
     region.forEachPerson(
         (x, y, state) -> personRenderer.draw(viewport.toScreenX(x), viewport.toScreenY(y), state));
     EndScissorMode();
+
+    legendRenderer.draw(offset + 15, 15);
 
     DrawText("MapData: OpenStreetMao contributors", offset + 10, height - 18, 12, GRAY);
 
