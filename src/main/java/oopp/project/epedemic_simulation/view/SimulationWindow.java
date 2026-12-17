@@ -20,7 +20,7 @@ public class SimulationWindow {
   private final PersonRenderer personRenderer;
   private final LocationRenderer locationRenderer;
   private final AreaRenderer areaRenderer;
-  private final ReadableSimulation region;
+  private final ReadableSimulation simulation;
   private final int mainWidth;
   private final int height;
   private final ControlWindow controlWindow;
@@ -61,14 +61,14 @@ public class SimulationWindow {
     int offset = controlWindow.getWidth();
 
     // Left panel + map + right panel, where both panels are as wide as the control panel
-    InitWindow(offset + mainWidth + offset, height, "EpedemiSimulator");
+    InitWindow(offset + mainWidth + offset, height, "Epidemic Simulator");
     SetTargetFPS(60);
     this.mainWidth = mainWidth;
     this.height = height;
     this.personRenderer = personRenderer;
     this.locationRenderer = locationRenderer;
     this.areaRenderer = areaRenderer;
-    this.region = region;
+    this.simulation = region;
     this.controlWindow = controlWindow;
     // The world never changes size, so the scaling is computed once
     this.viewport = new Viewport(region.getWorldBounds(), offset, 0, mainWidth, height, MARGIN);
@@ -77,12 +77,12 @@ public class SimulationWindow {
     this.legendRenderer = new LegendRenderer(new ColorScheme());
   }
 
-  /** Draws one frame, call it after each iteration of the main loop */
+  /** Draws one frame, call once per iteration of the main loop */
   public void update() {
     draw();
   }
 
-  /** Calls the renders to draw */
+  /** Draws one frame with all renderers */
   private void draw() {
     BeginDrawing();
     ClearBackground(RAYWHITE);
@@ -93,7 +93,7 @@ public class SimulationWindow {
     BeginScissorMode(offset, 0, mainWidth, height);
 
     // Drawn back to front: outline, then locations, then people on top
-    region.forEachBoundaryRing(this::drawRing);
+    simulation.forEachBoundaryRing(this::drawRing);
     // for fewer locations you can uncomment this, but it becomes really cluttered when there are
     // many locations
     /*region.forEachLocation(
@@ -104,14 +104,14 @@ public class SimulationWindow {
             viewport.toScreenY(y),
             viewport.toScreenLength(radius),
             open));*/
-    region.forEachPerson(
+    simulation.forEachPerson(
         (x, y, state) -> personRenderer.draw(viewport.toScreenX(x), viewport.toScreenY(y), state));
     EndScissorMode();
 
     legendRenderer.draw(offset + 15, 15);
 
     // Required by the OpenStreetMap licence whenever map data is shown
-    DrawText("MapData: OpenStreetMao contributors", offset + 10, height - 18, 12, GRAY);
+    DrawText("MapData: © OpenStreetMap contributors", offset + 10, height - 18, 12, GRAY);
 
     controlWindow.draw();
 
@@ -149,7 +149,7 @@ public class SimulationWindow {
 
     DrawText("Health Statistics", panelX + 20, 40, 20, BLACK);
 
-    // 20 px padding on each side to leave room for the title above and a margin below
+    // 20 px padding on each side; room for the title above and a margin below
     int chartX = panelX + 20;
     int chartY = 100;
     int chartWidth = offset - 40;
@@ -161,6 +161,6 @@ public class SimulationWindow {
         chartY,
         chartWidth,
         chartHeight,
-        region.getPopulation());
+        simulation.getPopulation());
   }
 }

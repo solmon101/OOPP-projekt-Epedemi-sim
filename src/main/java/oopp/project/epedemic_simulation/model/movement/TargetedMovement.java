@@ -7,8 +7,6 @@ import java.awt.*;
  * set speed. Moves the shortest path from position to target
  */
 public class TargetedMovement implements Movement {
-  private static final int DEFAULT_SPEED = 5;
-
   private final int targetX;
   private final int targetY;
   private final int speed;
@@ -16,13 +14,17 @@ public class TargetedMovement implements Movement {
   /**
    * Initiates the parameters
    *
-   * @param x the x-coordinate of the person in world units (dm)
-   * @param y the y-coordinate of the person in world units (dm)
-   * @param speed the speed to move (dm/tick)
+   * @param x the x-coordinate of the target in world units (dm)
+   * @param y the y-coordinate of the target in world units (dm)
+   * @param speed the speed to move (dm/tick) must be greater than 0
+   * @throws IllegalArgumentException if speed is less or equal to 0
    */
   public TargetedMovement(int x, int y, int speed) {
     this.targetX = x;
     this.targetY = y;
+    if (speed <= 0) {
+      throw new IllegalArgumentException("Speed must be greater than 0");
+    }
     this.speed = speed;
   }
 
@@ -34,12 +36,13 @@ public class TargetedMovement implements Movement {
     if (distance <= speed) {
       return new Point(targetX, targetY);
     }
+    // If the object is close enough, land exactly on the target, so hasArrived becomes true
     return new Point(
         x + (int) Math.round(dx / distance * speed), y + (int) Math.round(dy / distance * speed));
   }
 
   /**
-   * Determines if the object ha arrived to the target
+   * Determines if the object has arrived to the target
    *
    * @param x the x-coordinate of the person in world units (dm)
    * @param y the y-coordinate of the person in world units (dm)

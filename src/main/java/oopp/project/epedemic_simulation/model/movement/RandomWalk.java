@@ -5,26 +5,28 @@ import java.util.Random;
 import oopp.project.epedemic_simulation.model.geometry.Area;
 
 /**
- * A movement strategy. An object with this as its movement will be moving randomly with a base
- * speed +- a random amount
+ * Moves in steps of random length (0 to maxStep) in a random direction, without leaving the area.
+ * If no step stays inside after 5 tries, the person stays put. Holds no per-person state, so one
+ * instance can be shared
  */
 public class RandomWalk implements Movement {
   private final int maxStep;
   private final Area bounds;
   private final Random random;
 
+  // Give up and stay put, e.g. in a narrow corner
   private static final int MAX_TRIES = 5;
 
   /**
-   * Initiates all parameters needed
+   * Creates a random walk inside an area
    *
-   * @param ms the max step a person is allowed to take
-   * @param rand the {@link Random} object to calculate the random pickings
-   * @param bounds the bounds so the object does not travel outside tha area
+   * @param maxStep the longest step in one tick, in dm
+   * @param random the {@link Random} object to calculate the random pickings
+   * @param bounds the bounds so the object does not travel outside the area
    */
-  public RandomWalk(int ms, Random rand, Area bounds) {
-    this.maxStep = ms;
-    this.random = rand;
+  public RandomWalk(int maxStep, Random random, Area bounds) {
+    this.maxStep = maxStep;
+    this.random = random;
     this.bounds = bounds;
   }
 

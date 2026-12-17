@@ -6,15 +6,15 @@ import oopp.project.epedemic_simulation.model.location.CentralLocation;
 import oopp.project.epedemic_simulation.model.movement.TargetedMovement;
 
 /**
- * A state in the state pattern. An object with this pattern is moving to a target position like
- * e.g. {@link CentralLocation}
+ * A state in the state pattern. An object with this state is traveling to a location, such as work
+ * or a shop.
  */
 public class Commuting implements Activity {
   private final CentralLocation target;
   private final TargetedMovement path;
 
   /**
-   * Initializes the target to move towards, the random object to use and what speed to move with
+   * Starts a trip to a random spot inside the target.
    *
    * @param target a central location to move towards
    * @param random the {@link Random} object to generate random pickings
@@ -26,6 +26,11 @@ public class Commuting implements Activity {
     this.path = new TargetedMovement((int) p.getX(), (int) p.getY(), speed);
   }
 
+  /**
+   * {@inheritDoc}
+   *
+   * <p>On arrival: {@link Staying} if allowed in, otherwise {@link Returning}
+   */
   @Override
   public Activity update(Person person, World world) {
     person.move(path);

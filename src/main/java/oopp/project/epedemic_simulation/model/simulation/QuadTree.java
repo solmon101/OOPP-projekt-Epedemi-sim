@@ -16,9 +16,9 @@ import oopp.project.epedemic_simulation.model.person.Person;
  * the only ones who can be infected.
  */
 public class QuadTree {
-  private int capacity;
+  private final int capacity;
 
-  private ArrayList<Person> personList = new ArrayList<>();
+  private final ArrayList<Person> personList = new ArrayList<>();
 
   private QuadTree topLeft;
   private QuadTree topRight;
@@ -34,8 +34,12 @@ public class QuadTree {
    *
    * @param capacity how many people a node holds before it splits, must be > 0
    * @param boundary the area covered (dm), people outside it are not stored
+   * @throws IllegalArgumentException if {@code capacity <= 0}
    */
   public QuadTree(int capacity, Rectangle boundary) {
+    if (capacity <= 0) {
+      throw new IllegalArgumentException("Capacity must be greater than 0");
+    }
     this.capacity = capacity;
     this.boundary = boundary;
     this.divided = false;
@@ -92,7 +96,7 @@ public class QuadTree {
     divided = true;
 
     for (Person person : personList) {
-      insertToChildern(person);
+      insertToChildren(person);
     }
     personList.clear();
   }
@@ -145,7 +149,7 @@ public class QuadTree {
     return found;
   }
 
-  private boolean insertToChildern(Person person) {
+  private boolean insertToChildren(Person person) {
     return topLeft.insert(person)
         || topRight.insert(person)
         || bottomLeft.insert(person)

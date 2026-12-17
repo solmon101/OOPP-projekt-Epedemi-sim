@@ -3,9 +3,9 @@ package oopp.project.epedemic_simulation.map;
 import java.util.List;
 
 /**
- * rocord of a boundary with rings as list of coordinates and name of area
+ * A district's name and boundary, as read from the map
  *
  * @param name name of area
- * @param rings list of lists of coordinates (lat, lon)
+ * @param rings list of lists of coordinates (lon,lat)
  */
 public record NamedBoundary(String name, List<List<double[]>> rings) {}

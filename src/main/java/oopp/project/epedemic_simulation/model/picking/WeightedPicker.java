@@ -12,7 +12,7 @@ import oopp.project.epedemic_simulation.model.geometry.Positioned;
  * <p>Used both for choosing a shop and for choosing a workplace. The same algorithm serves any type
  * that has a position, which is why it is generic.
  */
-public class WeightedPicker {
+public final class WeightedPicker {
   private WeightedPicker() {}
 
   /**
@@ -21,11 +21,11 @@ public class WeightedPicker {
    * <p>Each candidate gets the weight {@code decay.weight(distance) * baseWeight(candidate)}, where
    * distance is measured from {@code (x, y)}. A candidate is then picked with a probability
    * proportional to its weight: one with twice the weight is picked twice as often. Candidates with
-   * weight 0 are never picked
+   * weight 0 are never picked.
    *
-   * <p>Runs in time proportional to the number of candidates
+   * <p>Runs in time proportional to the number of candidates.
    *
-   * @param <T> the type of candidate the returned candidate has the same type
+   * @param <T> the type of candidate, the returned candidate has the same type
    * @param candidates the candidates to choose among; not modified
    * @param x x-coordinate to measure distance from, in dm
    * @param y y-coordinate to measure distance from, in dm

@@ -21,12 +21,13 @@ public interface Region extends Area {
   String getName();
 
   /**
-   * @return the area of the region in dm^2
+   * @return the sum of the parts for a group, water inside the boundary is included
    */
   double getArea();
 
   /**
-   * @return what position the name should be placed at {@code (x,y)} in world units (dm)
+   * @return A new array {@code (x,y)}; for a group, the center of the bounding box, which may lie
+   *     outside every part.
    */
   int[] getLabelPoint();
 

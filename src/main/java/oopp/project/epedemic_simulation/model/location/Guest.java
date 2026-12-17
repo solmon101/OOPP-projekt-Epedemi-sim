@@ -6,7 +6,7 @@ package oopp.project.epedemic_simulation.model.location;
  */
 public interface Guest {
   /**
-   * @return the workplace of the person
+   * @return the person's workplace, or {@code null} if they have none
    */
   ClosedLocation getWorkplace();
 }

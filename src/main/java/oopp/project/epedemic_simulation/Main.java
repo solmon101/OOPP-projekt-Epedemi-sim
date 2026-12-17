@@ -212,6 +212,8 @@ public class Main {
    * <p>The rectangle is wrapped as a city with a single district, so the rest of the program does
    * not need to know which one it got.
    *
+   * @param cityName the city to load, or blank for the rectangle
+   * @return the city as a region
    * @throws IOException if the map services cannot be reached
    * @throws IllegalArgumentException if the city is not found
    */
@@ -225,21 +227,21 @@ public class Main {
     return new CityLoader(CACHE_DIR).load(cityName, ADMIN_LEVEL);
   }
 
-  /** Prints each district's area and number of locations, to check that the city loaded right */
+  /** Prints each district's area and number of locations, to check that the city loaded right. */
   private static void printDistricts(Region city) {
     city.forEachDistrict(
         d -> {
           int[] count = {0}; // an array, since a lambda cannot change a local int
           d.forEachLocation(loc -> count[0]++);
           System.out.printf(
-              "%-25s %7.2f km²  %3d platser%n", d.getName(), d.getAreaKm2(), count[0]);
+              "%-25s %7.2f km²  %3d locations%n", d.getName(), d.getAreaKm2(), count[0]);
         });
   }
 
   /**
    * Saves the current statistics to a new numbered CSV file and remembers its name.
    *
-   * @param simulation the {@code Simulation} to get statistcs from
+   * @param simulation the {@code Simulation} to get statistics from
    * @param saved used to get correct filename
    */
   private static void saveStatistics(Simulation simulation, SavedSimulations saved) {

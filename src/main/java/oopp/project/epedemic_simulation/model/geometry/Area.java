@@ -2,27 +2,29 @@ package oopp.project.epedemic_simulation.model.geometry;
 
 import java.util.Random;
 
-/** Interface describing an area, e.g. a city or a suburb */
+/** A shape in world coordinates (dm), such as a city or a district. */
 public interface Area {
   /**
    * Determine if point (x,y) is inside area
    *
-   * @param x the x coordinate in world units (dm)
-   * @param y the y coordinate in world units(dm)
-   * @return true if point is inside area otherwise false
+   * @param x the x-coordinate in world units (dm)
+   * @param y the y-coordinate in world units (dm)
+   * @return {@code true} if point is inside area, points exactly on the edge may count as inside,
+   *     otherwise {@code false}
    */
   boolean contains(int x, int y);
 
   /**
-   * Creates a random point inside area with world coordinates (dm)
+   * Creates a random point inside area with world coordinates (dm), every point is equally likley
    *
    * @param random the {@link Random} that is source for creating the random coordinates
    * @return the world coordinates as an {@code int[]} (x, y)
+   * @throws IllegalStateException if no point inside can be found
    */
   int[] randomPoint(Random random);
 
   /**
-   * Returns the bounding box ({@link Bounds} of the area, a reactangle that covers the whole area
+   * Returns the smallest {@link Bounds} that contains the area.
    *
    * @return the bounding box
    */

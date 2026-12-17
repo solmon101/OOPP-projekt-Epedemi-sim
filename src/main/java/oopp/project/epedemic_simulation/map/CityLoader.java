@@ -42,7 +42,7 @@ public class CityLoader {
   public CompositeRegion load(String city, int adminLevel)
       throws IOException, InterruptedException {
     String cityGeoJson = nominatimClient.FetchBoundary(city);
-    long cityId = parser.relationID(cityGeoJson);
+    long cityId = parser.relationId(cityGeoJson);
     List<OsmArea> subareas;
     try {
       subareas = overPassClient.findSubareas(cityId, adminLevel);

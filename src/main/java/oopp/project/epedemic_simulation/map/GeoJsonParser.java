@@ -8,10 +8,12 @@ import java.util.List;
 public class GeoJsonParser {
 
   /**
-   * Gets the first boundary of geoJson data and returns a list of rings of coordinates (lat, lon)
+   * Gets the first boundary of geoJson data and returns a list of rings of (lon, lat) pairs in
+   * degrees
    *
    * @param geoJson the geoJson data
-   * @return the lists coordinates
+   * @return the rings of the boundary, holes and separate parts are included as rings
+   * @throws IllegalArgumentException if the data contains no polygon
    */
   public List<List<double[]>> firstBoundary(String geoJson) {
     JsonObject object = firstPolygon(geoJson).get("geometry").getAsJsonObject();
@@ -24,18 +26,20 @@ public class GeoJsonParser {
    * @param geoJson the data
    * @return the relationId
    */
-  public long relationID(String geoJson) {
-    JsonObject object = firstPolygon(geoJson);
-    return object.get("properties").getAsJsonObject().get("osm_id").getAsLong();
+  public long relationId(String geoJson) {
+    JsonObject object = firstPolygon(geoJson).get("properties").getAsJsonObject();
+    if (!object.get("osm_type").getAsString().equals("relation")) {
+      throw new IllegalArgumentException("No relationId found");
+    }
+    return object.get("osm_id").getAsLong();
   }
 
   /**
-   * Fetches all the boundaries from geoJson data and returns a list of { {@link
-   * oopp.project.epedemic_simulation.map.NamedBoundary} which contains the name of the area and the
-   * boundary coordinates as lists of coordinates
+   * Fetches all the boundaries from geoJson data and returns a list of {@link NamedBoundary} which
+   * contains the name of the area and the boundary coordinates as lists of coordinates
    *
    * @param geoJson the data
-   * @return the list of {@link oopp.project.epedemic_simulation.map.NamedBoundary}
+   * @return the list of {@link NamedBoundary}
    */
   public List<NamedBoundary> allBoundaries(String geoJson) {
     List<NamedBoundary> boundaries = new ArrayList<>();
@@ -45,10 +49,15 @@ public class GeoJsonParser {
       JsonObject element = object.get("geometry").getAsJsonObject();
       if (element.get("type").getAsString().equals("Polygon")
           || element.get("type").getAsString().equals("MultiPolygon")) {
-        boundaries.add(
-            new NamedBoundary(
-                object.get("properties").getAsJsonObject().get("name").getAsString(),
-                readGeometry(element)));
+        JsonObject properties = object.get("properties").getAsJsonObject();
+        if (properties.has("name")) {
+          boundaries.add(
+              new NamedBoundary(properties.get("name").getAsString(), readGeometry(element)));
+        } else {
+          boundaries.add(
+              new NamedBoundary(
+                  "Area " + properties.get("osm_id").getAsString(), readGeometry(element)));
+        }
       }
     }
     return boundaries;
@@ -77,7 +86,7 @@ public class GeoJsonParser {
    * Helper method to read the geometry of a {@link com.google.gson.JsonObject} and returns the
    * lists of coordinates
    *
-   * @param geometry The {@link com.google.gson.JsonObject} to read the geoumetry of
+   * @param geometry The {@link com.google.gson.JsonObject} to read the geometry of
    * @return the lists of coordinates
    */
   private List<List<double[]>> readGeometry(JsonObject geometry) {
@@ -102,7 +111,7 @@ public class GeoJsonParser {
   }
 
   /**
-   * Helper method to read a polygons coordinates and return them
+   * Helper method to read one ring as a list of {@code (lon,lat) pairs
    *
    * @param polygon the polygon to read the coordinates from
    * @return the list of coordinates

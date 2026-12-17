@@ -6,9 +6,8 @@ import java.util.Random;
 import oopp.project.epedemic_simulation.model.picking.DistanceDecay;
 import oopp.project.epedemic_simulation.model.picking.WeightedPicker;
 
-/** Handles all {@link CentralLocation} */
+/** All workplaces and shops in the simulation, and how a nearby one is chosen */
 public class Locations implements LocationPicker {
-  private static final double DISTANCE_SCALE = 150;
 
   private final List<OpenLocation> open = new ArrayList<>();
   private final List<ClosedLocation> closed = new ArrayList<>();
@@ -17,10 +16,11 @@ public class Locations implements LocationPicker {
   private final DistanceDecay workDecay;
 
   /**
-   * Initializes all the parameters
+   * Sorts the locations into shops and workplaces.
+   *
    * @param all a list of {@link CentralLocation}, the list containing all starting locations
    * @param shopDecay what {@link DistanceDecay} wanted to pick nearby {@link OpenLocation}
-   * @param workDecay what  {@link DistanceDecay} wnated to oick nerby {@link ClosedLocation
+   * @param workDecay how distance affects the choice of {@link ClosedLocation workplace}
    */
   public Locations(List<CentralLocation> all, DistanceDecay shopDecay, DistanceDecay workDecay) {
     this.shopDecay = shopDecay;
@@ -35,7 +35,7 @@ public class Locations implements LocationPicker {
   }
 
   /**
-   * Add a {@link OpenLocation}
+   * Adds a {@link OpenLocation}
    *
    * @param location the location to add
    */
@@ -44,7 +44,7 @@ public class Locations implements LocationPicker {
   }
 
   /**
-   * ADd a {@link ClosedLocation}
+   * Adds a {@link ClosedLocation}
    *
    * @param location the location to add
    */
@@ -53,18 +53,18 @@ public class Locations implements LocationPicker {
   }
 
   @Override
-  public OpenLocation pickNerbyOpen(int x, int y, Random random) {
-    return WeightedPicker.pick(open, x, y, shopDecay, OpenLocation::getAcctractivness, random);
+  public OpenLocation pickNearbyOpen(int x, int y, Random random) {
+    return WeightedPicker.pick(open, x, y, shopDecay, OpenLocation::getAttractiveness, random);
   }
 
   /**
    * Pick based on a persons position {@code (x,y)} in world coordinates (dm) and on the objects
-   * distance decay}
+   * distance decay
    *
    * @param x the x-coordinate of the person in world units (dm)
    * @param y the y-coordinate of the person in world units (dm)
    * @param random the {@link Random} object to generate random pickings
-   * @return the {@link ClosedLocation} picked, can return null if no location was picked
+   * @return the {@link ClosedLocation} picked {@code null} if all are beyond the maximum commute
    */
   public ClosedLocation pickNerbyClosed(int x, int y, Random random) {
     return WeightedPicker.pick(closed, x, y, workDecay, loc -> 1.0, random);
@@ -77,9 +77,11 @@ public class Locations implements LocationPicker {
    * @see LocationVisitor
    */
   public void forEach(LocationVisitor visitor) {
-    for (OpenLocation loc : open)
+    for (OpenLocation loc : open) {
       visitor.visit(loc.getName(), loc.getX(), loc.getY(), loc.getRadius(), true);
-    for (ClosedLocation loc : closed)
+    }
+    for (ClosedLocation loc : closed) {
       visitor.visit(loc.getName(), loc.getX(), loc.getY(), loc.getRadius(), false);
+    }
   }
 }

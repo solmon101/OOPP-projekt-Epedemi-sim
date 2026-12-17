@@ -6,18 +6,23 @@ import oopp.project.epedemic_simulation.model.location.OpenLocation;
 /**
  * A state in the state pattern
  *
- * <p>An object with this state is wandering with the movement in the world, it is also a singelton
- * object as it does not differ from what object is using it and it avoids unnecessary memory usage
+ * <p>Moving around near home. One shared instance (a singleton), since it holds no per-person data.
  */
 public class Wandering implements Activity {
   public static final Wandering INSTANCE = new Wandering();
 
+  // Chance per tick: 0.002 about once every 500 ticks (about 8 hours)
   private static final double WORK_CHANCE = 0.002;
   private static final double SHOP_CHANCE = 0.0007;
 
-  /** private constructor to be a Singelton */
+  /** Private: use {@link #INSTANCE}. */
   private Wandering() {}
 
+  /**
+   * {@inheritDoc}
+   *
+   * <p>Sometimes leaves for work or a nearby shop.
+   */
   @Override
   public Activity update(Person person, World world) {
     person.move(world.getWanderMovement());
@@ -28,7 +33,7 @@ public class Wandering implements Activity {
     }
     if (random.nextDouble() < SHOP_CHANCE) {
       OpenLocation shop =
-          world.getLocationPicker().pickNerbyOpen(person.getX(), person.getY(), random);
+          world.getLocationPicker().pickNearbyOpen(person.getX(), person.getY(), random);
       if (shop != null) return new Commuting(shop, random, world.getTravelSpeed());
     }
     return this;

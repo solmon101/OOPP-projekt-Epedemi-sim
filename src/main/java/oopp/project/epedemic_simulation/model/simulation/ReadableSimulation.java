@@ -35,7 +35,7 @@ public interface ReadableSimulation {
   int getPopulation();
 
   /**
-   * Returns the number of people who have died.
+   * Returns the number of people who have died. Always 0 for now: deaths are not modelled yet
    *
    * @return the number of deaths so far, >= 0
    */

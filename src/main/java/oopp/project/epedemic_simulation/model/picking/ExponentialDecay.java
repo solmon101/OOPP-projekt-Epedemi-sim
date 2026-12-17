@@ -37,7 +37,7 @@ public class ExponentialDecay implements DistanceDecay {
   /**
    * Creates a decay without a limit: every distance gets a weight above 0.
    *
-   * @param scale how quickly the weight falls, in dm must be > 0
+   * @param scale how quickly the weight falls, in dm; must be > 0
    * @throws IllegalArgumentException if {@code scale} is not positive
    */
   public ExponentialDecay(double scale) {

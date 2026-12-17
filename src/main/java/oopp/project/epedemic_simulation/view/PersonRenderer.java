@@ -10,13 +10,12 @@ import oopp.project.epedemic_simulation.model.infection.HealthState;
  */
 public class PersonRenderer {
   private ColorScheme colorScheme = new ColorScheme();
-  private int SIZE = 1;
 
   /**
-   * Draw one person as a pixel
+   * Draw one person as a pixel, colour depending on the health state
    *
-   * @param x the x-coordinate of the person
-   * @param y the y-coordinate of the person
+   * @param x the x-coordinate of the person in screen pixels
+   * @param y the y-coordinate of the person in screen pixels
    * @param state what state the person has
    */
   public void draw(int x, int y, HealthState state) {

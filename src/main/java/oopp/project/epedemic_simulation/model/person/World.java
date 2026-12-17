@@ -8,7 +8,9 @@ import oopp.project.epedemic_simulation.model.movement.Movement;
  * What an {@link Activity} may see of the simulation while it updates a person.
  *
  * <p>Gives activities exactly the shared things they need, they cannot reach other people, the
- * infection or the list of all locations
+ * infection or the list of all locations.
+ *
+ * <p>The interface belongs to this package so that person does not depend on simulation
  */
 public interface World {
   /**
@@ -42,5 +44,5 @@ public interface World {
    *
    * @return the travel speed in dm per tick, > 0
    */
-  public int getTravelSpeed();
+  int getTravelSpeed();
 }

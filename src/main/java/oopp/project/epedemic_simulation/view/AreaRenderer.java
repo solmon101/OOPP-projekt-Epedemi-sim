@@ -11,8 +11,9 @@ public class AreaRenderer {
   /**
    * Draw the boundaries as lines
    *
-   * @param xs all x-coordinates of the polygon corners
-   * @param ys all y-coordinates of the polygon corners, should be same length as xs
+   * @param xs all x-coordinates of the polygon corners in screen pixels
+   * @param ys all y-coordinates of the polygon corners in screen pixels, should be same length as
+   *     xs
    */
   public void draw(int[] xs, int[] ys) {
     // If there are fewer than 3 corners it is not a valid polygon

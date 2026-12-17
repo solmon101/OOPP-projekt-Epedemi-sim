@@ -5,24 +5,17 @@ import java.util.Random;
 import oopp.project.epedemic_simulation.model.geometry.Positioned;
 import oopp.project.epedemic_simulation.model.movement.Movement;
 
-/**
- * A location where people gather, has a stay-time to indicate how long a person is to stay, a x and
- * y coordinate in world units (dm), a radius on how big it is (dm), as well as a name
- */
+/** A place people travel to and stay at for a while, such as a workplace or a shop */
 public interface CentralLocation extends Positioned {
   /**
    * @return the name of the location
    */
   String getName();
 
-  /***
-   * @return the x-coordinate in world units (dm)
-   */
+  @Override
   int getX();
 
-  /**
-   * @return the y-coordinate in world units (dm)
-   */
+  @Override
   int getY();
 
   /**
@@ -31,7 +24,7 @@ public interface CentralLocation extends Positioned {
   int getRadius();
 
   /**
-   * Determines wheter a person can enter the location lika a store or if it is forbidden like a
+   * Determines whether a person can enter the location e.g. a store or if it is forbidden like a
    * restricted workplace
    *
    * @param guest the person to check if it can enter
@@ -40,6 +33,8 @@ public interface CentralLocation extends Positioned {
   boolean canEnter(Guest guest);
 
   /**
+   * Returns how long a person stays this visit, in ticks: varies around the typical stay time.
+   *
    * @param random the random object to generate a random stay time
    * @return the time a person is to spend inside the location
    */
@@ -54,7 +49,9 @@ public interface CentralLocation extends Positioned {
   Point randomSpot(Random random);
 
   /**
-   * @return what movement a person should have inside the location
+   * Returns how people move while inside. Shared by everyone at the location.
+   *
+   * @return the movement
    */
   Movement getInteriorMovement();
 }

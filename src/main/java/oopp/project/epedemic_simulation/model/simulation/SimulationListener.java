@@ -8,6 +8,7 @@ package oopp.project.epedemic_simulation.model.simulation;
  *
  * @see ReadableSimulation#addListener(SimulationListener)
  */
+@FunctionalInterface
 public interface SimulationListener {
   /**
    * Called after each tick and after a reset, once the simulation is in a consistent state.
@@ -15,5 +16,5 @@ public interface SimulationListener {
    * <p>Called from inside {@code tick()}, so it should return quickly: a slow listener slows down
    * the whole simulation.
    */
-  public void onSimulationUpdated();
+  void onSimulationUpdated();
 }

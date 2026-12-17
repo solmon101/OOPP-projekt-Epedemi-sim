@@ -23,7 +23,7 @@ public class Returning implements Activity {
   }
 
   /**
-   * Sets what position to move to
+   * Creates a trip back to the person’s home.
    *
    * @param person the person to move
    * @param speed the speed to move (dm/tick)

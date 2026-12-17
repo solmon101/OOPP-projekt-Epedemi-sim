@@ -2,6 +2,7 @@ package oopp.project.epedemic_simulation.map;
 
 import java.io.IOException;
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -13,28 +14,33 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/** Client of the Nominatim API Can be used for areas and/or subareas */
+/**
+ * Fetches boundaries from Nominatim’s search and lookup APIs and caches every answer on disk.
+ * Follows Nominatim’s usage policy of at most one request per second
+ */
 public class NominatimClient {
   private static final String BASE_URL = "https://nominatim.openstreetmap.org/search";
-  private static final String USER_AGENT = "EpidemicSimulator/1.0 (Chalmers student project)";
+  private static final String USER_AGENT =
+      "EpidemicSimulator/1.0 (Chalmers Chalmers TDA367; simud@student.chalmers.se)";
   private static final HttpClient client = HttpClient.newHttpClient();
   private static final String LOOKUP_URL =
       "https://nominatim.openstreetmap.org/lookup"
           + "?osm_ids=%s&format=geojson&polygon_geojson=1&polygon_threshold=0.0001";
 
-  private final Path casheDir;
+  private final Path cacheDir;
 
   /**
-   * Initializes the cachepath
+   * Creates a client that stores answers in the given directory
    *
-   * @param cachePath the path of the cachedirectory
+   * @param cachePath the path of the cache directory
    */
   public NominatimClient(Path cachePath) {
-    this.casheDir = cachePath;
+    this.cacheDir = cachePath;
   }
 
   /**
-   * Fetch boundary data for a single area such as a city
+   * Fetch boundary data for a single area such as a city, the search is limited to Sweden {@code
+   * countrycodes=se}. Answers are cached to help speed and skip API calls
    *
    * @param city name of the city to fetch data for
    * @return a string with geojsondata
@@ -42,22 +48,22 @@ public class NominatimClient {
    * @throws InterruptedException if an operation is interrupted
    */
   public String FetchBoundary(String city) throws IOException, InterruptedException {
-    Path fileDir = casheDir.resolve(fileNameFor(city));
+    Path fileDir = cacheDir.resolve(fileNameFor(city));
     String url =
         BASE_URL
             + "?q="
-            + city
+            + URLEncoder.encode(city, StandardCharsets.UTF_8)
             + "&format=geojson&polygon_geojson=1&limit=5&polygon_threshold=0.0005&countrycodes=se";
     return getCached(url, fileDir);
   }
 
   /**
-   * Fetch boundary geojson data for lists of areas
+   * Fetches boundaries in batches of 50 ids, returns one GeoJSON string per batch
    *
    * @param relationIds list of openstreetmap relationId to fetch data for
    * @return List of {@link String} that contains all areas goejson data
    * @throws IOException if connection to API is lost or not found
-   * @throws InterruptedException if an operation is intterupted
+   * @throws InterruptedException if an operation is interrupted
    */
   public List<String> lookup(List<Long> relationIds) throws IOException, InterruptedException {
     List<String> responses = new ArrayList<>();
@@ -66,7 +72,7 @@ public class NominatimClient {
       List<Long> batch = relationIds.subList(i, Math.min(i + 50, relationIds.size()));
       String osmIds = batch.stream().map(id -> "R" + id).collect(Collectors.joining(","));
       Path cacheFile =
-          casheDir.resolve(
+          cacheDir.resolve(
               "lookup_"
                   + batch.getFirst().toString()
                   + "_"
@@ -98,22 +104,23 @@ public class NominatimClient {
             .GET()
             .timeout(Duration.ofSeconds(20))
             .build();
-    HttpResponse<String> respnse = client.send(request, HttpResponse.BodyHandlers.ofString());
+    HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-    if (respnse.statusCode() != 200) {
-      throw new IOException("Nominatim answered with status code: " + respnse.statusCode());
+    if (response.statusCode() != 200) {
+      throw new IOException("Nominatim answered with status code: " + response.statusCode());
     }
-    Files.createDirectories(casheDir);
-    Files.writeString(cacheFile, respnse.body(), StandardCharsets.UTF_8);
+    Files.createDirectories(cacheDir);
+    Files.writeString(cacheFile, response.body(), StandardCharsets.UTF_8);
+    // Nominatim allows at most one request per second, only waits after a real request
     Thread.sleep(1000);
-    return respnse.body();
+    return response.body();
   }
 
   /**
-   * Helper method for replacing special characters to underscores (_)
+   * Turns a place name into a safe file name, replacing other characters with _
    *
    * @param place the place to clean up the name
-   * @return the directory-acceptable name
+   * @return a safe name to use in a file
    */
   private String fileNameFor(String place) {
     return place.replaceAll("[^\\p{N}\\p{L}]+", "_") + ".geojson";

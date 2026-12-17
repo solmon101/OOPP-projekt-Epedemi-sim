@@ -2,28 +2,31 @@ package oopp.project.epedemic_simulation.model.location;
 
 import java.util.Random;
 
-/** A {@link CentralLocation} that only people with access can enter, such as a workplace */
+/** A location anyone may enter, such as a shop */
 public class OpenLocation extends AbstractLocation {
 
   private final double acctractivness;
 
   /**
-   * Passes parameters to {@link AbstractLocation} to initialize them and also stores how attractive
-   * the location is the higher, the more people gathers inside it
+   * Creates a shop
    *
    * @param name the name of the location
-   * @param x the x-coordinate of the person in world units (dm)
-   * @param y the y-coordinate of the person in world units (dm)
+   * @param x the x-coordinate of the location's center in world units (dm)
+   * @param y the y-coordinate of the location's center in world units (dm)
    * @param radius the radius of the location in world units (dm)
-   * @param stayTime how long a person is to stay (minutes
-   * @param acctractivness a scaled factor to determine what locations should gather more people, 3
-   *     times higher value means it will be 3 times more attractive
+   * @param stayTime how long a person is to stay (ticks)
+   * @param attractiveness a relative weight: a shop with 3 is picked 3 times as often as one with 1
+   *     at the same distance; must be >= 0
    * @param random the {@link Random} object to base all the random pickings with
+   * @throws IllegalArgumentException if attractiveness is negative
    */
   public OpenLocation(
-      String name, int x, int y, int radius, int stayTime, double acctractivness, Random random) {
+      String name, int x, int y, int radius, int stayTime, double attractiveness, Random random) {
     super(name, x, y, radius, stayTime, random);
-    this.acctractivness = acctractivness;
+    if (attractiveness < 0) {
+      throw new IllegalArgumentException("Attractiveness must not be negative");
+    }
+    this.acctractivness = attractiveness;
   }
 
   @Override
@@ -31,7 +34,10 @@ public class OpenLocation extends AbstractLocation {
     return true;
   }
 
-  public double getAcctractivness() {
+  /**
+   * @return the shop's relative attractiveness, >= 0
+   */
+  public double getAttractiveness() {
     return acctractivness;
   }
 }

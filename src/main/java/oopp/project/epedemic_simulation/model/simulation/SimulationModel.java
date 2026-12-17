@@ -29,6 +29,7 @@ import oopp.project.epedemic_simulation.model.region.Region;
  * while it runs.
  */
 public class SimulationModel implements Simulation, World {
+  // People per quadtree node before it spills
   private static final int QUADTREE_CAPACITY = 8;
   private static final double WORKER_SHARE = 0.8; // share of people with a workplace
 
@@ -51,6 +52,7 @@ public class SimulationModel implements Simulation, World {
   private final List<SimulationListener> listeners = new ArrayList<>();
 
   private QuadTree quadTree;
+  // Not implemented yet but is on standby
   private int dead = 0;
 
   /**
@@ -64,6 +66,7 @@ public class SimulationModel implements Simulation, World {
    * @param random used for everything random in the simulation, a fixed seed gives repeatable runs
    * @param wanderStep the longest step a wandering person takes in one tick, in dm
    * @param travelSpeed how far a person travels in one tick when going somewhere, in dm
+   * @throws IllegalArgumentException if population is 0 or less or speed is negative
    */
   public SimulationModel(
       Region city,
@@ -73,6 +76,12 @@ public class SimulationModel implements Simulation, World {
       Random random,
       int wanderStep,
       int travelSpeed) {
+    if (population <= 0) {
+      throw new IllegalArgumentException("Population must be at least 1");
+    }
+    if (travelSpeed < 0) {
+      throw new IllegalArgumentException("Speed must be greater or equal to 0");
+    }
     this.city = city;
     this.world = city.getBoundingBox();
     this.population = population;
@@ -148,13 +157,13 @@ public class SimulationModel implements Simulation, World {
         new QuadTree(
             QUADTREE_CAPACITY,
             new Rectangle(
-                world.getMinX(), world.getMinY(), world.getWidth() + 1, world.getHeigth() + 1));
+                world.getMinX(), world.getMinY(), world.getWidth() + 1, world.getHeight() + 1));
     for (Person person : susceptible) {
       quadTree.insert(person);
     }
   }
 
-  /** Lets every infected person try to infect susceptible nearby */
+  /** Lets every infected person try to infect the susceptible people nearby */
   private void checkInfected() {
     if (susceptible.isEmpty()) return;
     // Collected first and moved afterwards, so the lists do not change during the loop
@@ -172,7 +181,7 @@ public class SimulationModel implements Simulation, World {
     exposed.addAll(newlyExposed);
   }
 
-  /** Decreases the time left of the sick people, if the time goes below 0 they become removed */
+  /** Decreases the time left of the sick people, if the time reaches 0 they become removed */
   private void updateInfected() {
     Iterator<Person> it = infected.iterator();
     while (it.hasNext()) {
@@ -185,9 +194,7 @@ public class SimulationModel implements Simulation, World {
     }
   }
 
-  /**
-   * Decreases the time left on the incubation time, if the time goes below 0, they become infected
-   */
+  /** Decreases the time left on the incubation time, if the time reaches 0, they become infected */
   private void updateExposed() {
     Iterator<Person> it = exposed.iterator();
     while (it.hasNext()) {

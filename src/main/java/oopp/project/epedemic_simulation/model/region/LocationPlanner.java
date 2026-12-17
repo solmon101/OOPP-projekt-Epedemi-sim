@@ -91,11 +91,11 @@ public class LocationPlanner {
   }
 
   /**
-   * Calculates how many locations a district should have
+   * Calculates how many locations a district should have.
    *
-   * @param district the district to calculate for
-   * @param perKm2 the density of locations
-   * @return how many locations to be created
+   * @param district the district to calculate for.
+   * @param perKm2 the density of locations.
+   * @return how many locations to be created.
    */
   private int countFor(District district, double perKm2) {
     // Every district should have at least one location
@@ -103,7 +103,7 @@ public class LocationPlanner {
   }
 
   /**
-   * @return a random attractiveness number between 0.5 to 1.5
+   * @return a random attractiveness number between 0.5 and 1.5
    */
   private double randomAttractiveness() {
     return 0.5 + random.nextDouble();

@@ -11,9 +11,9 @@ import oopp.project.epedemic_simulation.model.geometry.RingVisitor;
 import oopp.project.epedemic_simulation.model.location.CentralLocation;
 
 /**
- * The leaf of the composite pattern ,could be a city, suburb etc.
+ * The leaf of the composite pattern: one district, such as Askim.
  *
- * <p>Each district jas a name, an area and boundary as {@link Bounds}
+ * <p>Each district has a name, a boundary ({@link Area}) and its own locations
  */
 public class District implements Region {
   private final String name;
@@ -26,10 +26,12 @@ public class District implements Region {
   private static final int SAMPLES = 20000;
 
   /**
-   * Initializes the variables and calculates the area
+   * Creates a district and estimates its area and label point.
    *
    * @param name the name of the region
    * @param boundary the boundary of the region
+   * @throws NullPointerException if name or boundary is {@code null}
+   * @throws IllegalArgumentException if the boundary is too thin to measure
    */
   public District(String name, Area boundary) {
     this.name = Objects.requireNonNull(name, "name");
@@ -70,7 +72,7 @@ public class District implements Region {
     }
     // Area: area of box * hits / samples made, cast into double first as big areas could lead to
     // overflow
-    this.area = (double) box.getWidth() * box.getHeigth() * hits.size() / SAMPLES;
+    this.area = (double) box.getWidth() * box.getHeight() * hits.size() / SAMPLES;
 
     // The average of the hits estimates the center point of the area
     int cx = (int) Math.round(sumX / hits.size());
@@ -95,6 +97,8 @@ public class District implements Region {
   }
 
   /**
+   * Adds a location. Package-private so that only {@link LocationPlanner} can add locations.
+   *
    * @param location adds a {@link CentralLocation}
    */
   void addLocation(CentralLocation location) {
@@ -129,11 +133,19 @@ public class District implements Region {
     return name;
   }
 
+  /**
+   * {@inheritDoc}
+   *
+   * <p>An estimate (about 1 % error), including water inside the boundary.
+   */
   @Override
   public double getArea() {
     return area;
   }
 
+  /**
+   * @return the area in km^2, for printing and densities.
+   */
   public double getAreaKm2() {
     return area / 1e8;
   }
