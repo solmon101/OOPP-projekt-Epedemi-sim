@@ -3,7 +3,7 @@ package oopp.project.epedemic_simulation.model.infection;
 public final class InfectionMath {
   public static final int TICKS_PER_DAY = 1440;
 
-  private InfectionMath() {}
+  InfectionMath() {}
 
   public static int daysToTicks(double days) {
     if (days < 0) throw new IllegalArgumentException("days < 0");
@@ -21,7 +21,7 @@ public final class InfectionMath {
     return (1.0 - Math.pow((1.0 - pDays), 1.0 / TICKS_PER_DAY));
   }
 
-  /*Kontakttalet c*/
+  /*Contact number c*/
   public static double expectedContacts(double density, double radius) {
     if (density < 0.0 || radius < 0)
       throw new IllegalArgumentException("density < 0 || radius < 0");
@@ -29,10 +29,10 @@ public final class InfectionMath {
   }
 
   /**
-   * @param r0 önskat reproduktionstal
-   * @param contacts c, förväntat antal mottagliga inom radien
-   * @param sickTicks sjuktid i ticks
-   * @return p, sannolikhet per kontakt och tick, 0.0-1.0
+   * @param r0 desired reproduction number
+   * @param contacts c, expected number of susceptible individuals within the radius
+   * @param sickTicks duration of illness in ticks
+   * @return p, probability per contact and tick, 0.0–1.0
    */
   public static double probabilityFromR0(double r0, double contacts, int sickTicks) {
     if (r0 < 0) throw new IllegalArgumentException("r0 < 0");
@@ -43,10 +43,11 @@ public final class InfectionMath {
   }
 
   /**
-   * @param p smittsamheten. Sannolikhet per smittad-mottaglig kontakt per tick.
-   * @param contacts c, förväntat antal mottagliga inom radien
-   * @param sickTicks sjuktid i ticks
-   * @return r0 reproduktionstalet, smittade per smittad
+   * @param p infectiousness; probability per contact between an infected individual and a
+   *     susceptible individual, per tick.
+   * @param contacts c, the expected number of susceptible individuals within the radius.
+   * @param sickTicks duration of illness in ticks.
+   * @return r0, the reproduction number (number of new infections per infected individual).
    */
   public static double r0(double p, double contacts, int sickTicks) {
     if (p < 0.0 || p > 1.0) throw new IllegalArgumentException("p < 0.0 || p > 1.0");

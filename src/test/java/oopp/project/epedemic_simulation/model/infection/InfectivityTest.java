@@ -1,11 +1,9 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.infection;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
-import oopp.project.epedemic_simulation.model.infection.Infectivity;
-import oopp.project.epedemic_simulation.model.infection.Symptom;
 import org.junit.jupiter.api.Test;
 
 public class InfectivityTest {
@@ -16,11 +14,15 @@ public class InfectivityTest {
         return factor;
       }
 
-      public int getSeverity() {
+      public double getSeverityMultiplier() {
         return 0;
       }
 
       public int getRadiusIncrease() {
+        return 0;
+      }
+
+      public double getDeathMultiplier() {
         return 0;
       }
     };

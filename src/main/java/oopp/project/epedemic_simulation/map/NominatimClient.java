@@ -13,10 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/**
- * Client of the Nominatim API
- * Can be used for areas and/or subareas
- */
+/** Client of the Nominatim API Can be used for areas and/or subareas */
 public class NominatimClient {
   private static final String BASE_URL = "https://nominatim.openstreetmap.org/search";
   private static final String USER_AGENT = "EpidemicSimulator/1.0 (Chalmers student project)";
@@ -29,6 +26,7 @@ public class NominatimClient {
 
   /**
    * Initializes the cachepath
+   *
    * @param cachePath the path of the cachedirectory
    */
   public NominatimClient(Path cachePath) {
@@ -37,6 +35,7 @@ public class NominatimClient {
 
   /**
    * Fetch boundary data for a single area such as a city
+   *
    * @param city name of the city to fetch data for
    * @return a string with geojsondata
    * @throws IOException if connection with API is lost or not found
@@ -54,6 +53,7 @@ public class NominatimClient {
 
   /**
    * Fetch boundary geojson data for lists of areas
+   *
    * @param relationIds list of openstreetmap relationId to fetch data for
    * @return List of {@link String} that contains all areas goejson data
    * @throws IOException if connection to API is lost or not found
@@ -80,6 +80,7 @@ public class NominatimClient {
 
   /**
    * Fetches data from cached file if it exists or from the Nominatim API
+   *
    * @param url url for the API call
    * @param cacheFile cachefile path to look for file or save file to
    * @return the json data from the results either cached or API calls
@@ -110,6 +111,7 @@ public class NominatimClient {
 
   /**
    * Helper method for replacing special characters to underscores (_)
+   *
    * @param place the place to clean up the name
    * @return the directory-acceptable name
    */

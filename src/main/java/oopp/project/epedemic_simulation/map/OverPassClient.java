@@ -27,9 +27,12 @@ public class OverPassClient {
 
   /**
    * Fetches data from the API
+   *
    * @param cityRelationId the openstreetmap realationId
-   * @param adminLevel what adminlevel to use depending on hte city and the level you want to get the subareas
-   * @return List of {@link oopp.project.epedemic_simulation.map.OsmArea} with their osm relationIds and name
+   * @param adminLevel what adminlevel to use depending on hte city and the level you want to get
+   *     the subareas
+   * @return List of {@link oopp.project.epedemic_simulation.map.OsmArea} with their osm relationIds
+   *     and name
    * @throws IOException if connection with API is lost or not found
    * @throws InterruptedException if an operation is interrupted
    */
@@ -73,8 +76,10 @@ public class OverPassClient {
 
   /**
    * Parse the json object into list of {@link oopp.project.epedemic_simulation.map.OsmArea}
+   *
    * @param geoJson the json data from findSubareas
-   * @return list of {@link oopp.project.epedemic_simulation.map.OsmArea} that contains all the osm relationIDs and names of subareasa
+   * @return list of {@link oopp.project.epedemic_simulation.map.OsmArea} that contains all the osm
+   *     relationIDs and names of subareasa
    */
   private List<OsmArea> parseAreas(String geoJson) {
     List<OsmArea> areas = new ArrayList<>();

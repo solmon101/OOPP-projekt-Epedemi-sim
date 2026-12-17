@@ -4,13 +4,12 @@ import com.google.gson.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Parses geoJson data
- */
+/** Parses geoJson data */
 public class GeoJsonParser {
 
   /**
    * Gets the first boundary of geoJson data and returns a list of rings of coordinates (lat, lon)
+   *
    * @param geoJson the geoJson data
    * @return the lists coordinates
    */
@@ -21,6 +20,7 @@ public class GeoJsonParser {
 
   /**
    * Gets the openstreetmap relationId from geoJson data
+   *
    * @param geoJson the data
    * @return the relationId
    */
@@ -30,8 +30,10 @@ public class GeoJsonParser {
   }
 
   /**
-   * Fetches all the boundaries from geoJson data and returns a list of { {@link oopp.project.epedemic_simulation.map.NamedBoundary}
-   * which contains the name of the area and the boundary coordinates as lists of coordinates
+   * Fetches all the boundaries from geoJson data and returns a list of { {@link
+   * oopp.project.epedemic_simulation.map.NamedBoundary} which contains the name of the area and the
+   * boundary coordinates as lists of coordinates
+   *
    * @param geoJson the data
    * @return the list of {@link oopp.project.epedemic_simulation.map.NamedBoundary}
    */
@@ -54,6 +56,7 @@ public class GeoJsonParser {
 
   /**
    * Helper method to fetch the first {@link com.google.gson.JsonObject} that is a polygon
+   *
    * @param geoJson the geoJson data to fetch from
    * @return the json object
    */
@@ -71,7 +74,9 @@ public class GeoJsonParser {
   }
 
   /**
-   * Helper method to read the geometry of a {@link com.google.gson.JsonObject} and returns the lists of coordinates
+   * Helper method to read the geometry of a {@link com.google.gson.JsonObject} and returns the
+   * lists of coordinates
+   *
    * @param geometry The {@link com.google.gson.JsonObject} to read the geoumetry of
    * @return the lists of coordinates
    */
@@ -98,6 +103,7 @@ public class GeoJsonParser {
 
   /**
    * Helper method to read a polygons coordinates and return them
+   *
    * @param polygon the polygon to read the coordinates from
    * @return the list of coordinates
    */

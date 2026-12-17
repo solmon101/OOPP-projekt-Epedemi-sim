@@ -11,6 +11,8 @@ public class Infection {
   private final int sickTime;
   private final List<Symptom> symptoms = new ArrayList<>();
   private final Random random;
+  private final DeathRate deathRate;
+  private final Severity severity;
 
   public Infection(
       int radius, int sickTime, double infectionRate, int incubationPeriod, Random random) {
@@ -31,6 +33,8 @@ public class Infection {
     this.infectivity = new Infectivity(infectionRate);
     this.incubationPeriod = incubationPeriod;
     this.random = random;
+    this.deathRate = new DeathRate(0.01);
+    this.severity = new Severity(0.05);
   }
 
   // Make a new infection from inserting r0, density, etc.
@@ -44,6 +48,16 @@ public class Infection {
   // If the person going to get infected
   public boolean infect() {
     return random.nextDouble() < this.infectivity.getInfectionRate(symptoms);
+  }
+
+  // If the person going to hospital
+  public boolean rollSeverity() {
+    return random.nextDouble() < this.severity.getSeverityRate(symptoms);
+  }
+
+  // If the person going to DIE
+  public boolean rollDeath() {
+    return random.nextDouble() < this.deathRate.getDeathRate(symptoms);
   }
 
   public int getRadius() {

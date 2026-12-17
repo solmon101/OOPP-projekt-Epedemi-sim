@@ -8,12 +8,12 @@ import java.util.Random;
 /**
  * An area of polygons
  *
- * <p>A polygon is represented by world a list of coordinates (dm). Each coordinate pair {@code (x,y)} is a corner in the polygon
- * and then uses {@link Path2D} to connect each corner</p>
+ * <p>A polygon is represented by world a list of coordinates (dm). Each coordinate pair {@code
+ * (x,y)} is a corner in the polygon and then uses {@link Path2D} to connect each corner
  *
- * <p>An area can consist of multiple polygons, either that the polygons are not connected or that there is a hole
- * in the area (e.g. lakes). The class then uses {@link Path2D#WIND_EVEN_ODD} to determine if a coordinate is inside or
- * outside the polygon area</p>
+ * <p>An area can consist of multiple polygons, either that the polygons are not connected or that
+ * there is a hole in the area (e.g. lakes). The class then uses {@link Path2D#WIND_EVEN_ODD} to
+ * determine if a coordinate is inside or outside the polygon area
  */
 public class PolygonArea implements Area {
   private final Path2D shape = new Path2D.Double(Path2D.WIND_EVEN_ODD);
@@ -32,8 +32,14 @@ public class PolygonArea implements Area {
   private final int cellSize;
 
   /**
+   * Gets all the world coordinates (dm) and stores them as well as creates a bounding box that fits all polygons
    *
-   * @param polygons
+   * <p>It also creates a grid the size of the bounding box and then stores rectangles. The rectangles store whether
+   * it is fully inside, fully outside or both inside and outside the area. This is done to speed up the
+   * {@link PolygonArea#contains(int, int)} method</p>
+   *
+   * <p>Throws {@link IllegalArgumentException} if there are no coordinates or if the area has no width or height</p>
+   * @param polygons the list of rings containing coordinates {@code (x,y)}
    */
   public PolygonArea(List<List<double[]>> polygons) {
     int minX = Integer.MAX_VALUE,
@@ -81,6 +87,11 @@ public class PolygonArea implements Area {
     buildGrid(cols, rows);
   }
 
+  /**
+   * Helper method to build the grid of rectangles to help the {@link PolygonArea#contains(int, int)} method
+   * @param cols number of coloumns in the grid
+   * @param rows number of rows in the grid
+   */
   private void buildGrid(int cols, int rows) {
 
     for (int c = 0; c < cols; c++) {

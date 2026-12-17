@@ -4,8 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Class for changing (lat, lon) coordinates to a flat screen
- * This uses equirectangular projection
+ * Class for changing (lat, lon) coordinates to a flat screen This uses equirectangular projection
  */
 public class MapProjection {
   private final double minLon;
@@ -16,8 +15,9 @@ public class MapProjection {
   private static final int DM_PER_LATITUDE = 1105749;
 
   /**
-   * Gets the minimum longitude, maximum latitude, and the cosinefactor for the latitude
-   * These values are for the projection
+   * Gets the minimum longitude, maximum latitude, and the cosinefactor for the latitude These
+   * values are for the projection
+   *
    * @param coordinateList list of rings with coordinates (lat, lon)
    */
   public MapProjection(List<List<double[]>> coordinateList) {
@@ -41,6 +41,7 @@ public class MapProjection {
 
   /**
    * Changes from (lat, lon) coordinates ot flat a projection
+   *
    * @param lon the longitude coordinate
    * @param lat the latitude coordinate
    * @return the new coordinates
@@ -53,7 +54,9 @@ public class MapProjection {
   }
 
   /**
-   * changes from a list of rings of coordinates (lat, lon) to  a list of rings of projected coordinates
+   * changes from a list of rings of coordinates (lat, lon) to a list of rings of projected
+   * coordinates
+   *
    * @param coordsList the list of rings of coordinates
    * @return the new list of rings of coordinates
    */

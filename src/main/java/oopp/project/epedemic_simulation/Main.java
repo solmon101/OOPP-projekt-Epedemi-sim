@@ -24,6 +24,7 @@ import oopp.project.epedemic_simulation.model.region.CompositeRegion;
 import oopp.project.epedemic_simulation.model.region.District;
 import oopp.project.epedemic_simulation.model.region.LocationPlanner;
 import oopp.project.epedemic_simulation.model.region.Region;
+import oopp.project.epedemic_simulation.model.simulation.HealthStatisticsHistory;
 import oopp.project.epedemic_simulation.model.simulation.Simulation;
 import oopp.project.epedemic_simulation.model.simulation.SimulationClock;
 import oopp.project.epedemic_simulation.model.simulation.SimulationModel;
@@ -101,6 +102,7 @@ public class Main {
 
     SimulationClock clock = new SimulationClock();
     SavedSimulations saved = new SavedSimulations();
+    HealthStatisticsHistory statisticsHistory = new HealthStatisticsHistory();
 
     String[] symptomLabels =
         java.util.Arrays.stream(AllSymptom.values())
@@ -111,8 +113,6 @@ public class Main {
     ButtonView toggleView = new ButtonView(() -> clock.isRunning() ? "Pause" : "Start");
     ButtonView saveView = new ButtonView(() -> "Save");
     SavedSimulationsView savedView = new SavedSimulationsView(saved::getAll);
-
-    /*ControlPanel*/
 
     ControlWindow controlWindow = new ControlWindow(CONTROL_PANEL_WIDTH, HEIGHT);
     controlWindow.add(symptomView).add(rView).add(toggleView).add(saveView).add(savedView);
@@ -140,14 +140,26 @@ public class Main {
             new LocationRenderer(),
             simulation,
             controlWindow,
-            new AreaRenderer());
+            new AreaRenderer(),
+            statisticsHistory);
 
     simulation.reset();
+
+    statisticsHistory.clear();
+    statisticsHistory.record(simulation);
+
+    int a = 0;
     while (!WindowShouldClose()) {
       controlPanel.handleInput();
+
       if (clock.isRunning()) {
+        a++;
         for (int i = 0; i < TICKS_PER_FRAME; i++) {
           simulation.tick();
+        }
+        if (a == 120) {
+          statisticsHistory.record(simulation);
+          a = 0;
         }
       }
       window.update();
@@ -177,10 +189,6 @@ public class Main {
           System.out.printf(
               "%-25s %7.2f km²  %3d platser%n", d.getName(), d.getAreaKm2(), count[0]);
         });
-  }
-
-  private static int scaled(int value, double scale) {
-    return Math.max(1, (int) Math.round(value * scale));
   }
 
   private static void openFile(String fileName) {

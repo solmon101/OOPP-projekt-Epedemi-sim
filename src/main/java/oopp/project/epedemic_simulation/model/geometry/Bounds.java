@@ -3,9 +3,7 @@ package oopp.project.epedemic_simulation.model.geometry;
 import java.awt.*;
 import java.util.Random;
 
-/**
- * A rectangle that keeps track of the for corners of the rectangle
- */
+/** A rectangle that keeps track of the for corners of the rectangle */
 public class Bounds implements Area {
   private final int minX;
   private final int minY;
@@ -13,8 +11,9 @@ public class Bounds implements Area {
   private final int maxY;
 
   /**
-   * Initializes the corners of the rectangle {@code x0} must not be greater than {@code x1} and {@code y0} must not be greater
-   *  than{@code y1}
+   * Initializes the corners of the rectangle {@code x0} must not be greater than {@code x1} and
+   * {@code y0} must not be greater than{@code y1}
+   *
    * @param x0 the minimum x coordinate in world units (dm)
    * @param x1 the maximum x coordinate in world units (dm)
    * @param y0 the minimum y coordinate in world units (dm)
@@ -32,6 +31,7 @@ public class Bounds implements Area {
 
   /**
    * Takes in x and y coordinates and makes sure they are inside the rectangle
+   *
    * @param x the x coorinate in world units (dm)
    * @param y the y coordinate in world units (dm)
    * @return the clamped point

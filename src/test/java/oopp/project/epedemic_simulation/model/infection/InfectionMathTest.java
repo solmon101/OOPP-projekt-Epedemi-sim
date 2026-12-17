@@ -1,8 +1,7 @@
-package oopp.project.epedemic_simulation.model;
+package oopp.project.epedemic_simulation.model.infection;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import oopp.project.epedemic_simulation.model.infection.InfectionMath;
 import org.junit.jupiter.api.Test;
 
 public class InfectionMathTest {
