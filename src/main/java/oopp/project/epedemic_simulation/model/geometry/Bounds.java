@@ -25,7 +25,7 @@ public class Bounds implements Area {
    */
   public Bounds(int x0, int x1, int y0, int y1) {
     if (x0 > x1 || y0 > y1) {
-      throw new IllegalArgumentException("min needs to be or equal than max");
+      throw new IllegalArgumentException("min needs to be less or equal than max");
     }
     this.minX = x0;
     this.minY = y0;

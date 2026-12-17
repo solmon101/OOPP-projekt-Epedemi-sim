@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 public class NominatimClient {
   private static final String BASE_URL = "https://nominatim.openstreetmap.org/search";
   private static final String USER_AGENT =
-      "EpidemicSimulator/1.0 (Chalmers Chalmers TDA367; simud@student.chalmers.se)";
+      "EpidemicSimulator/1.0 (Chalmers TDA367; simud@student.chalmers.se)";
   private static final HttpClient client = HttpClient.newHttpClient();
   private static final String LOOKUP_URL =
       "https://nominatim.openstreetmap.org/lookup"

@@ -111,7 +111,7 @@ public class GeoJsonParser {
   }
 
   /**
-   * Helper method to read one ring as a list of {@code (lon,lat) pairs
+   * Helper method to read one ring as a list of {@code (lon,lat)} pairs
    *
    * @param polygon the polygon to read the coordinates from
    * @return the list of coordinates

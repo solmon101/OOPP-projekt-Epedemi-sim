@@ -66,7 +66,7 @@ public class SimulationModel implements Simulation, World {
    * @param random used for everything random in the simulation, a fixed seed gives repeatable runs
    * @param wanderStep the longest step a wandering person takes in one tick, in dm
    * @param travelSpeed how far a person travels in one tick when going somewhere, in dm
-   * @throws IllegalArgumentException if population is 0 or less or speed is negative
+   * @throws IllegalArgumentException if population and/or speed is 0 or less
    */
   public SimulationModel(
       Region city,
