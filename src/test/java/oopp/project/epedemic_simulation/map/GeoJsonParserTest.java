@@ -9,7 +9,8 @@ class GeoJsonParserTest {
 
   private final GeoJsonParser parser = new GeoJsonParser();
 
-  private static final String SQUARE = "[[12.0,57.0],[12.1,57.0],[12.1,57.1],[12.0,57.1],[12.0,57.0]]";
+  private static final String SQUARE =
+      "[[12.0,57.0],[12.1,57.0],[12.1,57.1],[12.0,57.1],[12.0,57.0]]";
   private static final String HOLE =
       "[[12.04,57.04],[12.06,57.04],[12.06,57.06],[12.04,57.06],[12.04,57.04]]";
 
@@ -39,7 +40,8 @@ class GeoJsonParserTest {
 
   @Test
   void keepsTheLonLatOrder() {
-    double[] first = parser.firstBoundary(collection(feature(CITY, POLYGON_WITH_HOLE))).get(0).get(0);
+    double[] first =
+        parser.firstBoundary(collection(feature(CITY, POLYGON_WITH_HOLE))).get(0).get(0);
     assertEquals(12.0, first[0], 0, "index 0 should be longitude");
     assertEquals(57.0, first[1], 0, "index 1 should be latitude");
   }
@@ -54,7 +56,8 @@ class GeoJsonParserTest {
   void skipsFeaturesWithoutAPolygon() {
     String json =
         collection(
-            feature("{\"osm_type\":\"node\",\"osm_id\":1}", POINT), feature(CITY, POLYGON_WITH_HOLE));
+            feature("{\"osm_type\":\"node\",\"osm_id\":1}", POINT),
+            feature(CITY, POLYGON_WITH_HOLE));
     assertEquals(2, parser.firstBoundary(json).size());
     assertEquals(935611, parser.relationId(json), "the id should come from the polygon feature");
   }

@@ -13,7 +13,8 @@ class LocationsTest {
 
   private final OpenLocation nearShop = new OpenLocation("Near shop", 100, 0, 50, 30, 1.0, random);
   private final OpenLocation farShop = new OpenLocation("Far shop", 50_000, 0, 50, 30, 1.0, random);
-  private final ClosedLocation nearOffice = new ClosedLocation("Near office", 0, 200, 50, 480, random);
+  private final ClosedLocation nearOffice =
+      new ClosedLocation("Near office", 0, 200, 50, 480, random);
   private final ClosedLocation farOffice =
       new ClosedLocation("Far office", 0, 900_000, 50, 480, random);
 
@@ -76,7 +77,8 @@ class LocationsTest {
   @Test
   void noShopWhenThereAreNone() {
     Locations locations =
-        new Locations(List.of(nearOffice), new ExponentialDecay(1_000), new ExponentialDecay(1_000));
+        new Locations(
+            List.of(nearOffice), new ExponentialDecay(1_000), new ExponentialDecay(1_000));
     assertNull(locations.pickNearbyOpen(0, 0, random));
   }
 }

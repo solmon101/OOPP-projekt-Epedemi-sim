@@ -61,7 +61,13 @@ class DistrictTest {
     // A U: the average of the points lies in the empty middle
     List<double[]> u =
         List.of(
-            d(0, 0), d(1000, 0), d(1000, 1000), d(800, 1000), d(800, 200), d(200, 200), d(200, 1000),
+            d(0, 0),
+            d(1000, 0),
+            d(1000, 1000),
+            d(800, 1000),
+            d(800, 200),
+            d(200, 200),
+            d(200, 1000),
             d(0, 1000));
     PolygonArea shape = new PolygonArea(List.of(u));
     int[] label = new District("U", shape).getLabelPoint();

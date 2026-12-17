@@ -36,8 +36,7 @@ class PolygonAreaTest {
   @Test
   void holeIsNotInside() {
     // A lake in the middle: the even-odd rule makes the inner ring a hole
-    PolygonArea area =
-        new PolygonArea(List.of(square(0, 0, 1000), square(400, 400, 200)));
+    PolygonArea area = new PolygonArea(List.of(square(0, 0, 1000), square(400, 400, 200)));
     assertTrue(area.contains(100, 100));
     assertFalse(area.contains(500, 500), "the lake should not be inside");
     assertTrue(area.contains(700, 700));
@@ -54,7 +53,8 @@ class PolygonAreaTest {
   @Test
   void gridAnswersMatchTheExactPolygon() {
     // An L-shape, so many grid cells lie on an edge
-    List<double[]> shape = ring(0, 0, 10_000, 0, 10_000, 3_000, 3_000, 3_000, 3_000, 10_000, 0, 10_000);
+    List<double[]> shape =
+        ring(0, 0, 10_000, 0, 10_000, 3_000, 3_000, 3_000, 3_000, 10_000, 0, 10_000);
     PolygonArea area = new PolygonArea(List.of(shape));
 
     Path2D exact = new Path2D.Double(Path2D.WIND_EVEN_ODD);
@@ -96,7 +96,8 @@ class PolygonAreaTest {
   void ringsAreReportedAsCopies() {
     PolygonArea area = new PolygonArea(List.of(square(0, 0, 100)));
     area.forEachRing((xs, ys) -> xs[0] = 999);
-    area.forEachRing((xs, ys) -> assertEquals(0, xs[0], "changing a reported ring changed the area"));
+    area.forEachRing(
+        (xs, ys) -> assertEquals(0, xs[0], "changing a reported ring changed the area"));
     assertTrue(area.contains(50, 50));
   }
 

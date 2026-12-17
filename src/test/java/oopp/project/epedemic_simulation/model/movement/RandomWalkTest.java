@@ -11,7 +11,8 @@ class RandomWalkTest {
 
   @Test
   void stepsAreNeverLongerThanMaxStep() {
-    RandomWalk walk = new RandomWalk(50, new Random(1), new Bounds(-10_000, 10_000, -10_000, 10_000));
+    RandomWalk walk =
+        new RandomWalk(50, new Random(1), new Bounds(-10_000, 10_000, -10_000, 10_000));
     int x = 0;
     int y = 0;
     for (int i = 0; i < 5000; i++) {

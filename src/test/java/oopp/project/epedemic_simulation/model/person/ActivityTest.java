@@ -16,7 +16,9 @@ class ActivityTest {
 
   private static final int SPEED = 100;
 
-  /** A Random whose nextDouble is fixed, so the chance-based choices in Wandering are predictable. */
+  /**
+   * A Random whose nextDouble is fixed, so the chance-based choices in Wandering are predictable.
+   */
   private static class FixedRandom extends Random {
     private final double value;
 
@@ -83,7 +85,8 @@ class ActivityTest {
 
   @Test
   void wanderingIsShared() {
-    assertSame(Wandering.INSTANCE, Wandering.INSTANCE.update(workerAtHome(), world(0.99, NO_SHOPS)));
+    assertSame(
+        Wandering.INSTANCE, Wandering.INSTANCE.update(workerAtHome(), world(0.99, NO_SHOPS)));
   }
 
   @Test

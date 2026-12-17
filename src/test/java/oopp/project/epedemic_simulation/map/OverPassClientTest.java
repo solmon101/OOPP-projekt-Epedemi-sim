@@ -10,15 +10,16 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * Tests the client through its cache, so no network is needed: a cached answer is placed where
- * the client looks for it.
+ * Tests the client through its cache, so no network is needed: a cached answer is placed where the
+ * client looks for it.
  */
 class OverPassClientTest {
 
   @TempDir Path cacheDir;
 
   private void cache(long cityId, int level, String json) throws IOException {
-    Files.writeString(cacheDir.resolve("overpass_" + cityId + "_adminLevel_" + level + ".json"), json);
+    Files.writeString(
+        cacheDir.resolve("overpass_" + cityId + "_adminLevel_" + level + ".json"), json);
   }
 
   @Test
@@ -53,7 +54,8 @@ class OverPassClientTest {
           {"type":"relation","id":3,"tags":{"name":"Majorna"}}
         ]}
         """);
-    assertEquals(List.of(new OsmArea(3, "Majorna")), new OverPassClient(cacheDir).findSubareas(100, 10));
+    assertEquals(
+        List.of(new OsmArea(3, "Majorna")), new OverPassClient(cacheDir).findSubareas(100, 10));
   }
 
   @Test

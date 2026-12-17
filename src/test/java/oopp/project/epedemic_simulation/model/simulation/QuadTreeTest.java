@@ -28,7 +28,8 @@ class QuadTreeTest {
 
   @Test
   void rejectsCapacityZero() {
-    assertThrows(IllegalArgumentException.class, () -> new QuadTree(0, new Rectangle(0, 0, 10, 10)));
+    assertThrows(
+        IllegalArgumentException.class, () -> new QuadTree(0, new Rectangle(0, 0, 10, 10)));
   }
 
   @Test

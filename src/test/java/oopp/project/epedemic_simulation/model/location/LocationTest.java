@@ -36,7 +36,8 @@ class LocationTest {
   @Test
   void openLocationRejectsNegativeAttractiveness() {
     assertThrows(
-        IllegalArgumentException.class, () -> new OpenLocation("Shop", 0, 0, 100, 30, -0.1, random));
+        IllegalArgumentException.class,
+        () -> new OpenLocation("Shop", 0, 0, 100, 30, -0.1, random));
   }
 
   @Test

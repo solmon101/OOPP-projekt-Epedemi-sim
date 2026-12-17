@@ -87,7 +87,8 @@ class WeightedPickerTest {
     Spot open = new Spot("open", 500, 0, 1);
     Random random = new Random(7);
     for (int i = 0; i < 1000; i++) {
-      assertSame(open, WeightedPicker.pick(List.of(closed, open), 0, 0, NO_DECAY, Spot::appeal, random));
+      assertSame(
+          open, WeightedPicker.pick(List.of(closed, open), 0, 0, NO_DECAY, Spot::appeal, random));
     }
   }
 
