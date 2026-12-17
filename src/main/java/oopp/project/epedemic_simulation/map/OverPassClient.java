@@ -16,11 +16,23 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Class for fetching and parse overpass data The data is structured as JSOn and is fetched by
+ * API-calls
+ */
 public class OverPassClient {
   private final HttpClient client = HttpClient.newHttpClient();
   private static final String OVERPASS_URL = "https://overpass-api.de/api/interpreter";
   private static final String USER_AGENT = "EpidemicSimulator/1.0 (Chalmers student project)";
 
+  /**
+   * Fetches data from the API
+   * @param cityRelationId the openstreetmap realationId
+   * @param adminLevel what adminlevel to use depending on hte city and the level you want to get the subareas
+   * @return List of {@link oopp.project.epedemic_simulation.map.OsmArea} with their osm relationIds and name
+   * @throws IOException if connection with API is lost or not found
+   * @throws InterruptedException if an operation is interrupted
+   */
   public List<OsmArea> findSubareas(long cityRelationId, int adminLevel)
       throws IOException, InterruptedException {
     Path cacheFile =
@@ -59,6 +71,11 @@ public class OverPassClient {
     return areas;
   }
 
+  /**
+   * Parse the json object into list of {@link oopp.project.epedemic_simulation.map.OsmArea}
+   * @param geoJson the json data from findSubareas
+   * @return list of {@link oopp.project.epedemic_simulation.map.OsmArea} that contains all the osm relationIDs and names of subareasa
+   */
   private List<OsmArea> parseAreas(String geoJson) {
     List<OsmArea> areas = new ArrayList<>();
     JsonObject root = JsonParser.parseString(geoJson).getAsJsonObject();

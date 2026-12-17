@@ -4,17 +4,37 @@ import com.google.gson.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Parses geoJson data
+ */
 public class GeoJsonParser {
+
+  /**
+   * Gets the first boundary of geoJson data and returns a list of rings of coordinates (lat, lon)
+   * @param geoJson the geoJson data
+   * @return the lists coordinates
+   */
   public List<List<double[]>> firstBoundary(String geoJson) {
     JsonObject object = firstPolygon(geoJson).get("geometry").getAsJsonObject();
     return readGeometry(object);
   }
 
+  /**
+   * Gets the openstreetmap relationId from geoJson data
+   * @param geoJson the data
+   * @return the relationId
+   */
   public long relationID(String geoJson) {
     JsonObject object = firstPolygon(geoJson);
     return object.get("properties").getAsJsonObject().get("osm_id").getAsLong();
   }
 
+  /**
+   * Fetches all the boundaries from geoJson data and returns a list of { {@link oopp.project.epedemic_simulation.map.NamedBoundary}
+   * which contains the name of the area and the boundary coordinates as lists of coordinates
+   * @param geoJson the data
+   * @return the list of {@link oopp.project.epedemic_simulation.map.NamedBoundary}
+   */
   public List<NamedBoundary> allBoundaries(String geoJson) {
     List<NamedBoundary> boundaries = new ArrayList<>();
     JsonObject root = JsonParser.parseString(geoJson).getAsJsonObject();
@@ -32,6 +52,11 @@ public class GeoJsonParser {
     return boundaries;
   }
 
+  /**
+   * Helper method to fetch the first {@link com.google.gson.JsonObject} that is a polygon
+   * @param geoJson the geoJson data to fetch from
+   * @return the json object
+   */
   private JsonObject firstPolygon(String geoJson) {
     JsonObject root = JsonParser.parseString(geoJson).getAsJsonObject();
     JsonArray features = root.get("features").getAsJsonArray();
@@ -45,6 +70,11 @@ public class GeoJsonParser {
     throw new IllegalArgumentException("No polygons found");
   }
 
+  /**
+   * Helper method to read the geometry of a {@link com.google.gson.JsonObject} and returns the lists of coordinates
+   * @param geometry The {@link com.google.gson.JsonObject} to read the geoumetry of
+   * @return the lists of coordinates
+   */
   private List<List<double[]>> readGeometry(JsonObject geometry) {
     List<List<double[]>> coordsList = new ArrayList<>();
     String type = geometry.get("type").getAsString();
@@ -66,6 +96,11 @@ public class GeoJsonParser {
     throw new IllegalArgumentException("Unexpected geometry: " + type);
   }
 
+  /**
+   * Helper method to read a polygons coordinates and return them
+   * @param polygon the polygon to read the coordinates from
+   * @return the list of coordinates
+   */
   private List<double[]> readPolygon(JsonArray polygon) {
     List<double[]> coordinates = new ArrayList<>();
     for (JsonElement pair : polygon.getAsJsonArray()) {

@@ -1,5 +1,5 @@
 Health State : Number
-Susceptible : 49999
-Exposed : 0
+Susceptible : 49998
+Exposed : 1
 Infected : 1
 Removed : 0

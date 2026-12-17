@@ -5,6 +5,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * An area of polygons
+ *
+ * <p>A polygon is represented by world a list of coordinates (dm). Each coordinate pair {@code (x,y)} is a corner in the polygon
+ * and then uses {@link Path2D} to connect each corner</p>
+ *
+ * <p>An area can consist of multiple polygons, either that the polygons are not connected or that there is a hole
+ * in the area (e.g. lakes). The class then uses {@link Path2D#WIND_EVEN_ODD} to determine if a coordinate is inside or
+ * outside the polygon area</p>
+ */
 public class PolygonArea implements Area {
   private final Path2D shape = new Path2D.Double(Path2D.WIND_EVEN_ODD);
   private final List<int[]> ringXs = new ArrayList<>();
@@ -21,6 +31,10 @@ public class PolygonArea implements Area {
   private final byte[][] grid;
   private final int cellSize;
 
+  /**
+   *
+   * @param polygons
+   */
   public PolygonArea(List<List<double[]>> polygons) {
     int minX = Integer.MAX_VALUE,
         minY = Integer.MAX_VALUE,
