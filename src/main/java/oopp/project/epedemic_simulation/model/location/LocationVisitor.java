@@ -12,6 +12,7 @@ import oopp.project.epedemic_simulation.model.geometry.RingVisitor;
  * <pre>{@code simulation.forEachLocation((name, x, y, radius, open) -> renderer.draw(...))}
  * </pre>
  */
+@FunctionalInterface
 public interface LocationVisitor {
   /**
    * Reicives one location

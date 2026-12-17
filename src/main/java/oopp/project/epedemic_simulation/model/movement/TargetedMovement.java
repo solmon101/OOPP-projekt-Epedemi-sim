@@ -17,7 +17,7 @@ public class TargetedMovement implements Movement {
    * Initiates the parameters
    * @param x the x-coordinate of the person in world units (dm)
    * @param y the y-coordinate of the person in world units (dm)
-   * @param speed the speed to move (meters/second)
+   * @param speed the speed to move (dm/tick)
    */
   public TargetedMovement(int x, int y, int speed) {
     this.targetX = x;

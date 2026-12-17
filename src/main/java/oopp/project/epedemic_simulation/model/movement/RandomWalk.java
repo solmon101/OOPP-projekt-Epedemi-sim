@@ -16,7 +16,7 @@ public class RandomWalk implements Movement {
 
   /**
    * Initiates all parameters needed
-   * @param ms the speed in meters/second the person should move
+   * @param ms the max step a person is allowed to take
    * @param rand the {@link Random} object to calculate the random pickings
    * @param bounds the bounds so the object does not travel outside tha area
    */

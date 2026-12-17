@@ -9,6 +9,7 @@ package oopp.project.epedemic_simulation.model.geometry;
  * <pre>{@code area.forEachRing((xs, ys) -> renderer.draw(xs, ys))}
  * </pre>
  */
+@FunctionalInterface
 public interface RingVisitor {
   /**
    *Reciebes one ring
