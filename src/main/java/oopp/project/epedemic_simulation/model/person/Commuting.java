@@ -6,7 +6,8 @@ import oopp.project.epedemic_simulation.model.location.CentralLocation;
 import oopp.project.epedemic_simulation.model.movement.TargetedMovement;
 
 /**
- * A state in the state pattern. An object with this pattern is moving to a target position like e.g. {@link CentralLocation}
+ * A state in the state pattern. An object with this pattern is moving to a target position like
+ * e.g. {@link CentralLocation}
  */
 public class Commuting implements Activity {
   private final CentralLocation target;
@@ -14,6 +15,7 @@ public class Commuting implements Activity {
 
   /**
    * Initializes the target to move towards, the random object to use and what speed to move with
+   *
    * @param target a central location to move towards
    * @param random the {@link Random} object to generate random pickings
    * @param speed what speed to move with (dm/tick)

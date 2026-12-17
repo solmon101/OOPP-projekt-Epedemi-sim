@@ -5,7 +5,8 @@ import java.util.Random;
 import oopp.project.epedemic_simulation.model.geometry.Area;
 
 /**
- * A movement strategy. An object with this as its movement will be moving randomly with a base speed +- a random amount
+ * A movement strategy. An object with this as its movement will be moving randomly with a base
+ * speed +- a random amount
  */
 public class RandomWalk implements Movement {
   private final int maxStep;
@@ -16,6 +17,7 @@ public class RandomWalk implements Movement {
 
   /**
    * Initiates all parameters needed
+   *
    * @param ms the max step a person is allowed to take
    * @param rand the {@link Random} object to calculate the random pickings
    * @param bounds the bounds so the object does not travel outside tha area

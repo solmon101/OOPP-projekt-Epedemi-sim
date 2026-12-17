@@ -2,9 +2,7 @@ package oopp.project.epedemic_simulation.model.geometry;
 
 import java.util.Random;
 
-/**
- * Interface describing an area, e.g. a city or a suburb
- */
+/** Interface describing an area, e.g. a city or a suburb */
 public interface Area {
   /**
    * Determine if point (x,y) is inside area

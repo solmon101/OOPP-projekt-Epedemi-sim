@@ -9,8 +9,8 @@ import oopp.project.epedemic_simulation.model.movement.RandomWalk;
 /**
  * An abstraction with the all similar parts of a {@link CentralLocation}
  *
- * <p>Has a coordinates {@code (x,y)} int world units (dm), a name, a radius (dm), a stay time and a {@link Movement}
- * that says how a person is to move inside the location</p>
+ * <p>Has a coordinates {@code (x,y)} int world units (dm), a name, a radius (dm), a stay time and a
+ * {@link Movement} that says how a person is to move inside the location
  */
 public abstract class AbstractLocation implements CentralLocation {
   private static final int INTERIOR_STEP = 2;
@@ -23,8 +23,9 @@ public abstract class AbstractLocation implements CentralLocation {
   private final Movement interiorMovement;
 
   /**
-   * Stores all instance variables, calculates the speed to move inside the location based on its size
-   * , and creates a {@link Bounds} object that stretches over the location
+   * Stores all instance variables, calculates the speed to move inside the location based on its
+   * size , and creates a {@link Bounds} object that stretches over the location
+   *
    * @param name the name of the location
    * @param x the x-coordinate of the location in world units (dm)
    * @param y the y-coordinate of the location in world units (dm)

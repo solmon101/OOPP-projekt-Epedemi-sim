@@ -4,16 +4,18 @@ import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
 /**
- * A class to render areas as their boundaries with {@link com.raylib.Raylib#DrawLine(int, int, int, int, Color)}
+ * A class to render areas as their boundaries with {@link com.raylib.Raylib#DrawLine(int, int, int,
+ * int, Color)}
  */
 public class AreaRenderer {
   /**
    * Draw the boundaries as lines
+   *
    * @param xs all x-coordinates of the polygon corners
    * @param ys all y-coordinates of the polygon corners, should be same length as xs
    */
   public void draw(int[] xs, int[] ys) {
-    //If there are fewer than 3 corners it is not a valid polygon
+    // If there are fewer than 3 corners it is not a valid polygon
     if (xs.length < 3) {
       return;
     }

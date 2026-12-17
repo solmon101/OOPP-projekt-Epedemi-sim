@@ -32,14 +32,13 @@ import oopp.project.epedemic_simulation.model.simulation.SimulationModel;
 import oopp.project.epedemic_simulation.view.*;
 
 /**
- * Starts the epidemic simulator: loads a city, builds the model, view and controllers, and runs
- * the main loop.
+ * Starts the epidemic simulator: loads a city, builds the model, view and controllers, and runs the
+ * main loop.
  *
  * <p>This is the only place where the parts are created and connected. The model, view and
  * controllers never create each other; they get what they need from here.
  *
- * <p>All distances are in decimetres (dm) and all times in ticks. One tick is one simulated
- * minute.
+ * <p>All distances are in decimetres (dm) and all times in ticks. One tick is one simulated minute.
  */
 public class Main {
 
@@ -86,8 +85,8 @@ public class Main {
   /**
    * Runs the simulator.
    *
-   * @param args an optional city name, e.g. {@code Göteborg}; if left out, the user is asked.
-   *     An empty name gives a plain rectangle instead of a city.
+   * @param args an optional city name, e.g. {@code Göteborg}; if left out, the user is asked. An
+   *     empty name gives a plain rectangle instead of a city.
    */
   public static void main(String[] args) {
     String cityName = args.length > 0 ? String.join(" ", args) : askForCity();
@@ -114,7 +113,7 @@ public class Main {
             random,
             WORK_STAY_TICKS,
             SHOP_STAY_TICKS)
-            .plan(city);
+        .plan(city);
     printDistricts(city);
 
     List<CentralLocation> allLocations = new ArrayList<>();
@@ -122,21 +121,21 @@ public class Main {
 
     DistanceDecay shoppingDistance = new ExponentialDecay(SHOPPING_DISTANCE_SCALE_DM);
     DistanceDecay commutingDistance =
-            new ExponentialDecay(COMMUTING_DISTANCE_SCALE_DM, MAX_COMMUTE_DM);
+        new ExponentialDecay(COMMUTING_DISTANCE_SCALE_DM, MAX_COMMUTE_DM);
     Locations locations = new Locations(allLocations, shoppingDistance, commutingDistance);
 
     Infection infection =
-            new Infection(
-                    INFECTION_RADIUS_DM, SICK_TIME_TICKS, INFECTION_CHANCE, INCUBATION_TICKS, random);
+        new Infection(
+            INFECTION_RADIUS_DM, SICK_TIME_TICKS, INFECTION_CHANCE, INCUBATION_TICKS, random);
     Simulation simulation =
-            new SimulationModel(
-                    city,
-                    POPULATION,
-                    infection,
-                    locations,
-                    random,
-                    WANDER_STEP_DM_PER_TICK,
-                    TRAVEL_SPEED_DM_PER_TICK);
+        new SimulationModel(
+            city,
+            POPULATION,
+            infection,
+            locations,
+            random,
+            WANDER_STEP_DM_PER_TICK,
+            TRAVEL_SPEED_DM_PER_TICK);
 
     SimulationClock clock = new SimulationClock();
     SavedSimulations saved = new SavedSimulations();
@@ -144,7 +143,7 @@ public class Main {
 
     // --- View: the widgets in the control panel ---
     String[] symptomLabels =
-            Arrays.stream(AllSymptom.values()).map(AllSymptom::getLabel).toArray(String[]::new);
+        Arrays.stream(AllSymptom.values()).map(AllSymptom::getLabel).toArray(String[]::new);
     DropDownView symptomView = new DropDownView(symptomLabels);
     SliderView rView = new SliderView("Infection rate", 0f, 1f, 0.3f);
     ButtonView toggleView = new ButtonView(() -> clock.isRunning() ? "Pause" : "Start");
@@ -157,23 +156,23 @@ public class Main {
     // --- Controllers: what each widget does ---
     ControlPanelController controlPanel = new ControlPanelController();
     controlPanel
-            .add(new DropDownController(symptomView, i -> infection.setSymptom(AllSymptom.values()[i])))
-            .add(new SliderController(rView, v -> infection.setInfectionRate(v)))
-            .add(new ButtonController(toggleView, clock::toggle))
-            .add(new ButtonController(saveView, () -> saveStatistics(simulation, saved)))
-            .add(new SavedSimulationsController(savedView, saved::getAll, Main::openFile));
+        .add(new DropDownController(symptomView, i -> infection.setSymptom(AllSymptom.values()[i])))
+        .add(new SliderController(rView, v -> infection.setInfectionRate(v)))
+        .add(new ButtonController(toggleView, clock::toggle))
+        .add(new ButtonController(saveView, () -> saveStatistics(simulation, saved)))
+        .add(new SavedSimulationsController(savedView, saved::getAll, Main::openFile));
 
-    //Opens the window, so it must come before anything that draws
+    // Opens the window, so it must come before anything that draws
     SimulationWindow window =
-            new SimulationWindow(
-                    HEIGHT,
-                    MAIN_WIDTH,
-                    new PersonRenderer(),
-                    new LocationRenderer(),
-                    simulation,
-                    controlWindow,
-                    new AreaRenderer(),
-                    statisticsHistory);
+        new SimulationWindow(
+            HEIGHT,
+            MAIN_WIDTH,
+            new PersonRenderer(),
+            new LocationRenderer(),
+            simulation,
+            controlWindow,
+            new AreaRenderer(),
+            statisticsHistory);
 
     simulation.reset();
 
@@ -189,7 +188,7 @@ public class Main {
         for (int i = 0; i < TICKS_PER_FRAME; i++) {
           simulation.tick();
         }
-        //Recording every frame would make the chart's history grow very fast
+        // Recording every frame would make the chart's history grow very fast
         framesSinceRecord++;
         if (framesSinceRecord == FRAMES_PER_RECORD) {
           statisticsHistory.record(simulation);
@@ -201,9 +200,7 @@ public class Main {
     CloseWindow();
   }
 
-  /**
-   * Asks the user for a city name in the terminal. An empty answer gives the rectangle.
-   */
+  /** Asks the user for a city name in the terminal. An empty answer gives the rectangle. */
   private static String askForCity() {
     IO.print(" What city do you want to simulate (empty = rectangle): ");
     return new Scanner(System.in).nextLine().trim();
@@ -212,36 +209,36 @@ public class Main {
   /**
    * Loads a city with its districts, or a plain rectangle if no name is given.
    *
-   * <p>The rectangle is wrapped as a city with a single district, so the rest of the program
-   * does not need to know which one it got.
+   * <p>The rectangle is wrapped as a city with a single district, so the rest of the program does
+   * not need to know which one it got.
+   *
    * @throws IOException if the map services cannot be reached
    * @throws IllegalArgumentException if the city is not found
    */
   private static Region loadCity(String cityName) throws IOException, InterruptedException {
     if (cityName.isBlank()) {
       District rect =
-              new District("Rektangel", new Bounds(0, FALLBACK_WIDTH_DM, 0, FALLBACK_HEIGHT_DM));
+          new District("Rektangel", new Bounds(0, FALLBACK_WIDTH_DM, 0, FALLBACK_HEIGHT_DM));
       return new CompositeRegion("Rektangel", List.of(rect));
     }
     IO.println("Fetching " + cityName + " ...");
     return new CityLoader(CACHE_DIR).load(cityName, ADMIN_LEVEL);
   }
 
-  /**
-   * Prints each district's area and number of locations, to check that the city loaded right
-   */
+  /** Prints each district's area and number of locations, to check that the city loaded right */
   private static void printDistricts(Region city) {
     city.forEachDistrict(
-            d -> {
-              int[] count = {0}; // an array, since a lambda cannot change a local int
-              d.forEachLocation(loc -> count[0]++);
-              System.out.printf(
-                      "%-25s %7.2f km²  %3d platser%n", d.getName(), d.getAreaKm2(), count[0]);
-            });
+        d -> {
+          int[] count = {0}; // an array, since a lambda cannot change a local int
+          d.forEachLocation(loc -> count[0]++);
+          System.out.printf(
+              "%-25s %7.2f km²  %3d platser%n", d.getName(), d.getAreaKm2(), count[0]);
+        });
   }
 
   /**
    * Saves the current statistics to a new numbered CSV file and remembers its name.
+   *
    * @param simulation the {@code Simulation} to get statistcs from
    * @param saved used to get correct filename
    */
@@ -252,8 +249,9 @@ public class Main {
   }
 
   /**
-   Opens a file in the program the operating system uses for its type, e.g. Excel for CSV.
-   @param fileName name of the file
+   * Opens a file in the program the operating system uses for its type, e.g. Excel for CSV.
+   *
+   * @param fileName name of the file
    */
   private static void openFile(String fileName) {
     try {

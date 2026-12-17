@@ -5,14 +5,16 @@ import oopp.project.epedemic_simulation.model.movement.TargetedMovement;
 /**
  * A state in the state pattern.
  *
- * <p>When an object is in this state it is returning from a position (a location) to its home position {@code (x,y)}</p>
+ * <p>When an object is in this state it is returning from a position (a location) to its home
+ * position {@code (x,y)}
  */
 public class Returning implements Activity {
   private final TargetedMovement path;
 
   /**
-   * Private constructor used by {@link Returning#from(Person, int)} with a {@link TargetedMovement} which says how the
-   * person should move to its home position
+   * Private constructor used by {@link Returning#from(Person, int)} with a {@link TargetedMovement}
+   * which says how the person should move to its home position
+   *
    * @param path how the person should move to its home position
    * @see TargetedMovement
    */
@@ -22,6 +24,7 @@ public class Returning implements Activity {
 
   /**
    * Sets what position to move to
+   *
    * @param person the person to move
    * @param speed the speed to move (dm/tick)
    * @return the new {@code Returning} object

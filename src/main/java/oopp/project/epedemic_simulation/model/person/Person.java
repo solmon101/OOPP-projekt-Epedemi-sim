@@ -10,18 +10,19 @@ import oopp.project.epedemic_simulation.model.movement.Movement;
 import oopp.project.epedemic_simulation.model.region.District;
 
 /**
- * An object of a person, a person represented by a position {@code (x,y)} in world units (dm) and a {@link HealthState}
+ * An object of a person, a person represented by a position {@code (x,y)} in world units (dm) and a
+ * {@link HealthState}
  *
- * <p>Each person object has a home position {@code (x,y)} which is the position it is initialized with
- * and its current position {@code (x,y)}.
- * It also has a {@link HealthState} to determine if it, healthy etc</p>
+ * <p>Each person object has a home position {@code (x,y)} which is the position it is initialized
+ * with and its current position {@code (x,y)}. It also has a {@link HealthState} to determine if
+ * it, healthy etc
  *
- * <p>A person can also have a workplace as a {@link ClosedLocation} and this works as a key to that location
- * It also has a time which is counting how long it has been sick or infected</p>
+ * <p>A person can also have a workplace as a {@link ClosedLocation} and this works as a key to that
+ * location It also has a time which is counting how long it has been sick or infected
  *
- * <p>The person is driven by state pattern by the {@link Activity} each Person object has an activity and based
- * on the activity it behaves differently</p>
- * A person also has a home district, this can be used for example to get statistics for each district
+ * <p>The person is driven by state pattern by the {@link Activity} each Person object has an
+ * activity and based on the activity it behaves differently A person also has a home district, this
+ * can be used for example to get statistics for each district
  */
 public class Person implements Guest {
   private int x;
@@ -38,6 +39,7 @@ public class Person implements Guest {
 
   /**
    * Initializes the parameters, sets home position to the x- and y-coordinates
+   *
    * @param x the x-coordinate of the person in world units (dm)
    * @param y the y-coordinate of the person in world units (dm)
    * @param state what starting health state it should have
@@ -59,6 +61,7 @@ public class Person implements Guest {
 
   /**
    * The state pattern method, it behaves differently based on what sate the person has
+   *
    * @param world the world the person is in, to gain access to information like movement speed
    */
   public void update(World world) {
@@ -70,6 +73,7 @@ public class Person implements Guest {
 
   /**
    * Move the person based on the movement (strategy pattern)
+   *
    * @param movement what movement the person should move according to
    */
   void move(Movement movement) {
@@ -87,6 +91,7 @@ public class Person implements Guest {
 
   /**
    * If a person has risk to be infected, this is based on what infection is put in
+   *
    * @param infection what infection the person has a risk of getting
    * @return {@code true} if the person is infected, {@code} false otherwise
    */
@@ -99,8 +104,9 @@ public class Person implements Guest {
   }
 
   /**
-   * change {@link HealthState} and set time to the infections incubation period or sick time if needed
-   * if it is needed
+   * change {@link HealthState} and set time to the infections incubation period or sick time if
+   * needed if it is needed
+   *
    * @param infection what infection is passed on, used for sick time or incubation period
    */
   public void changeState(Infection infection) {
@@ -121,9 +127,7 @@ public class Person implements Guest {
     }
   }
 
-  /**
-   * Decrease the time, either sick time or incubation time
-   */
+  /** Decrease the time, either sick time or incubation time */
   public void updateTime() {
     time--;
   }

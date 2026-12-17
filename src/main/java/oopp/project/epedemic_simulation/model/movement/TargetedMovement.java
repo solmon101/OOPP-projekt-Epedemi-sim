@@ -3,8 +3,8 @@ package oopp.project.epedemic_simulation.model.movement;
 import java.awt.*;
 
 /**
- * A movement strategy. An object with this strategy moves to a target position {@code (x,y)} with a set speed.
- * Moves the shortest path from position to target
+ * A movement strategy. An object with this strategy moves to a target position {@code (x,y)} with a
+ * set speed. Moves the shortest path from position to target
  */
 public class TargetedMovement implements Movement {
   private static final int DEFAULT_SPEED = 5;
@@ -15,6 +15,7 @@ public class TargetedMovement implements Movement {
 
   /**
    * Initiates the parameters
+   *
    * @param x the x-coordinate of the person in world units (dm)
    * @param y the y-coordinate of the person in world units (dm)
    * @param speed the speed to move (dm/tick)
@@ -39,6 +40,7 @@ public class TargetedMovement implements Movement {
 
   /**
    * Determines if the object ha arrived to the target
+   *
    * @param x the x-coordinate of the person in world units (dm)
    * @param y the y-coordinate of the person in world units (dm)
    * @return {@code true} if the object has arrived, {@code false} otherwise

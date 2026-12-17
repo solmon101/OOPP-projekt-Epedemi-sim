@@ -6,8 +6,7 @@ import oopp.project.epedemic_simulation.model.location.ClosedLocation;
 import oopp.project.epedemic_simulation.model.location.OpenLocation;
 
 /**
- * Places workplaces and shops in every district of a region, in proportion to each
- * district's area.
+ * Places workplaces and shops in every district of a region, in proportion to each district's area.
  *
  * <p>Deciding how many locations a district gets is planning, not a property of the district
  * itself, so it lives here rather than in {@link District}. Every district gets at least one
@@ -59,8 +58,10 @@ public class LocationPlanner {
 
   /**
    * Adds workplaces and shops to every district in the region.
-   * <p>Each location is placed at a random point inside its district and named after it,
-   * for example "Workplace Askim 1". Calling this twice adds a second set of locations.
+   *
+   * <p>Each location is placed at a random point inside its district and named after it, for
+   * example "Workplace Askim 1". Calling this twice adds a second set of locations.
+   *
    * @param region the region to plan; a single district, a city or larger
    */
   public void plan(Region region) {
@@ -69,6 +70,7 @@ public class LocationPlanner {
 
   /**
    * Adds the share of shops and workplaces to one district
+   *
    * @param district the district to distribute shops/workplaces
    */
   private void planDistrict(District district) {
@@ -90,12 +92,13 @@ public class LocationPlanner {
 
   /**
    * Calculates how many locations a district should have
+   *
    * @param district the district to calculate for
    * @param perKm2 the density of locations
    * @return how many locations to be created
    */
   private int countFor(District district, double perKm2) {
-    //Every district should have at least one location
+    // Every district should have at least one location
     return Math.max(1, (int) Math.round(district.getAreaKm2() * perKm2));
   }
 

@@ -3,14 +3,13 @@ package oopp.project.epedemic_simulation.view;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
-/**
- * Draw each location as a circle if location is open, otherwise as a square
- */
+/** Draw each location as a circle if location is open, otherwise as a square */
 public class LocationRenderer {
   private static final int FONT_SIZE = 14;
 
   /**
    * Draws the location
+   *
    * @param name the name of the location
    * @param x x-coordinate of the location
    * @param y y-coordinate of the location

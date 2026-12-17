@@ -2,16 +2,13 @@ package oopp.project.epedemic_simulation.view;
 
 import oopp.project.epedemic_simulation.model.geometry.Bounds;
 
-/**
- * Class to convert world units (dm) to pixels
- */
+/** Class to convert world units (dm) to pixels */
 public class Viewport {
   final double scale;
   final double offsetX;
   final double offsetY;
   final int worldMinX;
   final int worldMinY;
-
 
   public Viewport(Bounds world, int left, int top, int screenWidth, int screenHeight, int margin) {
     this.worldMinX = world.getMinX();

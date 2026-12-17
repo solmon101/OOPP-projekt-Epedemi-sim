@@ -32,13 +32,16 @@ public class PolygonArea implements Area {
   private final int cellSize;
 
   /**
-   * Gets all the world coordinates (dm) and stores them as well as creates a bounding box that fits all polygons
+   * Gets all the world coordinates (dm) and stores them as well as creates a bounding box that fits
+   * all polygons
    *
-   * <p>It also creates a grid the size of the bounding box and then stores rectangles. The rectangles store whether
-   * it is fully inside, fully outside or both inside and outside the area. This is done to speed up the
-   * {@link PolygonArea#contains(int, int)} method</p>
+   * <p>It also creates a grid the size of the bounding box and then stores rectangles. The
+   * rectangles store whether it is fully inside, fully outside or both inside and outside the area.
+   * This is done to speed up the {@link PolygonArea#contains(int, int)} method
    *
-   * <p>Throws {@link IllegalArgumentException} if there are no coordinates or if the area has no width or height</p>
+   * <p>Throws {@link IllegalArgumentException} if there are no coordinates or if the area has no
+   * width or height
+   *
    * @param polygons the list of rings containing coordinates {@code (x,y)}
    */
   public PolygonArea(List<List<double[]>> polygons) {
@@ -88,7 +91,9 @@ public class PolygonArea implements Area {
   }
 
   /**
-   * Helper method to build the grid of rectangles to help the {@link PolygonArea#contains(int, int)} method
+   * Helper method to build the grid of rectangles to help the {@link PolygonArea#contains(int,
+   * int)} method
+   *
    * @param cols number of coloumns in the grid
    * @param rows number of rows in the grid
    */
@@ -124,10 +129,10 @@ public class PolygonArea implements Area {
   }
 
   /**
-   * {@inheritDoc}
-   * Uses rejection sampling, by probability an area should take up most of its bounding box
-   * if it can't find any point by trying maximum {@link PolygonArea#MAX_TRIES} the polygon is most likely broken
-   * and an {@link IllegalStateException} is thrown
+   * {@inheritDoc} Uses rejection sampling, by probability an area should take up most of its
+   * bounding box if it can't find any point by trying maximum {@link PolygonArea#MAX_TRIES} the
+   * polygon is most likely broken and an {@link IllegalStateException} is thrown
+   *
    * @param random the {@link Random} that is source for creating the random coordinates
    * @return
    */

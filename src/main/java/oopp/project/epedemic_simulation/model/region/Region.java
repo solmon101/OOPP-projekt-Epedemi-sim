@@ -8,11 +8,11 @@ import oopp.project.epedemic_simulation.model.geometry.Area;
  *
  * <p>Regions form a tree (the Composite pattern). A {@link District} is a leaf with its own
  * boundary and locations, a {@link CompositeRegion} is made of other regions. The rest of the
- * program only talks to {@code Region}, so it works the same whether it is given one district,
- * a city or something larger.
+ * program only talks to {@code Region}, so it works the same whether it is given one district, a
+ * city or something larger.
  *
- * <p>A region is also an {@link Area}, so it can be used anywhere an area is expected, for
- * example as the area people wander in.
+ * <p>A region is also an {@link Area}, so it can be used anywhere an area is expected, for example
+ * as the area people wander in.
  */
 public interface Region extends Area {
   /**
@@ -32,6 +32,7 @@ public interface Region extends Area {
 
   /**
    * Finds the district containing that point
+   *
    * @param x the x-coordinate in world units (dm)
    * @param y the y-coordinate in world units (dm)
    * @return the {@link District} found, returns {@code null} if none is found
@@ -40,8 +41,10 @@ public interface Region extends Area {
 
   /**
    * Calls the action once for every district in this region, at every level of the tree.
-   * <p>A district calls the action on itself. A group of regions passes the action on to
-   * each of its parts, so only districts reach the action, never the groups.
+   *
+   * <p>A district calls the action on itself. A group of regions passes the action on to each of
+   * its parts, so only districts reach the action, never the groups.
+   *
    * @param action what to do with each district
    */
   void forEachDistrict(Consumer<District> action);

@@ -20,13 +20,13 @@ import oopp.project.epedemic_simulation.model.region.Region;
 /**
  * The epidemic simulation: owns the people, moves them each tick and spreads the infection.
  *
- * <p>Each person goes through the states susceptible, exposed, infected and removed. In each
- * tick, every person first updates their activity and moves, then every infected person may
- * infect susceptible people within the infection radius, then exposed and infected people
- * count down towards their next state.
+ * <p>Each person goes through the states susceptible, exposed, infected and removed. In each tick,
+ * every person first updates their activity and moves, then every infected person may infect
+ * susceptible people within the infection radius, then exposed and infected people count down
+ * towards their next state.
  *
- * <p>Also implements {@link World}, the narrow view of the simulation that a person's activity
- * gets while it runs.
+ * <p>Also implements {@link World}, the narrow view of the simulation that a person's activity gets
+ * while it runs.
  */
 public class SimulationModel implements Simulation, World {
   private static final int QUADTREE_CAPACITY = 8;
@@ -54,8 +54,8 @@ public class SimulationModel implements Simulation, World {
   private int dead = 0;
 
   /**
-   * Creates a simulation of a city. Call {@link #reset()} to create the population before the
-   * first tick.
+   * Creates a simulation of a city. Call {@link #reset()} to create the population before the first
+   * tick.
    *
    * @param city the area people live and wander in
    * @param population the number of people
@@ -129,7 +129,7 @@ public class SimulationModel implements Simulation, World {
     for (Person person : people) {
       person.update(this);
     }
-    //need to rebuild the quadTree since people have moved
+    // need to rebuild the quadTree since people have moved
     rebuildQuadTree();
     checkInfected();
     updateInfected();
@@ -139,6 +139,7 @@ public class SimulationModel implements Simulation, World {
 
   /**
    * Builds a new quadtree of the susceptible people at their current positions.
+   *
    * <p>Only susceptible people are inserted, since they are the only ones who can be infected.
    */
   private void rebuildQuadTree() {
@@ -153,9 +154,7 @@ public class SimulationModel implements Simulation, World {
     }
   }
 
-  /**
-   * Lets every infected person try to infect susceptible nearby
-   */
+  /** Lets every infected person try to infect susceptible nearby */
   private void checkInfected() {
     if (susceptible.isEmpty()) return;
     // Collected first and moved afterwards, so the lists do not change during the loop
@@ -173,9 +172,7 @@ public class SimulationModel implements Simulation, World {
     exposed.addAll(newlyExposed);
   }
 
-  /**
-   * Decreases the time left of the sick people, if the time goes below 0 they become removed
-   */
+  /** Decreases the time left of the sick people, if the time goes below 0 they become removed */
   private void updateInfected() {
     Iterator<Person> it = infected.iterator();
     while (it.hasNext()) {

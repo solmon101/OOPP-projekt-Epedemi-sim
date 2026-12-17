@@ -6,8 +6,8 @@ import oopp.project.epedemic_simulation.model.geometry.Positioned;
 import oopp.project.epedemic_simulation.model.movement.Movement;
 
 /**
- * A location where people gather, has a stay-time to indicate how long a person is to stay,
- * a x and y coordinate in world units (dm), a radius on how big it is (dm), as well as a name
+ * A location where people gather, has a stay-time to indicate how long a person is to stay, a x and
+ * y coordinate in world units (dm), a radius on how big it is (dm), as well as a name
  */
 public interface CentralLocation extends Positioned {
   /**
@@ -31,7 +31,9 @@ public interface CentralLocation extends Positioned {
   int getRadius();
 
   /**
-   * Determines wheter a person can enter the location lika a store or if it is forbidden like a restricted workplace
+   * Determines wheter a person can enter the location lika a store or if it is forbidden like a
+   * restricted workplace
+   *
    * @param guest the person to check if it can enter
    * @return true if the person is allowed, false otherwise
    */
@@ -45,6 +47,7 @@ public interface CentralLocation extends Positioned {
 
   /**
    * Calculates a random spot inside the location
+   *
    * @param random the random object to generate random coordinates
    * @return a {@link Point} with the coordinates {@code (x,y)} in world units (dm)
    */

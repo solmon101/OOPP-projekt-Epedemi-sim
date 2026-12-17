@@ -13,46 +13,55 @@ import oopp.project.epedemic_simulation.model.person.PersonVisitor;
  * objects. To run the simulation, use {@link Simulation}.
  */
 public interface ReadableSimulation {
-    /**
-     * Calls the visitor once for each person, with their current position and health state.
-     * @param personVisitor receives each person
-     */
-    void forEachPerson(PersonVisitor personVisitor);
+  /**
+   * Calls the visitor once for each person, with their current position and health state.
+   *
+   * @param personVisitor receives each person
+   */
+  void forEachPerson(PersonVisitor personVisitor);
 
-    /**
-     * Calls the visitor once for each location: every workplace and shop.
-     * @param visitor receives each location
-     */
-    void forEachLocation(LocationVisitor visitor);
+  /**
+   * Calls the visitor once for each location: every workplace and shop.
+   *
+   * @param visitor receives each location
+   */
+  void forEachLocation(LocationVisitor visitor);
 
-    /**
-     * Returns the number of people in the simulation.
-     * @return the population, fixed for the whole run
-     */
-    int getPopulation();
+  /**
+   * Returns the number of people in the simulation.
+   *
+   * @return the population, fixed for the whole run
+   */
+  int getPopulation();
 
-    /**
-     * Returns the number of people who have died.
-     * @return the number of deaths so far, >= 0
-     */
-    int getNrDead();
+  /**
+   * Returns the number of people who have died.
+   *
+   * @return the number of deaths so far, >= 0
+   */
+  int getNrDead();
 
-    /**
-     * Registers a listener that is told every time the simulation changes.
-     * @param listener the listener to add
-     */
-    void addListener(SimulationListener listener);
+  /**
+   * Registers a listener that is told every time the simulation changes.
+   *
+   * @param listener the listener to add
+   */
+  void addListener(SimulationListener listener);
 
-    /**
-     * Calls the visitor once for each ring of the simulated area's boundary.
-     * @param visitor receives each ring; see {@link oopp.project.epedemic_simulation.model.geometry.Area#forEachRing(RingVisitor)}
-     */
-    void forEachBoundaryRing(RingVisitor visitor);
+  /**
+   * Calls the visitor once for each ring of the simulated area's boundary.
+   *
+   * @param visitor receives each ring; see {@link
+   *     oopp.project.epedemic_simulation.model.geometry.Area#forEachRing(RingVisitor)}
+   */
+  void forEachBoundaryRing(RingVisitor visitor);
 
-    /**
-     * Returns the rectangle that contains everything in the simulation.
-     * <p>The view uses it to scale the world to the screen.</p>
-     * @return the world's bounding box in dm
-     */
-    Bounds getWorldBounds();
+  /**
+   * Returns the rectangle that contains everything in the simulation.
+   *
+   * <p>The view uses it to scale the world to the screen.
+   *
+   * @return the world's bounding box in dm
+   */
+  Bounds getWorldBounds();
 }

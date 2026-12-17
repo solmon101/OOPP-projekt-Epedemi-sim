@@ -1,18 +1,19 @@
 package oopp.project.epedemic_simulation.model.location;
 
+import java.util.Random;
 import oopp.project.epedemic_simulation.model.geometry.Bounds;
 import oopp.project.epedemic_simulation.model.movement.RandomWalk;
 
-import java.util.Random;
-
 /**
- * A {@link CentralLocation} that is closed for persons without access to it, like a workplace or school
+ * A {@link CentralLocation} that is closed for persons without access to it, like a workplace or
+ * school
  */
 public class ClosedLocation extends AbstractLocation {
 
   /**
-   * Stores all instance variables, calculates the speed to move inside the location based on its size
-   * , and creates a {@link Bounds} object that stretches over the location
+   * Stores all instance variables, calculates the speed to move inside the location based on its
+   * size , and creates a {@link Bounds} object that stretches over the location
+   *
    * @param name the name of the location
    * @param x the x-coordinate of the location in world units (dm)
    * @param y the y-coordinate of the location in world units (dm)
@@ -26,6 +27,6 @@ public class ClosedLocation extends AbstractLocation {
 
   @Override
   public boolean canEnter(Guest guest) {
-    return guest.getWorkplace() == this; //Checks if the person has access to this location
+    return guest.getWorkplace() == this; // Checks if the person has access to this location
   }
 }

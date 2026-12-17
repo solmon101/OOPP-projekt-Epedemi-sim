@@ -6,9 +6,7 @@ import java.util.Random;
 import oopp.project.epedemic_simulation.model.picking.DistanceDecay;
 import oopp.project.epedemic_simulation.model.picking.WeightedPicker;
 
-/**
- * Handles all {@link CentralLocation}
- */
+/** Handles all {@link CentralLocation} */
 public class Locations implements LocationPicker {
   private static final double DISTANCE_SCALE = 150;
 
@@ -38,6 +36,7 @@ public class Locations implements LocationPicker {
 
   /**
    * Add a {@link OpenLocation}
+   *
    * @param location the location to add
    */
   public void add(OpenLocation location) {
@@ -46,6 +45,7 @@ public class Locations implements LocationPicker {
 
   /**
    * ADd a {@link ClosedLocation}
+   *
    * @param location the location to add
    */
   public void add(ClosedLocation location) {
@@ -58,7 +58,9 @@ public class Locations implements LocationPicker {
   }
 
   /**
-   * Pick based on a persons position {@code (x,y)} in world coordinates (dm) and on the objects distance decay}
+   * Pick based on a persons position {@code (x,y)} in world coordinates (dm) and on the objects
+   * distance decay}
+   *
    * @param x the x-coordinate of the person in world units (dm)
    * @param y the y-coordinate of the person in world units (dm)
    * @param random the {@link Random} object to generate random pickings
@@ -70,6 +72,7 @@ public class Locations implements LocationPicker {
 
   /**
    * Lets a class access all locations without gaining direct access to the locations
+   *
    * @param visitor the visitor object
    * @see LocationVisitor
    */
