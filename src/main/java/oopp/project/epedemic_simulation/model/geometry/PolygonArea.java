@@ -123,6 +123,14 @@ public class PolygonArea implements Area {
     return state == INSIDE;
   }
 
+  /**
+   * {@inheritDoc}
+   * Uses rejection sampling, by probability an area should take up most of its bounding box
+   * if it can't find any point by trying maximum {@link PolygonArea#MAX_TRIES} the polygon is most likely broken
+   * and an {@link IllegalStateException} is thrown
+   * @param random the {@link Random} that is source for creating the random coordinates
+   * @return
+   */
   @Override
   public int[] randomPoint(Random random) {
     for (int i = 0; i < MAX_TRIES; i++) {

@@ -6,12 +6,22 @@ import java.util.function.Consumer;
 import oopp.project.epedemic_simulation.model.geometry.Bounds;
 import oopp.project.epedemic_simulation.model.geometry.RingVisitor;
 
+/**
+ * This is part of the tree structure (composite pattern) in {@link Region}. A composite region contains a {@code Region}
+ * either another {@code ComositeRegion} (tree) or a {@link District} (leaf)
+ */
 public class CompositeRegion implements Region {
   private final String name;
   private final List<Region> children;
   private final Bounds boundingBox;
   private final double[] cumulative;
 
+  /**
+   * Initializes parameters and create a bounding box that stretches over all children
+   * Also initializes a cumulative array that stores the areas of all children in a cumulative way
+   * @param name name of the region
+   * @param children a list of {@code Region} which is its child objects, must not be empty
+   */
   public CompositeRegion(String name, List<Region> children) {
     this.name = name;
     this.children = List.copyOf(children);
@@ -22,6 +32,11 @@ public class CompositeRegion implements Region {
     this.cumulative = computeCumulativeAreas();
   }
 
+  /**
+   * Helper method to create the bounding box, goes through all children and get the max/min x and y values
+   * in order for the bounding box to cover the whole region
+   * @return the created bounding box
+   */
   private Bounds computeBoundingBox() {
     int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE;
     int minY = Integer.MAX_VALUE, maxY = Integer.MIN_VALUE;
@@ -35,6 +50,12 @@ public class CompositeRegion implements Region {
     return new Bounds(minX, maxX, minY, maxY);
   }
 
+  /**
+   * Helper method for creating the cumulative array. The areas(dm^2) of the children are stored
+   * and so that {@code cumulative[i]} is the area of child at position {@code i} + the areas from position
+   * {@code 0} to {@code i-1}
+   * @return the created array
+   */
   private double[] computeCumulativeAreas() {
     double[] sums = new double[children.size()];
     double sum = 0;
