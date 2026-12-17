@@ -24,6 +24,11 @@ public class OverPassClient {
   private final HttpClient client = HttpClient.newHttpClient();
   private static final String OVERPASS_URL = "https://overpass-api.de/api/interpreter";
   private static final String USER_AGENT = "EpidemicSimulator/1.0 (Chalmers student project)";
+  private final Path cacheDir;
+
+  public OverPassClient(Path cacheDir) {
+    this.cacheDir = cacheDir;
+  }
 
   /**
    * Fetches data from the API
@@ -39,7 +44,7 @@ public class OverPassClient {
   public List<OsmArea> findSubareas(long cityRelationId, int adminLevel)
       throws IOException, InterruptedException {
     Path cacheFile =
-        Path.of("cache", "overpass_" + cityRelationId + "_" + "adminLevel_" + adminLevel + ".json");
+        cacheDir.resolve("overpass_" + cityRelationId + "_" + "adminLevel_" + adminLevel + ".json");
     if (Files.exists(cacheFile)) {
       return parseAreas(Files.readString(cacheFile));
     }

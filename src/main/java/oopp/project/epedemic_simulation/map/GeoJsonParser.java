@@ -4,7 +4,7 @@ import com.google.gson.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Parses geoJson data */
+/** Reads boundaries and ids from Nominatim's GeoJSON answers */
 public class GeoJsonParser {
 
   /**
