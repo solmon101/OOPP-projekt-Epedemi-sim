@@ -2,6 +2,7 @@ package oopp.project.epedemic_simulation.view;
 
 import oopp.project.epedemic_simulation.model.geometry.Bounds;
 
+/** Class to convert world units (dm) to pixels */
 public class Viewport {
   final double scale;
   final double offsetX;
@@ -17,9 +18,9 @@ public class Viewport {
 
     this.scale =
         Math.min(
-            (double) usableWidth / world.getWidth(), (double) usableHeight / world.getHeigth());
+            (double) usableWidth / world.getWidth(), (double) usableHeight / world.getHeight());
     this.offsetX = left + margin + (usableWidth - world.getWidth() * scale) / 2;
-    this.offsetY = top + margin + (usableHeight - world.getHeigth() * scale) / 2;
+    this.offsetY = top + margin + (usableHeight - world.getHeight() * scale) / 2;
   }
 
   public int toScreenX(double x) {
