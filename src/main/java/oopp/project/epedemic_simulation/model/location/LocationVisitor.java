@@ -1,5 +1,26 @@
 package oopp.project.epedemic_simulation.model.location;
 
+/**
+ * Receives the name, x-position, y-position, radius (in world coordinates, dm) and type of the
+ * location
+ *
+ * <p>Passed to {@link
+ * oopp.project.epedemic_simulation.model.simulation.ReadableSimulation#forEachLocation(LocationVisitor)}
+ *
+ * <pre>{@code simulation.forEachLocation((name, x, y, radius, open) -> renderer.draw(...))}
+ * </pre>
+ */
+@FunctionalInterface
 public interface LocationVisitor {
+  /**
+   * Receives one location
+   *
+   * @param name the name of the location
+   * @param x the x-coordinate of the location's center, in world units (dm)
+   * @param y the y-coordinate of the location's center, in world units (dm)
+   * @param radius the radius of the location in world units (dm)
+   * @param open {@code true} for an {@link OpenLocation} such as a store, {@code false} for a
+   *     {@link ClosedLocation} like a workplace
+   */
   void visit(String name, int x, int y, int radius, boolean open);
 }

@@ -3,14 +3,25 @@ package oopp.project.epedemic_simulation.map;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Converts (lon, lat) in degrees to flat world coordinates in dm, using an equirectangular
+ * projection. x grows east and y grows south, with (0, 0) at the north-west corner of the data
+ */
 public class MapProjection {
   private final double minLon;
   private final double maxLat;
   private final double cosFactor;
 
-  private static final int DM_PER_LONGITUDE_AT_ECUATOR = 1113200;
-  private static final int DM_PER_LATITUDE = 1105749;
+  private static final int DM_PER_LONGITUDE_AT_EQUATOR = 1113200; // dm per degree of longitude
+  private static final int DM_PER_LATITUDE = 1105740;
 
+  /**
+   * Gets the minimum longitude, maximum latitude, and the cosinefactor for the latitude These
+   * values are for the projection
+   *
+   * @param coordinateList list of rings with coordinates (lon,lat)
+   * @throws IllegalArgumentException if the list is empty
+   */
   public MapProjection(List<List<double[]>> coordinateList) {
     if (coordinateList.isEmpty()) {
       throw new IllegalArgumentException("List is empty");
@@ -30,13 +41,26 @@ public class MapProjection {
     this.cosFactor = Math.cos(Math.toRadians((maxLat + minLat) / 2));
   }
 
+  /**
+   * Changes from (lon,lat) coordinates of flat a projection
+   *
+   * @param lon the longitude coordinate
+   * @param lat the latitude coordinate
+   * @return the new coordinates as {@code (x,y)} in dm
+   */
   public double[] toWorld(double lon, double lat) {
     double[] worldCoordinates = new double[2];
-    worldCoordinates[0] = (lon - minLon) * DM_PER_LONGITUDE_AT_ECUATOR * cosFactor;
+    worldCoordinates[0] = (lon - minLon) * DM_PER_LONGITUDE_AT_EQUATOR * cosFactor;
     worldCoordinates[1] = (maxLat - lat) * DM_PER_LATITUDE;
     return worldCoordinates;
   }
 
+  /**
+   * Converts every point of every ring, see {@link #toWorld(double, double)}
+   *
+   * @param coordsList the list of rings of coordinates
+   * @return the new list of rings of coordinates
+   */
   public List<List<double[]>> toWorld(List<List<double[]>> coordsList) {
     List<List<double[]>> listList = new ArrayList<>();
     for (List<double[]> list : coordsList) {
