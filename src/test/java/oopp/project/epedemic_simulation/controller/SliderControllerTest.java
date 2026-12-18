@@ -8,6 +8,21 @@ import oopp.project.epedemic_simulation.view.SliderView;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Unit tests for {@link SliderController}.
+ *
+ * <p>The tests use a real {@link SliderView} and position it so that the mouse at x = 0 is at a
+ * chosen fraction along the track, or far to either side of it. The dragging state is set directly
+ * on the view. They cover how the value follows the mouse while dragging, when the change callback
+ * is run, clamping at both ends of the track, and that nothing happens while the slider is not
+ * being dragged.
+ *
+ * <p>The press and release events themselves are not covered, because raylib's {@code
+ * IsMouseButtonPressed} and {@code IsMouseButtonReleased} are static native calls that cannot be
+ * made to return true in these tests.
+ *
+ * @see SliderController
+ */
 class SliderControllerTest {
 
   private static final float MIN = 0f;
@@ -20,6 +35,7 @@ class SliderControllerTest {
   private List<Float> changes;
   private SliderController controller;
 
+  /** Creates a fresh slider starting at {@link #MIN}, change list and controller before each test. */
   @BeforeEach
   void setUp() {
     view = new SliderView("Speed", MIN, MAX, 0f);
@@ -36,6 +52,7 @@ class SliderControllerTest {
     view.setBounds(x, 100, WIDTH, HEIGHT);
   }
 
+  /** When the slider is not being dragged, the value is unchanged and the callback is not run. */
   @Test
   void notDraggingDoesNotChangeValueOrCallOnChange() {
     placeMouseAtFraction(0.5f);
@@ -47,6 +64,7 @@ class SliderControllerTest {
     assertTrue(changes.isEmpty());
   }
 
+  /** While dragging, the slider's value is set from the mouse position. */
   @Test
   void draggingUpdatesValueToMousePosition() {
     placeMouseAtFraction(0.5f);
@@ -57,6 +75,7 @@ class SliderControllerTest {
     assertEquals(5f, view.getValue(), DELTA);
   }
 
+  /** While dragging, the change callback is run once with the new value. */
   @Test
   void draggingCallsOnChangeWithNewValue() {
     placeMouseAtFraction(0.5f);
@@ -68,6 +87,7 @@ class SliderControllerTest {
     assertEquals(5f, changes.get(0), DELTA);
   }
 
+  /** If the mouse position gives the value the slider already has, the callback is not run. */
   @Test
   void draggingWithUnchangedValueDoesNotCallOnChange() {
     view.setValue(5f);
@@ -80,6 +100,7 @@ class SliderControllerTest {
     assertEquals(5f, view.getValue(), DELTA);
   }
 
+  /** Dragging twice at the same position runs the callback only the first time. */
   @Test
   void draggingTwiceAtSamePositionCallsOnChangeOnce() {
     placeMouseAtFraction(0.5f);
@@ -91,6 +112,7 @@ class SliderControllerTest {
     assertEquals(1, changes.size());
   }
 
+  /** Moving the mouse to a new position while dragging runs the callback again. */
   @Test
   void draggingToNewPositionCallsOnChangeAgain() {
     view.setDragging(true);
@@ -106,6 +128,7 @@ class SliderControllerTest {
     assertEquals(2f, view.getValue(), DELTA);
   }
 
+  /** Dragging with the mouse to the right of the track sets the value to the maximum. */
   @Test
   void draggingPastRightEndClampsToMax() {
     view.setBounds(-500, 100, WIDTH, HEIGHT); // mouse is far right of the track
@@ -117,6 +140,7 @@ class SliderControllerTest {
     assertEquals(MAX, changes.get(0), DELTA);
   }
 
+  /** Dragging with the mouse to the left of the track sets the value to the minimum. */
   @Test
   void draggingPastLeftEndClampsToMin() {
     view.setValue(5f);
@@ -129,6 +153,7 @@ class SliderControllerTest {
     assertEquals(MIN, changes.get(0), DELTA);
   }
 
+  /** Without a release event, the slider is still being dragged after the controller runs. */
   @Test
   void stillDraggingAfterHandleInputWhenNothingIsReleased() {
     placeMouseAtFraction(0.5f);
@@ -139,6 +164,7 @@ class SliderControllerTest {
     assertTrue(view.isDragging());
   }
 
+  /** Having the mouse over the track is not enough to start dragging; a press is also needed. */
   @Test
   void mouseOnTrackWithoutPressDoesNotStartDragging() {
     view.setBounds(0, -28, WIDTH, HEIGHT); // track centre is at y = 0, so the mouse is on the track
@@ -149,11 +175,4 @@ class SliderControllerTest {
     assertFalse(view.isDragging());
     assertTrue(changes.isEmpty());
   }
-
-  // Not tested: the press and release events themselves, meaning
-  //  - pressing the left button on the track starts dragging
-  //  - pressing the left button off the track does not start dragging
-  //  - releasing the left button stops dragging
-  // Raylib's IsMouseButtonPressed and IsMouseButtonReleased are static native calls, so they
-  // can't be made to return true here without a mocking tool or a change to SliderController.
 }
