@@ -6,6 +6,9 @@ import static com.raylib.Raylib.*;
 import oopp.project.epedemic_simulation.model.simulation.HealthStatisticsHistory;
 import oopp.project.epedemic_simulation.model.simulation.ReadableSimulation;
 
+/**
+ * The main application window: draws the simulated world, the control panel and the health chart.
+ */
 public class SimulationWindow {
   private final PersonRenderer personRenderer;
   private final LocationRenderer locationRenderer;
@@ -45,6 +48,7 @@ public class SimulationWindow {
     this.chartRenderer = new HealthChartRenderer();
   }
 
+  /** Draws one frame of the window. */
   public void update() {
     draw();
   }

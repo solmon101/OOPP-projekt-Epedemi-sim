@@ -1,6 +1,5 @@
 package oopp.project.epedemic_simulation.model.infection;
 
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
