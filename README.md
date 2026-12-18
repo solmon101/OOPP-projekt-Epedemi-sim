@@ -1,11 +1,10 @@
 # Epedemic Simulator
 
-This program is a simulator for how epidemics/infections spread. The program is built on the SEIRD-model, a model that estimates the odds of someone getting infected, and that a person goes through the different stages of an infection:
+This program is a simulator for how epidemics/infections spread. The program is built on the SEIR-model, a model that estimates the odds of someone getting infected, and that a person goes through the different stages of an infection:
 S- Susceptible
 E- exposed
 I- Infected
-R- Resistent
-D- Dead
+R- Removed
 
 To run the program, type ./mvnw compile exec:java, or run the file Main.java
 You will be prompted to write a city name in the terminal. That's where you choose what city you would like to simulate in. When writing this, do not use any special characters, including å, ä, ö, since these don't work

@@ -1,20 +1,42 @@
 package oopp.project.epedemic_simulation.model.infection;
 
+/**
+ * The class that handles all the math for the infection
+ */
 public final class InfectionMath {
   public static final int TICKS_PER_DAY = 1440;
 
-  InfectionMath() {}
+  /**
+   * Creates an object of InfectionMath
+   */
+  private InfectionMath() {}
 
+  /**
+   * Converts the amount of days to the amount of ticks
+   * @param days the amount of days to be calculated into ticks
+   * @return the amount of ticks in the specified amount of days
+   */
   public static int daysToTicks(double days) {
     if (days < 0) throw new IllegalArgumentException("days < 0");
     return (int) Math.round(days * TICKS_PER_DAY);
   }
 
+  /**
+   * Converts the amount of ticks to the amount of days
+   * @param ticks the amount of ticks to be calculated into days
+   * @return the amount of days in the specified amount of ticks
+   */
   public static double ticksToDays(int ticks) {
     if (ticks < 0) throw new IllegalArgumentException("ticks < 0");
     return (ticks / (double) TICKS_PER_DAY);
   }
 
+  /**
+   * Calculates the probability of a person being infected per day into probality of getting infected every tick
+   * @param pDays the probability of a person getting infected per day
+   * @return the probability of a person getting infected every tick
+   * @throws IllegalArgumentException if the probability goes below 0 or above 1
+   */
   public static double dailyToTickProbability(double pDays) {
     if (pDays < 0.0 || pDays > 1.0)
       throw new IllegalArgumentException("pDays must be between 0.0 and 1.0");
@@ -22,6 +44,13 @@ public final class InfectionMath {
   }
 
   /*Contact number c*/
+
+  /**
+   * Gets the amount of expected contact depending on the density and the radius
+   * @param density the amount of people per km^2
+   * @param radius the radius of which a person can get infected from another person
+   * @return the amount f expected contacts
+   */
   public static double expectedContacts(double density, double radius) {
     if (density < 0.0 || radius < 0)
       throw new IllegalArgumentException("density < 0 || radius < 0");
