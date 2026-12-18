@@ -6,6 +6,8 @@ import static com.raylib.Raylib.*;
 import java.util.List;
 import java.util.function.Supplier;
 
+
+/** Widget that draws the list of saved simulations and finds which item is clicked. */
 public class SavedSimulationsView extends WidgetView {
   private static final int FONT_SIZE = 18;
   private static final int ITEM_HEIGHT = 24;

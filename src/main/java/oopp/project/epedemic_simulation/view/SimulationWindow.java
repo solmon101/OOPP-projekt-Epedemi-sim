@@ -7,14 +7,7 @@ import oopp.project.epedemic_simulation.model.simulation.HealthStatisticsHistory
 import oopp.project.epedemic_simulation.model.simulation.ReadableSimulation;
 
 /**
- * The application window, the control panel on the left, the map in the middle and the health
- * statistics on the right.
- *
- * <p>Opens the raylib window when it is created, and draws everything once per call to {@link
- * #update()}. The map is drawn in world coordinates converted to the screen by a {@link Viewport},
- * so the whole simulated area always fits the middle part of the window.
- *
- * <p>Only reads the simulation, it never changes it.
+ * The main application window: draws the simulated world, the control panel and the health chart.
  */
 public class SimulationWindow {
   private final PersonRenderer personRenderer;
@@ -77,7 +70,7 @@ public class SimulationWindow {
     this.legendRenderer = new LegendRenderer(new ColorScheme());
   }
 
-  /** Draws one frame, call once per iteration of the main loop */
+  /** Draws one frame of the window. */
   public void update() {
     draw();
   }

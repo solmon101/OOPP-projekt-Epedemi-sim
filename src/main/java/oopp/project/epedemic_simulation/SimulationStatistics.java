@@ -5,8 +5,10 @@ import java.io.IOException;
 import oopp.project.epedemic_simulation.model.infection.HealthState;
 import oopp.project.epedemic_simulation.model.simulation.ReadableSimulation;
 
+/** Collects statistics from a simulation and saves them to a file. */
 public class SimulationStatistics {
 
+  /** Writes the number of persons in each health state to a CSV file. */
   public static void saveToCSV(String fileName, ReadableSimulation region) {
 
     int[] counts = new int[HealthState.values().length];
