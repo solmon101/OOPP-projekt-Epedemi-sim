@@ -3,6 +3,15 @@ package oopp.project.epedemic_simulation.view;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
+/**
+ * View for a drop-down list.
+ *
+ * <p>When closed, it shows a box containing the currently selected option and an arrow. When open,
+ * the list of options is drawn below the box as an overlay, with the hovered option highlighted.
+ * Each option is as tall as the box itself. Mouse handling is done by {@code DropDownController}.
+ *
+ * @see WidgetView
+ */
 public class DropDownView extends WidgetView {
   private static final int FONT_SIZE = 16;
 
@@ -11,31 +20,40 @@ public class DropDownView extends WidgetView {
   private boolean open = false;
   private int hoveredOption = -1;
 
+  /**
+   * Creates a drop-down view with the given options. The first option is selected initially.
+   *
+   * @param options the labels of the options, in display order
+   */
   public DropDownView(String... options) {
     this.options = options;
   }
 
+
   public boolean isOpen() {
     return open;
   }
-
   public void setOpen(boolean open) {
     this.open = open;
   }
-
   public int getSelected() {
     return selected;
   }
-
   public void setSelected(int index) {
     this.selected = index;
   }
-
   public void setHoveredOption(int index) {
     this.hoveredOption = index;
   }
 
-  /** Returns the index of the option under the point, or -1 if none. */
+  /**
+   * Returns the index of the option under the point, or -1 if none. Only the option list is
+   * considered, not the box that shows the selected option.
+   *
+   * @param px the x coordinate of the point, in pixels
+   * @param py the y coordinate of the point, in pixels
+   * @return the index of the option at the point, or -1 if there is none
+   */
   public int optionAt(int px, int py) {
     for (int i = 0; i < options.length; i++) {
       int oy = optionY(i);
@@ -65,10 +83,22 @@ public class DropDownView extends WidgetView {
     }
   }
 
+  /**
+   * Returns the y coordinate of the top edge of an option in the list.
+   *
+   * @param index the index of the option
+   * @return the y coordinate, in pixels
+   */
   private int optionY(int index) {
     return y + height * (index + 1);
   }
 
+  /**
+   * Returns the y coordinate at which text should be drawn to be vertically centered in a box.
+   *
+   * @param boxY the y coordinate of the top edge of the box
+   * @return the y coordinate for the text, in pixels
+   */
   private int textY(int boxY) {
     return boxY + (height - FONT_SIZE) / 2;
   }
